@@ -39,10 +39,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
 
-.flow{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.when{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;white-space:nowrap}
 .lane{grid-row:1 / span 99;grid-column:1;position:relative;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;color:var(--accent);padding:0}
 .lane b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);letter-spacing:.08em;font-size:.85rem}
-.step{grid-column:2;display:flex;flex-direction:column;align-items:stretch}
+.step{grid-column:1;display:flex;flex-direction:column;align-items:stretch}
 .arrow{height:26px;display:flex;justify-content:center}
 .arrow svg{display:block}
 .node{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s, transform .15s}
@@ -59,7 +60,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .pill.hot{background:var(--hot-soft);color:var(--hot)}
 .bar{width:64px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ok)}
-.start,.end{grid-column:2;text-align:center;font-family:var(--display);font-weight:700;padding:10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--muted)}
+.start,.end{grid-column:1;text-align:center;font-family:var(--display);font-weight:700;padding:10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--muted)}
 .end{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 
 .panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -304,7 +305,8 @@ const AREAS=[
 ];
 const DSA={id:"dsa",name:"Coding / DSA",sub:"Every day, from week 1 to the last interview",why:"The first filter at all big tech. Runs beside every other step.",
   items:["Arrays, strings, hash maps","Two pointers, sliding window","Stacks, queues, heaps","Linked lists","Trees, BST, tries","Graphs: BFS, DFS, topological sort","Binary search","Recursion and backtracking","Dynamic programming","Intervals, greedy, sorting","Big-O time and space"],tip:"NeetCode 150 by end of January (the Daily calendar sets the topic each day), then company-tagged questions. Talk out loud with a 25-minute timer. Google, Meta and Apple weigh coding most at your level."};
-const ALL=[DSA,...AREAS];
+const ORDER=[["dsa","Daily · Dec–Feb"],["eng","Daily · Dec–Mar"],["py","Dec · with projects"],["gpu","Dec · Project 1"],["dl","Dec–Jan"],["ml","Dec–Jan"],["sd","Dec–Jan · book"],["gen","Dec–Jan · Project 2"],["proj","Dec–Jan"],["mlsd","Jan–Feb"],["beh","Dec–Feb · weekends"],["apply","Jan–Mar"]];
+const ALL=ORDER.map(([id,w])=>{const a=[DSA,...AREAS].find(x=>x.id===id);a.when=w;return a});
 
 // importance 1-5 per company
 const CO={
@@ -320,20 +322,19 @@ const CO={
 const STORE="ai-roadmap-v1";
 let done={}; try{done=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(done))}catch(e){}}
-let sel="gen", company=null;
+let sel="dsa", company=null;
 
 const arrow='<div class="arrow"><svg width="16" height="26" viewBox="0 0 16 26"><path d="M8 0v20" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--line)"/><path d="M2 16l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--line)"/></svg></div>';
 
 function progress(a){const n=a.items.filter((_,i)=>done[a.id+i]).length;return [n,a.items.length]}
 function renderFlow(){
   const f=document.getElementById("flow");
-  let h=`<button class="lane" data-id="dsa" title="Coding / DSA"><b>DSA EVERY DAY</b></button>`;
-  h+=`<div class="start">Start: Dec 2026</div>`;
-  AREAS.forEach((a,i)=>{
+  let h=`<div class="start">Start: Dec 2026 · goal: offers by March 2027</div>`;
+  ALL.forEach((a,i)=>{
     const [n,t]=progress(a); const imp=company?CO[company][a.id]:0;
     h+=`<div class="step">${arrow}<button class="node ${sel===a.id?"sel":""} ${imp>=4?"focus":""} ${n===t?"done":""}" data-id="${a.id}">
       <span class="num">${n===t?ic("check"):i+1}</span>
-      <span class="t"><strong>${ic(a.id)} ${a.name}</strong><small>${a.sub}</small></span>
+      <span class="t"><strong>${ic(a.id)} ${a.name}<span class="when">${a.when}</span></strong><small>${a.sub}</small></span>
       <span class="meta">${imp>=4?`<span class="pill hot">Key for ${company}</span>`:""}<span class="bar"><i style="width:${n/t*100}%"></i></span><small style="color:var(--muted);font-size:.72rem">${n}/${t}</small></span>
     </button></div>`;
   });
