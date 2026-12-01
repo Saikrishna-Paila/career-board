@@ -234,10 +234,11 @@ nav.tabs a{display:inline-flex;align-items:center}
     <div class="tl" id="tl"></div>
     <h3 style="margin-top:22px">Every single day</h3>
     <div class="daily">
-      <div><i class="ic" data-ic="dsa"></i>2 LeetCode problems (45 min)</div>
-      <div><i class="ic" data-ic="book"></i>1 LLM concept (30 min)</div>
-      <div><i class="ic" data-ic="py"></i>Build on the portfolio project (1 hr)</div>
-      <div><i class="ic" data-ic="people"></i>Weekends: 1 mock interview + 3 referral messages</div>
+      <div><i class="ic" data-ic="chat"></i>English: 2 min out loud every morning</div>
+      <div><i class="ic" data-ic="dsa"></i>2 NeetCode problems (60 min)</div>
+      <div><i class="ic" data-ic="book"></i>1 ML / LLM / GPU topic (20 min) + system design book (20 min)</div>
+      <div><i class="ic" data-ic="py"></i>Project step (40 min): APIs, Docker, CI/CD, Kubernetes</div>
+      <div><i class="ic" data-ic="people"></i>1 referral message + job watcher; weekends: apply, stories, design out loud</div>
     </div>
   </section>
 
@@ -260,6 +261,9 @@ gen:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M
 mlsd:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
 sd:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
 gpu:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+proj:'<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3M3 12h18"/>',
+eng:'<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+apply:'<path d="M4 4h16v16H4z"/><path d="M8 12l3 3 5-6"/>',
 beh:'<path d="M4 5h16v11H9l-5 4z"/>',
 dsa:'<path d="M8 4C6 4 6 6 6 8s-2 4-2 4 2 0 2 4 0 4 2 4M16 4c2 0 2 2 2 4s2 4 2 4-2 0-2 4 0 4-2 4"/>',
 map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
@@ -275,35 +279,42 @@ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>'};
 function ic(k){return '<svg class="svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||"")+'</svg>'}
 document.querySelectorAll("i.ic").forEach(e=>e.outerHTML=ic(e.dataset.ic));
 const AREAS=[
- {id:"py",name:"Python & engineering",sub:"The base for everything",why:"Interviewers expect clean, tested, production-style Python.",
-  items:["Advanced Python: async, generators, decorators","Type hints and dataclasses","PyTorch basics in depth","Testing with pytest","Git, code review, clean code","Docker and CI/CD","One cloud well (AWS / GCP / Azure)"],tip:"You already use Python daily. Spend only 1 week here."},
+ {id:"py",name:"Python, APIs & DevOps",sub:"Python, FastAPI, Docker, CI/CD, Kubernetes",why:"Interviewers expect clean, tested, production-style Python, and SWE III roles ask for design, test, deploy and debug.",
+  items:["Advanced Python: async, generators, decorators","Type hints and dataclasses","PyTorch basics in depth","Testing with pytest","Git, code review, clean code","Docker and CI/CD","One cloud well (AWS / GCP / Azure)","FastAPI: build and test a REST API (auth, streaming)","Docker: write your own Dockerfiles, run NIM / vLLM","Kubernetes basics with kind: pods, services, NetworkPolicy","GitHub Actions CI/CD: test → build → deploy","Rust: optional, start after you have an offer"],tip:"Learn these inside your projects, not as separate courses: Project 1 = Docker + APIs, Project 2 = Kubernetes + CI/CD, Project 3 = GCP."},
  {id:"ml",name:"ML fundamentals",sub:"Theory questions in ML rounds",why:"Every ML interview asks these in the first 15 minutes.",
   items:["Bias-variance, overfitting, regularization","Loss functions, gradient descent, Adam","Precision, recall, F1, AUC","Ranking metrics: NDCG, MRR, Recall@k","Linear/logistic regression, trees, boosting","Class imbalance and data leakage","Probability, statistics, A/B testing"]},
  {id:"dl",name:"Deep learning & LLMs",sub:"How the models work inside",why:"AI teams ask you to explain transformers on a whiteboard.",
   items:["Neural nets, backprop, normalization","Transformer and self-attention","Multi-head attention, positional encoding","Tokenization and embeddings","Pretraining, fine-tuning, LoRA / PEFT","RLHF and DPO","Decoding: temperature, top-k, top-p","Context window and KV cache","Why models hallucinate"],tip:"Code a tiny transformer from scratch in PyTorch. It answers half the questions."},
  {id:"gen",name:"GenAI engineering",sub:"Your strongest area, go deeper",why:"This is what you will build on the job, and your best story.",
-  items:["RAG: chunking, embeddings, vector DBs","Hybrid search and reranking","Agents: tool calling, ReAct, planning","Multi-agent systems and memory","MCP servers","Evaluation: LLM-as-judge, golden sets","Faithfulness and retrieval metrics","Guardrails: prompt injection, PII","Tracing, cost and latency tracking"],tip:"Turn your Lam evaluation harness into a public project with numbers."},
+  items:["RAG: chunking, embeddings, vector DBs","Hybrid search and reranking","Agents: tool calling, ReAct, planning","Multi-agent systems and memory","MCP servers","Evaluation: LLM-as-judge, golden sets","Faithfulness and retrieval metrics","Guardrails: prompt injection, PII","Tracing, cost and latency tracking","Agent security: sandboxing, deny-by-default tool policy (OPA / Cedar), short-lived credentials","NeMo Guardrails + red-team eval (block rate, false positives)","LLM-judge agreement with humans (how you validated it)","Know your numbers: the 40% retrieval metric and its baseline"],tip:"Project 2 (Secure Agent Gateway) closes the NVIDIA Agent Security gaps. Build the eval tool from scratch, never with Lam code."},
  {id:"mlsd",name:"ML / LLM system design",sub:"The round that decides your level",why:"A strong design round can lift you a full level.",
-  items:["Design RAG for 1M+ documents","Design a chatbot / agent platform","Design search or recommendation ranking","Design an LLM evaluation pipeline","Latency vs cost vs quality tradeoffs","Caching, batching, model routing","Fallbacks, monitoring, drift"],tip:"Practice speaking: requirements → data → model → serving → eval → monitoring."},
+  items:["Design RAG for 1M+ documents","Design a chatbot / agent platform","Design search or recommendation ranking","Design an LLM evaluation pipeline","Latency vs cost vs quality tradeoffs","Caching, batching, model routing","Fallbacks, monitoring, drift","Deploy LLMs cost-effectively (cost per 1M tokens at an SLA)","Speed up inference: TTFT (prefill) vs ITL (decode) levers","Diagnose low GPU utilization (nvidia-smi → profiler → Nsight)","Agentic RAG with internal tools: user permissions, ACLs, approvals"],tip:"45-minute plan: clarify (5) → math (5) → request path with named parts (7) → deep dive (13) → trade-offs (8) → eval, security, cost (5) → summary (2)."},
  {id:"sd",name:"General system design",sub:"APIs, databases, scale",why:"Google and OpenAI ask classic design even for AI roles.",
   items:["REST and gRPC API design","Load balancing and CDNs","Caching with Redis","SQL vs NoSQL, indexing","Sharding and replication","Queues: Kafka, async jobs","Rate limiting","CAP theorem, consistency","Microservices, Kubernetes basics"]},
  {id:"gpu",name:"GPU & inference",sub:"Must-have for NVIDIA",why:"NVIDIA expects you to know why models are fast or slow on GPUs.",
-  items:["What a GPU is: cores, memory, bandwidth","CUDA concepts: threads, blocks, kernels","Quantization: INT8, FP8, 4-bit","Distillation and pruning","vLLM, TensorRT-LLM, Triton, NIM","Batching, KV cache, speculative decoding","Data / tensor / pipeline parallelism"],tip:"Benchmark one model with vLLM vs plain Hugging Face and write up the speedup."},
+  items:["What a GPU is: cores, memory, bandwidth","CUDA concepts: threads, blocks, kernels","Quantization: INT8, FP8, 4-bit","Distillation and pruning","vLLM, TensorRT-LLM, Triton, NIM","Batching, KV cache, speculative decoding","Data / tensor / pipeline parallelism","KV-cache math: 2 × layers × KV heads × head dim × bytes (Llama 3 70B ≈ 320 KB/token)","Roofline: 70B on one H100 at batch 1 (FP16 does not fit; FP8 ≈ 30–40 tok/s)","Prefill vs decode; TTFT and ITL; continuous batching","Nsight Systems profiling","2026 changes: NIM 2 runs vLLM / SGLang; TensorRT-LLM on PyTorch; NeMo Agent Toolkit deprecated"],tip:"Project 1 (projects/nim-inference-benchmark): NIM + vLLM, FP16 vs FP8 vs INT4, TTFT/ITL, cost per 1M tokens, one Nsight profile. Answer every GPU question with an idea, a number and an NVIDIA tool."},
  {id:"beh",name:"Behavioral",sub:"Stories in STAR format",why:"Many good engineers fail here. Prepare like a coding round.",
-  items:["Story: hard technical problem","Story: conflict with a teammate","Story: a failure and what you learned","Story: leading without a title","Story: working with unclear goals","Story: biggest impact (with numbers)","Why this company? (one per company)"]}
+  items:["Story: hard technical problem","Story: conflict with a teammate","Story: a failure and what you learned","Story: leading without a title","Story: working with unclear goals","Story: biggest impact (with numbers)","Why this company? (one per company)","Tell me about yourself (60–90 s: present → past → proof → future)","Project deep dive: a numbers sheet per project (baseline, p95, cost, recall@k)","Map stories to values: NVIDIA's 5 values, Googleyness","Ready answers: salary range and visa status"],tip:"STAR + Learning. Use I, not we. Admit what failed; NVIDIA asks \"What could you have done better?\""},
+ {id:"proj",name:"Portfolio projects",sub:"Proof that fills your gaps",why:"Recruiters and panels asked for NVIDIA tools, GCP and security proof. Projects are the honest way to add them.",
+  items:["P1: NVIDIA inference benchmark (NIM, vLLM, FP8/INT4, Nsight)","P2: Secure Agent Gateway (LangGraph + MCP, sandbox on Kubernetes, OPA/Cedar, guardrails)","P3: Gemini + ADK agent on GCP (Vertex AI, Cloud Run, eval)","A README with charts and real numbers for each","A blog / LinkedIn post for each (use it in referral messages)","Add each project to the resume with an X-Y-Z bullet"],tip:"Finished with numbers beats five half-done projects. Dates are in the Daily calendar."},
+ {id:"eng",name:"English communication",sub:"Every round is spoken",why:"Clear, simple answers beat perfect grammar. Interviewers grade how you explain.",
+  items:["Every morning: explain one thing out loud for 2 minutes and record it","Interview phrases: \"Let me clarify…\", \"The trade-off is…\"","Say each behavioral story out loud 3 times","Weekly mock interview (Pramp, a friend or Claude)","Think out loud while coding"]},
+ {id:"apply",name:"Applications & referrals",sub:"Get in the door",why:"A referral helps more than any project at your years of experience.",
+  items:["Tailored resume per role (Google SWE III Agent Architecture: done)","5 referral messages a week, with a project blog link","Google: max 3 applications per 30 days; NVIDIA: top 3–5 roles","Apply within 1–3 days of a new posting (job watcher)","Track status in Jobs by date (New → Applied → Interview)","Ask each recruiter which rounds your loop has"]}
 ];
 const DSA={id:"dsa",name:"Coding / DSA",sub:"Every day, from week 1 to the last interview",why:"The first filter at all big tech. Runs beside every other step.",
-  items:["Arrays, strings, hash maps","Two pointers, sliding window","Stacks, queues, heaps","Linked lists","Trees, BST, tries","Graphs: BFS, DFS, topological sort","Binary search","Recursion and backtracking","Dynamic programming","Intervals, greedy, sorting","Big-O time and space"],tip:"Target: NeetCode 150, then company-tagged questions. 2 problems a day."};
+  items:["Arrays, strings, hash maps","Two pointers, sliding window","Stacks, queues, heaps","Linked lists","Trees, BST, tries","Graphs: BFS, DFS, topological sort","Binary search","Recursion and backtracking","Dynamic programming","Intervals, greedy, sorting","Big-O time and space"],tip:"NeetCode 150 by end of January (the Daily calendar sets the topic each day), then company-tagged questions. Talk out loud with a 25-minute timer. Google, Meta and Apple weigh coding most at your level."};
 const ALL=[DSA,...AREAS];
 
 // importance 1-5 per company
 const CO={
- NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:3,must:"GPU/CUDA basics, TensorRT-LLM, NIM, NeMo"},
- Google:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:4,gpu:2,beh:4,must:"Hardest coding bar. Googleyness stories. Gemini / Vertex AI"},
- Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,must:"On-device ML, privacy, model compression, Core ML"},
- OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast"},
- Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,must:"Spark, data pipelines, SQL, Mosaic AI"},
- ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,must:"Enterprise agents, agent evaluation, workflows"}
+ NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:4,proj:5,eng:4,apply:4,must:"GPU and inference math, NIM, TensorRT-LLM, Nsight, NeMo Guardrails, agent security (OpenShell). Deep dive on your last 2 years. In-person onsite required; AI tools in interviews disqualify you."},
+ Google:{dsa:5,py:4,ml:4,dl:4,gen:4,mlsd:4,sd:4,gpu:2,beh:4,proj:4,eng:4,apply:4,must:"Hardest coding bar. Googleyness stories. GCP AI stack (Gemini, Vertex AI, ADK). X-Y-Z resume bullets with Google's words (model deployment, model evaluation, debugging). 3 applications per 30 days."},
+ Meta:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:5,sd:4,gpu:2,beh:4,proj:3,eng:4,apply:4,must:"Fast coding (often 2 problems in 45 min), ML system design for feeds and ranking, Llama, move-fast impact stories"},
+ Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,proj:3,eng:4,apply:3,must:"On-device ML, privacy, model compression, Core ML"},
+ OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,proj:5,eng:4,apply:5,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast"},
+ Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,proj:4,eng:3,apply:4,must:"Spark, data pipelines, SQL, Mosaic AI"},
+ ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,proj:4,eng:3,apply:3,must:"Enterprise agents, agent evaluation, workflows"}
 };
 
 const STORE="ai-roadmap-v1";
@@ -317,7 +328,7 @@ function progress(a){const n=a.items.filter((_,i)=>done[a.id+i]).length;return [
 function renderFlow(){
   const f=document.getElementById("flow");
   let h=`<button class="lane" data-id="dsa" title="Coding / DSA"><b>DSA EVERY DAY</b></button>`;
-  h+=`<div class="start">Start: Nov 2026</div>`;
+  h+=`<div class="start">Start: Dec 2026</div>`;
   AREAS.forEach((a,i)=>{
     const [n,t]=progress(a); const imp=company?CO[company][a.id]:0;
     h+=`<div class="step">${arrow}<button class="node ${sel===a.id?"sel":""} ${imp>=4?"focus":""} ${n===t?"done":""}" data-id="${a.id}">
@@ -352,10 +363,10 @@ function renderCards(){
    <div class="must"><b>Extra:</b> ${v.must}</div></div>`).join("");
 }
 const PLAN=[
- {wk:"Weeks 1–4 · Dec",t:"Foundations",l:["DSA: arrays, hashing, two pointers","ML fundamentals review","Transformer from scratch","Start portfolio repo"]},
- {wk:"Weeks 5–8 · Jan",t:"Go deep on GenAI",l:["DSA: trees, graphs","RAG + agents + evals in depth","Publish eval-harness project","Send referral requests"]},
- {wk:"Weeks 9–12 · Feb",t:"Design + GPU",l:["DSA: DP, backtracking","ML/LLM system design (2/week)","General system design","GPU, vLLM, quantization"]},
- {wk:"Weeks 13–16 · Mar",t:"Interview mode",l:["Mock interviews weekly","Behavioral STAR stories","Company-tagged questions","Interviews done by March"]}
+ {wk:"Dec 2026",t:"Foundations + NVIDIA project",l:["NeetCode: arrays → trees (about 75 problems)","Project 1: NIM inference benchmark + blog","Project 2 starts: FastAPI, MCP agent, policy proxy","System design book: chapters 1–8","Write behavioral stories 1–5","Referral messages; finish NVIDIA and Apple resumes"]},
+ {wk:"Jan 2027",t:"Projects + main applications",l:["NeetCode 150 finished","Project 2: Kubernetes sandbox, guardrails, CI/CD","Project 3: Gemini + ADK agent on GCP","4 GenAI system designs out loud","Stories 6–12, all practiced out loud","Apply to about 3 good-fit roles a week, with referrals"]},
+ {wk:"Feb 2027",t:"Mocks + real interviews",l:["Weekly mock: coding + design + behavioral","Company-tagged questions for active loops","GPU / LLM fundamentals review","Polish project READMEs and demos","Recruiter calls: salary and visa answers ready"]},
+ {wk:"Mar 2027",t:"Final rounds + offers",l:["Final onsite rounds","Compare offers","Interviews done by March","Rust and new topics after the offer"]}
 ];
 function renderPlan(){document.getElementById("tl").innerHTML=PLAN.map(p=>`<div class="ph"><div class="wk">${p.wk}</div><h3>${p.t}</h3><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
 
