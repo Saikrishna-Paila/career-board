@@ -1,0 +1,486 @@
+{
+ "updated": "2026-12-01T19:13Z",
+ "runs": [
+  {
+   "at": "2026-12-01T18:13Z",
+   "checked": 17,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 11,
+    "old": 1,
+    "years": 4,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-12-01T06:40Z",
+   "checked": 25,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 13,
+    "old": 1,
+    "years": 7,
+    "no_years": 2,
+    "low_match": 2
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-30T15:07Z",
+   "checked": 6,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 4,
+    "no_years": 1,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-30T01:57Z",
+   "checked": 2,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-29T16:54Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-29T06:26Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-28T22:31Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 1,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-28T12:53Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 2,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-28T02:38Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 1,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-27T18:02Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  },
+  {
+   "at": "2026-11-27T07:04Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": []
+  }
+ ],
+ "jobs": [
+  {
+   "id": "google:124422815959917254",
+   "company": "Google",
+   "title": "Research Software Engineer III, AI/ML",
+   "location": "Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
+   "skills": "LLM, large language model, agentic, retrieval, evaluation, machine learning",
+   "match_count": 6,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/124422815959917254-research-software-engineer-iii-ai-ml",
+   "at": "2026-12-01T18:13Z"
+  },
+  {
+   "id": "salesforce:/job/California---San-Francisco/Machine-Learning-Engineer---MTS_JR368439",
+   "company": "Salesforce",
+   "title": "Machine Learning Engineer - MTS",
+   "location": "California - San Francisco | California - Palo Alto | Washington - Bellevue",
+   "salary": "$117K–$177K",
+   "years": 2,
+   "years_text": "2+ years of applied machine learning experience, strong Python, and hands-on Java or Scala.",
+   "skills": "Python, SQL, agents, agentic, machine learning, Docker, data pipelines",
+   "match_count": 7,
+   "posted": "2026-11-30",
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Machine-Learning-Engineer---MTS_JR368439",
+   "at": "2026-11-30T01:57Z"
+  },
+  {
+   "id": "nvidia:/job/US-CA-Santa-Clara/Senior-Research-Scientist--Fundamental-Generative-AI_JR2013039",
+   "company": "NVIDIA",
+   "title": "Senior Research Scientist, Fundamental Generative AI",
+   "location": "US, CA, Santa Clara",
+   "salary": "$195K–$370K",
+   "years": 2,
+   "years_text": "2+ years of relevant industry or postdoc research experience.",
+   "skills": "Python, generative AI, PyTorch, machine learning, deep learning",
+   "match_count": 5,
+   "posted": "2026-11-25",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Research-Scientist--Fundamental-Generative-AI_JR2013039",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "nvidia:/job/US-CA-Santa-Clara/Solutions-Architect--Agent-Security_JR2029403",
+   "company": "NVIDIA",
+   "title": "Solutions Architect, Agent Security",
+   "location": "US, CA, Santa Clara",
+   "salary": "$158K–$299K",
+   "years": 3,
+   "years_text": "3+ years of professional experience in software/hardware engineering, developer relations, technical partnerships, solutions architecture, or a related technica",
+   "skills": "agent, agentic, LangGraph, MCP, observability",
+   "match_count": 5,
+   "posted": "2026-11-25",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Solutions-Architect--Agent-Security_JR2029403",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "nvidia:/job/US-CA-Santa-Clara/Inference-Performance-Engineer--AI-Inference-Configuration-Optimization_JR2021689",
+   "company": "NVIDIA",
+   "title": "Inference Performance Engineer, Agent Driven Inference Optimization",
+   "location": "US, CA, Santa Clara | US, CA, Remote",
+   "salary": "$120K–$247K",
+   "years": 3,
+   "years_text": "3+ years of relevant engineering experience.",
+   "skills": "Python, LLM, agent, agents, agentic, PyTorch",
+   "match_count": 6,
+   "posted": "2026-11-25",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Inference-Performance-Engineer--AI-Inference-Configuration-Optimization_JR2021689",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "amat:/job/Santa-ClaraCA/Data-Scientist---Agentic-AI---ML_R2633850",
+   "company": "Applied Materials",
+   "title": "Data Scientist - Agentic AI / ML",
+   "location": "Santa Clara,CA",
+   "salary": "$170K–$234K",
+   "years": 3,
+   "years_text": "3-5 years of industry experience in applied machine learning or related AI work.",
+   "skills": "Python, SQL, LLM, LLMs, GenAI, agents, agentic, RAG, fine-tuning, PyTorch, scikit-learn, machine learning, deep learning",
+   "match_count": 13,
+   "posted": "2026-11-17",
+   "url": "https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/Data-Scientist---Agentic-AI---ML_R2633850",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "kla:/job/Milpitas-CA/Algorithm-Engineer--Deep-Learning_2643519",
+   "company": "KLA",
+   "title": "Algorithm Engineer, Deep Learning",
+   "location": "Milpitas, CA",
+   "salary": "$136K–$232K",
+   "years": 3,
+   "years_text": "or Master’s degree with 3 years of related work experience.",
+   "skills": "Python, GenAI, evaluation, NLP, PyTorch, machine learning, deep learning",
+   "match_count": 7,
+   "posted": "2026-11-20",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Algorithm-Engineer--Deep-Learning_2643519",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "kla:/job/Milpitas-CA/Senior-Applied-Scientist---AI-ML-Calibration---Optimization_2642706",
+   "company": "KLA",
+   "title": "Senior Applied Scientist – AI/ML Calibration & Optimization",
+   "location": "Milpitas, CA",
+   "salary": "$136K–$232K",
+   "years": 3,
+   "years_text": "3 or more years of relevant industrial or applied research experience.",
+   "skills": "Python, evaluation, PyTorch, scikit-learn, machine learning",
+   "match_count": 5,
+   "posted": "2026-11-23",
+   "url": "https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Senior-Applied-Scientist---AI-ML-Calibration---Optimization_2642706",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "ashby:snowflake:e8b43774-6ade-4c0a-ab68-9d92fc4ace7b",
+   "company": "Snowflake",
+   "title": "Strategic Finance Analyst II - AI & Data Systems",
+   "location": "US-CA-Menlo Park",
+   "salary": "",
+   "years": 2,
+   "years_text": "- 2+ years of relevant experience in a quantitative role such as product management, software engineering, analytics engineering, business operations, consultin",
+   "skills": "Python, SQL, agents, agentic, data pipelines",
+   "match_count": 5,
+   "posted": "2026-11-24",
+   "url": "https://jobs.ashbyhq.com/snowflake/e8b43774-6ade-4c0a-ab68-9d92fc4ace7b",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "sr:ServiceNow:744000161581655",
+   "company": "ServiceNow",
+   "title": "Senior Machine Learning Engineer, Agent Eval Platform",
+   "location": "Santa Clara, CALIFORNIA",
+   "salary": "$161K–$274K",
+   "years": 2,
+   "years_text": "2+ years in applied ML, data science, or ML-adjacent engineering, with a track record of work that shipped and got used",
+   "skills": "Python, LLM, LLMs, agent, agents, agentic, evaluation, evals, LLM-as-judge, prompt engineering, fine-tuning, machine learning",
+   "match_count": 12,
+   "posted": "2026-11-13",
+   "url": "https://jobs.smartrecruiters.com/ServiceNow/744000161581655",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "apple:200695127",
+   "company": "Apple",
+   "title": "AIML - Senior Machine Learning Platform Engineer, Responsible AI and Safety",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": 3,
+   "years_text": "3+ years of professional engineering experience, with Python as a primary development language",
+   "skills": "Python, generative AI, GenAI, evaluation, machine learning",
+   "match_count": 5,
+   "posted": "2026-11-16",
+   "url": "https://jobs.apple.com/en-us/details/200695127/aiml-senior-machine-learning-platform-engineer-responsible-ai-and-safety",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "amzn:bab5e261-7f2d-4635-bbb0-8bef2699ce73",
+   "company": "Amazon",
+   "title": "Applied Scientist II - AMZ10587308",
+   "location": "Mountain View, California, USA",
+   "salary": "$172K–$222K",
+   "years": 1,
+   "years_text": "Master's degree or foreign equivalent degree in Computer Science, Machine Learning, Statistics, or a related field and 1 year of research or work experience in ",
+   "skills": "Python, generative AI, retrieval, fine-tuning, machine learning",
+   "match_count": 5,
+   "posted": "2026-11-24",
+   "url": "https://www.amazon.jobs/en/jobs/10613194/applied-scientist-ii-amz10587308",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:132867596763439814",
+   "company": "Google",
+   "title": "Machine Learning Engineer, AI/ML Expert for Agents and TrustGraph, Google Ads",
+   "location": "Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in Python or more programming languages, or 1 year of experience with an advanced degree.",
+   "skills": "Python, LLM, LLMs, generative AI, GenAI, agent, agents, multi-agent, retrieval, evaluation, machine learning",
+   "match_count": 11,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-ai-ml-expert-for-agents-and-trustgraph-google-ads",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:115014381934125766",
+   "company": "Google",
+   "title": "Software Engineer, AI/ML, ML Infrastructure, Search Ads",
+   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in one or more programming languages.",
+   "skills": "LLMs, generative AI, retrieval, evaluation, machine learning",
+   "match_count": 5,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/115014381934125766-software-engineer-ai-ml-ml-infrastructure-search-ads",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:82450594073060038",
+   "company": "Google",
+   "title": "Senior Research Scientist, Foundational AI in Health",
+   "location": "Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with modern machine learning frameworks such as JAX, PyTorch, or TensorFlow and distributed training on accelerators.",
+   "skills": "Python, LLMs, generative AI, evaluation, PyTorch, machine learning, data pipelines",
+   "match_count": 7,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/82450594073060038-senior-research-scientist-foundational-ai-in-health",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:81598080377332422",
+   "company": "Google",
+   "title": "Software Engineer III, AI Agent Architecture",
+   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA | Irvine, CA, USA | Irvine, CA, USA | Sunnyvale, CA, USA | Irvine, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
+   "skills": "LLMs, generative AI, agent, retrieval, evaluation, machine learning, deep learning, GCP",
+   "match_count": 8,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:101544438928417478",
+   "company": "Google",
+   "title": "Software Engineer, Generative Media AI, Apparel ML",
+   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
+   "skills": "generative AI, GenAI, retrieval, evaluation, machine learning",
+   "match_count": 5,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/101544438928417478-software-engineer-generative-media-ai-apparel-ml",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:99790896123257542",
+   "company": "Google",
+   "title": "Software Engineer, Knowledge Catalog For AI",
+   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA | Sunnyvale, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with developing large-scale infrastructure, distributed systems or networks, or experience with compute technologies or storage.",
+   "skills": "SQL, generative AI, agents, agentic, retrieval",
+   "match_count": 5,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/99790896123257542-software-engineer-knowledge-catalog-for-ai",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:124165355219100358",
+   "company": "Google",
+   "title": "Software Engineer III, AI/ML, App Ads Quality",
+   "location": "Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with one or more general purpose programming languages including but not limited to: C/C++, Python, or Java.",
+   "skills": "Python, LLM, generative AI, GenAI, retrieval, evaluation, machine learning",
+   "match_count": 7,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/124165355219100358-software-engineer-iii-ai-ml-app-ads-quality",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:76331955745891014",
+   "company": "Google",
+   "title": "Software Engineer III, AI/ML, Google Ads",
+   "location": "Mountain View, CA, USA | Mountain View, CA, USA | Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience programming in Python or C++.",
+   "skills": "Python, generative AI, retrieval, evaluation, machine learning",
+   "match_count": 5,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/76331955745891014-software-engineer-iii-ai-ml-google-ads",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:89559942574285510",
+   "company": "Google",
+   "title": "Software Developer III, AI/ML GenAI, Google Ads",
+   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience programming in Python or C++.",
+   "skills": "Python, LLM, generative AI, GenAI, retrieval, evaluation, machine learning",
+   "match_count": 7,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/89559942574285510-software-developer-iii-ai-ml-genai-google-ads",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:108702755693961926",
+   "company": "Google",
+   "title": "Software Engineer III, AI/ML Recommendations, Rankings, Predictions",
+   "location": "Mountain View, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with software development in one or more programming languages.",
+   "skills": "LLM, generative AI, agent, retrieval, evaluation, machine learning",
+   "match_count": 6,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/108702755693961926-software-engineer-iii-ai-ml-recommendations-rankings-predictions",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:134132420877132486",
+   "company": "Google",
+   "title": "Software Engineer III, AI Infrastructure, Core",
+   "location": "San Jose, CA, USA | San Jose, CA, USA | San Jose, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience with GenAI techniques (e.g., LLMs, Multi-Modal, Large Vision Models) or with GenAI-related concepts (e.g., language modeling, computer vis",
+   "skills": "Python, LLMs, generative AI, GenAI, agentic, retrieval, machine learning, data pipelines",
+   "match_count": 8,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/134132420877132486-software-engineer-iii-ai-infrastructure-core",
+   "at": "2026-11-27T07:59Z"
+  },
+  {
+   "id": "google:121713962638025414",
+   "company": "Google",
+   "title": "Software Engineer III, AI/ML GenAI, Google Cloud AI",
+   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA",
+   "salary": "",
+   "years": 2,
+   "years_text": "2 years of experience programming in Python or C++.",
+   "skills": "Python, LLM, GenAI, retrieval, evaluation",
+   "match_count": 5,
+   "posted": null,
+   "url": "https://www.google.com/about/careers/applications/jobs/results/121713962638025414-software-engineer-iii-ai-ml-genai-google-cloud-ai",
+   "at": "2026-11-27T07:59Z"
+  }
+ ]
+}

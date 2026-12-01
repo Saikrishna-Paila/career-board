@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<meta charset="utf-8">
+<title>AI Interview Roadmap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: vertical flowchart with a DSA side-lane; click a node to open its topic panel */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#152036; --muted:#5b6780; --line:#d5dbe8;
+  --accent:#2457d6; --accent-soft:#e3ebff; --hot:#d9822b; --hot-soft:#fdf0e1; --ok:#1f8a5b; --ok-soft:#e1f4ea;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1422; --surface:#172034; --ink:#e7ecf6; --muted:#9aa6bf; --line:#2b3852;
+  --accent:#7aa2ff; --accent-soft:#1d2c52; --hot:#f0a65a; --hot-soft:#3a2a17; --ok:#4cc58d; --ok-soft:#163526; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1422; --surface:#172034; --ink:#e7ecf6; --muted:#9aa6bf; --line:#2b3852;
+  --accent:#7aa2ff; --accent-soft:#1d2c52; --hot:#f0a65a; --hot-soft:#3a2a17; --ok:#4cc58d; --ok-soft:#163526; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:2rem}
+.sub{color:var(--muted);margin:4px 0 18px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+nav.tabs a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:.9rem}
+nav.tabs a.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.cobar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.cobar span{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.cobar button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.cobar button.on{border-color:var(--hot);background:var(--hot-soft);color:var(--ink);font-weight:600}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+.flow{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px}
+.lane{grid-row:1 / span 99;grid-column:1;position:relative;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;color:var(--accent);padding:0}
+.lane b{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);letter-spacing:.08em;font-size:.85rem}
+.step{grid-column:2;display:flex;flex-direction:column;align-items:stretch}
+.arrow{height:26px;display:flex;justify-content:center}
+.arrow svg{display:block}
+.node{display:flex;gap:12px;align-items:center;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s, transform .15s}
+.node:hover{border-color:var(--accent);transform:translateX(3px)}
+.node.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.node.focus{border-color:var(--hot)}
+.node .num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.node.done .num{background:var(--ok-soft);color:var(--ok)}
+.node .t{flex:1;min-width:0}
+.node .t strong{display:block;font-family:var(--display);font-size:1.05rem}
+.node .t small{color:var(--muted)}
+.node .meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none}
+.pill{font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.pill.hot{background:var(--hot-soft);color:var(--hot)}
+.bar{width:64px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.start,.end{grid-column:2;text-align:center;font-family:var(--display);font-weight:700;padding:10px;border-radius:999px;border:1.5px dashed var(--line);color:var(--muted)}
+.end{border-style:solid;border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+
+.panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:1.25rem;margin-bottom:4px}
+.panel .why{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.panel label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.panel label:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}
+.panel label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.panel input{margin-top:3px;accent-color:var(--ok)}
+.panel .tip{margin-top:12px;font-size:.85rem;background:var(--hot-soft);border-radius:10px;padding:10px}
+.panel .tip b{color:var(--hot)}
+
+/* companies */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.15rem}
+.card .bars{display:flex;flex-direction:column;gap:6px}
+.card .row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
+.dots{display:flex;gap:3px}
+.dots i{width:14px;height:8px;border-radius:2px;background:var(--line)}
+.dots i.f{background:var(--accent)}
+.card .must{font-size:.85rem}
+.card .must b{color:var(--hot)}
+.legend{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.ph{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.ph .wk{font-size:.75rem;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ph h3{font-size:1rem;margin:2px 0 8px}
+.ph ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--muted)}
+.daily{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.daily div{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:.88rem}
+
+/* jobs */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td a{color:var(--accent);font-weight:600}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+.rounds{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:.9rem}
+.rounds b{font-family:var(--display);display:block;margin-bottom:4px}
+.qlist{display:flex;flex-direction:column;gap:8px}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.q:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}
+.q input{margin-top:4px;accent-color:var(--ok)}
+.q .qt{font-weight:500}
+.q .qm{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:.78rem;color:var(--muted)}
+.q .qm a{color:var(--accent)}
+.pill.gd{background:var(--hot-soft);color:var(--hot)}
+.rq{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.rq h3{font-size:.95rem;margin-bottom:6px}
+.rq li{font-size:.85rem;margin-bottom:6px;color:var(--ink)}
+.rq ul{list-style:disc;padding-left:18px;gap:0}
+@media (prefers-reduced-motion:reduce){.node{transition:none}.node:hover{transform:none}}
+.svg{vertical-align:-3px;flex:none;margin-right:4px}
+nav.tabs a{display:inline-flex;align-items:center}
+/* Daily calendar */
+.today{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.today-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.today-h h2{font-size:1.35rem}
+.phase{font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.dmeta{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.dbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.dbar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.tasks{display:flex;flex-direction:column;gap:6px}
+.task{display:grid;grid-template-columns:22px 64px minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line);border-radius:10px}
+.task:has(input:checked){background:var(--ok-soft);border-color:var(--ok)}
+.task:has(input:checked) .tt{text-decoration:line-through;color:var(--muted)}
+.task input{margin-top:3px;accent-color:var(--ok);width:16px;height:16px}
+.task .tm{font-size:.75rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.task .tt b{font-family:var(--display);font-weight:700}
+.task .tt small{display:block;color:var(--muted);font-size:.8rem}
+.task.fixed{background:var(--bg);border-style:dashed}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px}
+.tag.c{background:var(--accent-soft);color:var(--accent)} .tag.b{background:var(--hot-soft);color:var(--hot)} .tag.a{background:var(--ok-soft);color:var(--ok)} .tag.e{background:var(--line);color:var(--ink)}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}
+.calnav button{font:inherit;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.calnav button:disabled{opacity:.35;cursor:default}
+.calnav h3{font-size:1.1rem}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .dow{font-size:.72rem;font-weight:600;color:var(--muted);text-align:center;padding-bottom:2px}
+.cal button{font:inherit;text-align:left;min-height:64px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:5px 6px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:3px;min-width:0}
+.cal button:hover{border-color:var(--accent)}
+.cal button.sel{outline:2px solid var(--accent);outline-offset:1px}
+.cal button.is-today .dn{background:var(--accent);color:var(--surface);border-radius:999px;padding:0 6px}
+.cal button.we{background:var(--bg)}
+.cal button.done{background:var(--ok-soft);border-color:var(--ok)}
+.cal .dn{font-weight:700;font-size:.85rem;align-self:flex-start;font-variant-numeric:tabular-nums}
+.cal .dl{font-size:.68rem;color:var(--muted);line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cal .mb{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:auto}
+.cal .mb i{display:block;height:100%;background:var(--ok)}
+.cal .empty{visibility:hidden}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.78rem;color:var(--muted);margin-top:10px}
+.jsum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.jsum button{font:inherit;font-size:.82rem;font-weight:600;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.jsum button.on{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.jday{margin:18px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.jday h3{font-size:1.1rem}
+.jday span{font-size:.82rem;color:var(--muted)}
+.jrun{font-size:.8rem;color:var(--muted);margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.jrun b{color:var(--ink);font-variant-numeric:tabular-nums}
+.jcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.jcard[data-s="applied"]{border-left-color:var(--accent)} .jcard[data-s="interview"]{border-left-color:var(--hot)} .jcard[data-s="offer"]{border-left-color:var(--ok)} .jcard[data-s="rejected"]{opacity:.6} .jcard[data-s="skip"]{opacity:.5}
+.jcard .co{font-size:.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.jcard a.jt{font-family:var(--display);font-weight:700;color:var(--ink);text-decoration:none;font-size:1rem}
+.jcard a.jt:hover{text-decoration:underline}
+.jcard .jm{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:3px}
+.jcard .jy{font-size:.76rem;color:var(--muted);margin-top:4px;font-style:italic}
+.jcard select,.jcard input{font:inherit;font-size:.82rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 6px}
+.jcard .jctl{display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:130px}
+.jempty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--muted)}
+@media (max-width:560px){.jcard{grid-template-columns:minmax(0,1fr)}.jcard .jctl{flex-direction:row;min-width:0}}
+@media (max-width:560px){.cal button{min-height:48px;padding:4px}.cal .dl{display:none}.task{grid-template-columns:22px minmax(0,1fr)}.task .tm{grid-column:2}}
+</style>
+
+<div class="wrap">
+  <h1>AI Interview Roadmap</h1>
+  <p class="sub">What to learn for NVIDIA, Google, Apple, OpenAI and other AI teams. Click any box to see its topics and tick them off.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#daily"><i class="ic" data-ic="calendar"></i>Daily calendar</a>
+    <a href="#jobboard"><i class="ic" data-ic="briefcase"></i>Jobs by date</a>
+    <a href="#roadmap"><i class="ic" data-ic="map"></i>Roadmap</a>
+    <a href="#companies"><i class="ic" data-ic="building"></i>Company focus</a>
+    <a href="#questions"><i class="ic" data-ic="chat"></i>Real questions</a>
+    <a href="#plan"><i class="ic" data-ic="calendar"></i>Weekly plan</a>
+    <a href="#jobs"><i class="ic" data-ic="briefcase"></i>Jobs to apply</a>
+  </nav>
+
+  <section id="v-daily" hidden>
+    <div class="today" id="dcard"></div>
+    <div class="calnav"><button type="button" id="calprev" aria-label="Previous month">‹ Prev</button><h3 id="calttl"></h3><button type="button" id="calnext" aria-label="Next month">Next ›</button></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend2"><span><span class="tag c">Tech</span>coding, ML, design, projects</span><span><span class="tag b">Behavioral</span>stories</span><span><span class="tag a">Apply</span>referrals, applications</span><span><span class="tag e">English</span>speaking</span></div>
+    <p class="note">Plan: Dec 2, 2026 – Mar 31, 2027. Weekdays ≈ 3 h after office work; weekends ≈ 6 h; Friday is a light day. Ticks are saved in this browser. Tap any day to see its list.</p>
+  </section>
+
+  <section id="v-jobboard" hidden>
+    <div class="jsum" id="jsum"></div>
+    <p class="legend" id="jupd"></p>
+    <div id="jlist"><div class="jempty">Loading jobs…</div></div>
+    <p class="note">New jobs from the job watcher (every 4 hours): Bay Area, 1–3 years, matches your resume. Grouped by the day they were found (Pacific time), then by run. Your status and notes are saved in this browser.</p>
+  </section>
+
+  <section id="v-roadmap">
+    <div class="cobar" id="cobar"><span>Highlight for</span></div>
+    <div class="grid">
+      <div class="flow" id="flow"></div>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section id="v-companies" hidden>
+    <p class="legend">More blue blocks = more important in that company's interviews.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="v-questions" hidden>
+    <div class="cobar" id="qco"></div>
+    <div class="rounds" id="qrounds"></div>
+    <div class="cobar" id="qtopic"></div>
+    <p class="legend" id="qcount"></p>
+    <div class="qlist" id="qlist"></div>
+    <p class="note">Collected from candidate reports (Glassdoor, LeetCode Discuss, 1point3acres) and prep sites, 2025–2026. Items marked [guide] come from prep sites and were not confirmed as asked. Full report: reports/AI interview questions by company.md</p>
+  </section>
+
+  <section id="v-plan" hidden>
+    <div class="tl" id="tl"></div>
+    <h3 style="margin-top:22px">Every single day</h3>
+    <div class="daily">
+      <div><i class="ic" data-ic="dsa"></i>2 LeetCode problems (45 min)</div>
+      <div><i class="ic" data-ic="book"></i>1 LLM concept (30 min)</div>
+      <div><i class="ic" data-ic="py"></i>Build on the portfolio project (1 hr)</div>
+      <div><i class="ic" data-ic="people"></i>Weekends: 1 mock interview + 3 referral messages</div>
+    </div>
+  </section>
+
+  <section id="v-jobs" hidden>
+    <div class="filter cobar" id="jobfilter"></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Company</th><th>Role</th><th>Fit</th><th>Link</th></tr></thead>
+      <tbody id="jobrows"></tbody>
+    </table></div>
+    <p class="note">Full list of 186 roles: GenAI_job_list.md in your TTD_2026 folder. Roles open and close fast, so apply to new ones first.</p>
+  </section>
+</div>
+
+<script>
+const IC={
+py:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>',
+ml:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+dl:'<circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12l10-6M7 12l10 6"/>',
+gen:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01"/>',
+mlsd:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+sd:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+gpu:'<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>',
+beh:'<path d="M4 5h16v11H9l-5 4z"/>',
+dsa:'<path d="M8 4C6 4 6 6 6 8s-2 4-2 4 2 0 2 4 0 4 2 4M16 4c2 0 2 2 2 4s2 4 2 4-2 0-2 4 0 4-2 4"/>',
+map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+building:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 13h18"/>',
+book:'<path d="M4 4h6a2 2 0 012 2v14a2 2 0 00-2-2H4zM20 4h-6a2 2 0 00-2 2v14a2 2 0 012-2h6z"/>',
+people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1.5 6 4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>'};
+function ic(k){return '<svg class="svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IC[k]||"")+'</svg>'}
+document.querySelectorAll("i.ic").forEach(e=>e.outerHTML=ic(e.dataset.ic));
+const AREAS=[
+ {id:"py",name:"Python & engineering",sub:"The base for everything",why:"Interviewers expect clean, tested, production-style Python.",
+  items:["Advanced Python: async, generators, decorators","Type hints and dataclasses","PyTorch basics in depth","Testing with pytest","Git, code review, clean code","Docker and CI/CD","One cloud well (AWS / GCP / Azure)"],tip:"You already use Python daily. Spend only 1 week here."},
+ {id:"ml",name:"ML fundamentals",sub:"Theory questions in ML rounds",why:"Every ML interview asks these in the first 15 minutes.",
+  items:["Bias-variance, overfitting, regularization","Loss functions, gradient descent, Adam","Precision, recall, F1, AUC","Ranking metrics: NDCG, MRR, Recall@k","Linear/logistic regression, trees, boosting","Class imbalance and data leakage","Probability, statistics, A/B testing"]},
+ {id:"dl",name:"Deep learning & LLMs",sub:"How the models work inside",why:"AI teams ask you to explain transformers on a whiteboard.",
+  items:["Neural nets, backprop, normalization","Transformer and self-attention","Multi-head attention, positional encoding","Tokenization and embeddings","Pretraining, fine-tuning, LoRA / PEFT","RLHF and DPO","Decoding: temperature, top-k, top-p","Context window and KV cache","Why models hallucinate"],tip:"Code a tiny transformer from scratch in PyTorch. It answers half the questions."},
+ {id:"gen",name:"GenAI engineering",sub:"Your strongest area, go deeper",why:"This is what you will build on the job, and your best story.",
+  items:["RAG: chunking, embeddings, vector DBs","Hybrid search and reranking","Agents: tool calling, ReAct, planning","Multi-agent systems and memory","MCP servers","Evaluation: LLM-as-judge, golden sets","Faithfulness and retrieval metrics","Guardrails: prompt injection, PII","Tracing, cost and latency tracking"],tip:"Turn your Lam evaluation harness into a public project with numbers."},
+ {id:"mlsd",name:"ML / LLM system design",sub:"The round that decides your level",why:"A strong design round can lift you a full level.",
+  items:["Design RAG for 1M+ documents","Design a chatbot / agent platform","Design search or recommendation ranking","Design an LLM evaluation pipeline","Latency vs cost vs quality tradeoffs","Caching, batching, model routing","Fallbacks, monitoring, drift"],tip:"Practice speaking: requirements → data → model → serving → eval → monitoring."},
+ {id:"sd",name:"General system design",sub:"APIs, databases, scale",why:"Google and OpenAI ask classic design even for AI roles.",
+  items:["REST and gRPC API design","Load balancing and CDNs","Caching with Redis","SQL vs NoSQL, indexing","Sharding and replication","Queues: Kafka, async jobs","Rate limiting","CAP theorem, consistency","Microservices, Kubernetes basics"]},
+ {id:"gpu",name:"GPU & inference",sub:"Must-have for NVIDIA",why:"NVIDIA expects you to know why models are fast or slow on GPUs.",
+  items:["What a GPU is: cores, memory, bandwidth","CUDA concepts: threads, blocks, kernels","Quantization: INT8, FP8, 4-bit","Distillation and pruning","vLLM, TensorRT-LLM, Triton, NIM","Batching, KV cache, speculative decoding","Data / tensor / pipeline parallelism"],tip:"Benchmark one model with vLLM vs plain Hugging Face and write up the speedup."},
+ {id:"beh",name:"Behavioral",sub:"Stories in STAR format",why:"Many good engineers fail here. Prepare like a coding round.",
+  items:["Story: hard technical problem","Story: conflict with a teammate","Story: a failure and what you learned","Story: leading without a title","Story: working with unclear goals","Story: biggest impact (with numbers)","Why this company? (one per company)"]}
+];
+const DSA={id:"dsa",name:"Coding / DSA",sub:"Every day, from week 1 to the last interview",why:"The first filter at all big tech. Runs beside every other step.",
+  items:["Arrays, strings, hash maps","Two pointers, sliding window","Stacks, queues, heaps","Linked lists","Trees, BST, tries","Graphs: BFS, DFS, topological sort","Binary search","Recursion and backtracking","Dynamic programming","Intervals, greedy, sorting","Big-O time and space"],tip:"Target: NeetCode 150, then company-tagged questions. 2 problems a day."};
+const ALL=[DSA,...AREAS];
+
+// importance 1-5 per company
+const CO={
+ NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:3,must:"GPU/CUDA basics, TensorRT-LLM, NIM, NeMo"},
+ Google:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:4,gpu:2,beh:4,must:"Hardest coding bar. Googleyness stories. Gemini / Vertex AI"},
+ Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,must:"On-device ML, privacy, model compression, Core ML"},
+ OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast"},
+ Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,must:"Spark, data pipelines, SQL, Mosaic AI"},
+ ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,must:"Enterprise agents, agent evaluation, workflows"}
+};
+
+const STORE="ai-roadmap-v1";
+let done={}; try{done=JSON.parse(localStorage.getItem(STORE)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(done))}catch(e){}}
+let sel="gen", company=null;
+
+const arrow='<div class="arrow"><svg width="16" height="26" viewBox="0 0 16 26"><path d="M8 0v20" stroke="currentColor" stroke-width="2" fill="none" style="color:var(--line)"/><path d="M2 16l6 8 6-8" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--line)"/></svg></div>';
+
+function progress(a){const n=a.items.filter((_,i)=>done[a.id+i]).length;return [n,a.items.length]}
+function renderFlow(){
+  const f=document.getElementById("flow");
+  let h=`<button class="lane" data-id="dsa" title="Coding / DSA"><b>DSA EVERY DAY</b></button>`;
+  h+=`<div class="start">Start: Nov 2026</div>`;
+  AREAS.forEach((a,i)=>{
+    const [n,t]=progress(a); const imp=company?CO[company][a.id]:0;
+    h+=`<div class="step">${arrow}<button class="node ${sel===a.id?"sel":""} ${imp>=4?"focus":""} ${n===t?"done":""}" data-id="${a.id}">
+      <span class="num">${n===t?ic("check"):i+1}</span>
+      <span class="t"><strong>${ic(a.id)} ${a.name}</strong><small>${a.sub}</small></span>
+      <span class="meta">${imp>=4?`<span class="pill hot">Key for ${company}</span>`:""}<span class="bar"><i style="width:${n/t*100}%"></i></span><small style="color:var(--muted);font-size:.72rem">${n}/${t}</small></span>
+    </button></div>`;
+  });
+  h+=`<div class="step">${arrow}</div><div class="end">${ic("target")} Interview ready, apply with referrals</div>`;
+  f.innerHTML=h;
+  f.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{sel=b.dataset.id;renderFlow();renderPanel()});
+}
+function renderPanel(){
+  const a=ALL.find(x=>x.id===sel); const p=document.getElementById("panel");
+  const imp=company?CO[company][a.id]:null;
+  p.innerHTML=`<h2>${ic(a.id)} ${a.name}</h2><p class="why">${a.why}</p>
+   ${imp?`<p class="why"><span class="pill hot">${company}: importance ${imp} of 5</span></p>`:""}
+   <ul>${a.items.map((it,i)=>`<li><label><input type="checkbox" id="c-${a.id}${i}" data-k="${a.id}${i}" ${done[a.id+i]?"checked":""}><span>${it}</span></label></li>`).join("")}</ul>
+   ${a.tip?`<div class="tip"><b>Tip:</b> ${a.tip}</div>`:""}${(()=>{const cs=company?[company]:Object.keys(QA);const r=[];cs.forEach(c=>(QA[c]||{q:[]}).q.forEach(x=>{if(x.c===a.id)r.push([c,x])}));
+     if(!r.length)return company?`<div class="rq"><h3>Real questions at ${company}</h3><p class="why">None reported for this topic yet.</p></div>`:"";
+     return `<div class="rq"><h3>Real questions asked${company?" at "+company:""}</h3><ul>${r.slice(0,6).map(([c,x])=>`<li>${company?"":"<b>"+esc(c)+":</b> "}${esc(x.q)}</li>`).join("")}</ul>${r.length>6?`<a href="#questions" style="color:var(--accent);font-size:.85rem">See all ${r.length} →</a>`:""}</div>`})()}`;
+  p.querySelectorAll("input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;save();renderFlow()});
+}
+function renderCobar(){
+  const c=document.getElementById("cobar");
+  c.innerHTML='<span>Highlight for</span>'+["All",...Object.keys(CO)].map(k=>`<button class="${(company||"All")===k?"on":""}" data-c="${k}">${k}</button>`).join("");
+  c.querySelectorAll("button").forEach(b=>b.onclick=()=>{company=b.dataset.c==="All"?null:b.dataset.c;renderCobar();renderFlow();renderPanel()});
+}
+function renderCards(){
+  document.getElementById("cards").innerHTML=Object.entries(CO).map(([k,v])=>`<div class="card"><h3>${k}</h3>
+   <div class="bars">${ALL.map(a=>`<div class="row"><span>${ic(a.id)} ${a.name.split(" ")[0]==="Coding"?"DSA":a.name.split(/ [&/]/)[0]}</span><span class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=v[a.id]?"f":""}"></i>`).join("")}</span></div>`).join("")}</div>
+   <div class="must"><b>Extra:</b> ${v.must}</div></div>`).join("");
+}
+const PLAN=[
+ {wk:"Weeks 1–4 · Dec",t:"Foundations",l:["DSA: arrays, hashing, two pointers","ML fundamentals review","Transformer from scratch","Start portfolio repo"]},
+ {wk:"Weeks 5–8 · Jan",t:"Go deep on GenAI",l:["DSA: trees, graphs","RAG + agents + evals in depth","Publish eval-harness project","Send referral requests"]},
+ {wk:"Weeks 9–12 · Feb",t:"Design + GPU",l:["DSA: DP, backtracking","ML/LLM system design (2/week)","General system design","GPU, vLLM, quantization"]},
+ {wk:"Weeks 13–16 · Mar",t:"Interview mode",l:["Mock interviews weekly","Behavioral STAR stories","Company-tagged questions","Interviews done by March"]}
+];
+function renderPlan(){document.getElementById("tl").innerHTML=PLAN.map(p=>`<div class="ph"><div class="wk">${p.wk}</div><h3>${p.t}</h3><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
+
+const J=[
+ ["Applied Materials","Data Scientist – Agentic AI / ML","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/Data-Scientist---Agentic-AI---ML_R2633850"],
+ ["Applied Materials","AI/ML Engineer","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/AI-ML-Engineer_R2631042"],
+ ["KLA","Agentic AI Software Engineer – Equipment Data Analytics","Great","https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Agentic-AI-Software-Engineer---Equipment-Data-Analytics_2641710"],
+ ["ServiceNow","Software Engineer, Agent Eval Platform","Great","https://jobs.smartrecruiters.com/ServiceNow/744000159509479"],
+ ["ServiceNow","Software Engineer, Agentic Systems – Moveworks","Great","https://jobs.smartrecruiters.com/ServiceNow/744000162190099"],
+ ["ServiceNow","ML Engineer, GAI Search Platform – Moveworks","Good","https://jobs.smartrecruiters.com/ServiceNow/744000138174539"],
+ ["Workday","AI Engineer","Great","https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/AI-Engineer_JR-0110881"],
+ ["Workday","Machine Learning Engineer","Good","https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/Machine-Learning-Engineer_JR-0111548"],
+ ["Databricks","Associate Forward Deployed Engineer","Great","https://databricks.com/company/careers/open-positions/job?gh_jid=8910846002"],
+ ["Databricks","AI Engineer – Forward Deployed Engineering","Good","https://databricks.com/company/careers/open-positions/job?gh_jid=8546367002"],
+ ["Snowflake","Software Engineer (AI-Native), Database Engineering","Good","https://jobs.ashbyhq.com/snowflake/073c91f2-0758-4544-9297-3f48a81fb04d"],
+ ["OpenAI","Forward Deployed Engineer (FDE) – SF","Stretch","https://jobs.ashbyhq.com/openai/967f94aa-1706-4dba-ac89-bfbc2c38b688"],
+ ["OpenAI","Software Engineer, API Agents","Stretch","https://jobs.ashbyhq.com/openai/a6ab3111-7092-4da2-a7a6-71e01351bfda"],
+ ["OpenAI","Software Engineer, Agent Platform","Stretch","https://jobs.ashbyhq.com/openai/783704d7-5afa-45aa-899b-1d6799f73004"],
+ ["Amazon","Delivery Consultant – GenAI/ML, AWS","Good","https://www.amazon.jobs/en/jobs/10446961/delivery-consultant-genai-ml-data-science-professional-services-aws-industries"],
+ ["Amazon","ML Engineer II, AWS Inference Optimization","Good","https://www.amazon.jobs/en/jobs/10587705/machine-learning-engineer-ii-aws-inference-optimization"],
+ ["NVIDIA","Senior AI Agent Test Developer (SDET)","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Agent-Test-Developer--SDET_JR2029313"],
+ ["NVIDIA","Senior AI Engineer","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Engineer_JR2025309"],
+ ["NVIDIA","Senior Software Engineer, Agentic AI","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agentic-AI_JR2017340"],
+ ["Google","SWE III, AI Agent Architecture","Good","https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture"],
+ ["Google","ML Engineer, Agents & TrustGraph, Google Ads","Good","https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-aiml-expert-for-agents-and-trustgraph-google-ads"],
+ ["Google","SWE III, AI/ML GenAI, Google Workspace","Good","https://www.google.com/about/careers/applications/jobs/results/121215133593543366-software-engineer-iii-aiml-genai-google-workspace"],
+ ["Apple","Search: generative AI (Cupertino)","Search","https://jobs.apple.com/en-us/search?search=generative%20AI&location=santa-clara-valley-cupertino-SCV"],
+ ["AMD","Search: LLM (California)","Search","https://careers.amd.com/careers-home/jobs?keywords=LLM&location=California"],
+ ["Salesforce","Search: Agentforce AI engineer","Search","https://careers.salesforce.com/en/jobs/?search=agentforce%20AI%20engineer&country=United+States+of+America"],
+ ["Tesla","Search: generative AI","Search","https://www.tesla.com/careers/search/?query=generative%20AI&site=US"]
+];
+let jf="All";
+function renderJobs(){
+  const cos=["All",...new Set(J.map(j=>j[0]))];
+  const f=document.getElementById("jobfilter");
+  f.innerHTML=cos.map(c=>`<button class="${jf===c?"on":""}" data-c="${c}">${c}</button>`).join("");
+  f.querySelectorAll("button").forEach(b=>b.onclick=()=>{jf=b.dataset.c;renderJobs()});
+  const cls={Great:"pill",Good:"pill",Stretch:"pill hot",Search:"pill"};
+  document.getElementById("jobrows").innerHTML=J.filter(j=>jf==="All"||j[0]===jf).map(j=>`<tr><td><strong>${j[0]}</strong></td><td>${j[1]}</td><td><span class="${cls[j[2]]}">${j[2]}</span></td><td><a href="${j[3]}" target="_blank" rel="noopener">Open</a></td></tr>`).join("");
+}
+
+const QA={"NVIDIA": {"r": "NVIDIA has no central hiring pool. Each hiring manager runs their own loop with interviewers from their team. You cannot interview with several teams at the same time, but you can apply to another team right after a rejection (interviewing.io).", "q": [{"c": "dsa", "t": "Coding (ML)", "q": "\"Implement multi headed self attention\"", "d": "DL Engineer, Santa Clara; date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.co.in/Interview/NVIDIA-Deep-Learning-Engineer-Interview-Questions-EI_IE7633.0,6_KO7,29.htm"}, {"c": "dsa", "t": "Coding (ML)", "q": "ML coding round: \"implement dropout, batchnorm, softmax\"", "d": "DL Engineer; date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/NVIDIA-Deep-Learning-Engineer-Interview-Questions-EI_IE7633.0,6_KO7,29.htm"}, {"c": "dsa", "t": "Coding (ML)", "q": "\"Implement a convolutional layer in Python\"", "d": "DL Software Engineer; date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/NVIDIA-Deep-Learning-Software-Engineer-Interview-Questions-EI_IE7633.0,6_KO7,38.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "Serialize and deserialize a binary tree", "d": "DL SWE (Inference), 2025-06-04, rejected", "s": "LeetCode Discuss 6809037 via Calibrd", "u": "https://www.calibrd.com/interview-prep/nvidia-interview"}, {"c": "dsa", "t": "Coding/DSA", "q": "Strings; a hash map written without the STL", "d": "Role not stated, 2026-02-01", "s": "LeetCode Discuss 7542688 via Calibrd", "u": "https://www.calibrd.com/interview-prep/nvidia-interview"}, {"c": "dsa", "t": "Coding/DSA", "q": "Debugging round: \"make all test cases pass\"", "d": "DL SWE onsite, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "dsa", "t": "Coding (LLM)", "q": "Implement beam search for LLM inference and explain the time cost of each step", "d": "LLM roles, phone screen in PyTorch", "s": "interviewing.io", "u": "https://interviewing.io/nvidia-interview-questions"}, {"c": "ml", "t": "ML fundamentals", "q": "\"Could you please briefly explain how gradient descent works?\" / \"Is there any guarantee that we can reach the global optimum?\"", "d": "DL SWE screen, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "ml", "t": "ML fundamentals", "q": "Full-batch vs mini-batch vs SGD pros and cons; \"Do you mean it has higher bias or higher variance?\"; which finds a deep global minimum past a shallow local one", "d": "DL SWE screen, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "ml", "t": "ML fundamentals", "q": "Sharp, medium or flat minima, which do you choose? \"Would you choose a large batch size or small batch size?\" If g_train ≠ g_population, full-batch or SGD?", "d": "DL SWE screen, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "dl", "t": "DL & LLMs", "q": "\"LLM basics\" round (transformer questions; wording not given)", "d": "DL SWE onsite, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "dl", "t": "DL & LLMs", "q": "\"describe some open source LLM architectures such as Llama, Gemma or Mistral\"", "d": "Senior Solutions Architect, 2025", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/NVIDIA-Senior-Solution-Architect-Interview-Questions-EI_IE7633.0,6_KO7,32.htm"}, {"c": "dl", "t": "DL & LLMs", "q": "Phone-screen topics: mixture of experts, beam search, KV-cache decoding, LoRA, distributed computing", "d": "LLM roles", "s": "interviewing.io", "u": "https://interviewing.io/nvidia-interview-questions"}, {"c": "mlsd", "t": "ML/LLM design", "q": "Design an LLM that handles images and dialogue, ending with dialogue-to-speech", "d": "DL SWE onsite R2, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "mlsd", "t": "ML/LLM design", "q": "Fine-tune a pretrained LLM into a VLM with few SFT examples and a pretrained vision backbone; pretraining data, fast fine-tuning", "d": "DL SWE onsite R3, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"deploying LLM models in a cost-effective manner\"", "d": "Senior SA, 2025", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/NVIDIA-Senior-Solution-Architect-Interview-Questions-EI_IE7633.0,6_KO7,32.htm"}, {"c": "gpu", "t": "GPU & inference", "q": "Deep dive on the candidate's own CUDA kernels; model serving and vLLM follow-ups", "d": "DL SWE (Inference), 2025-06-04", "s": "LeetCode Discuss 6809037 via Calibrd", "u": "https://www.calibrd.com/interview-prep/nvidia-interview"}, {"c": "gpu", "t": "GPU & inference", "q": "How TensorRT engine building works; approach to a custom operator; batching approaches; autoregressive decoding bottlenecks; expose a FlashAttention variant through an API; distributed-training communication bottlenecks", "d": "\"Computer Architecture - LLM\"-type new grad, published 2026-04-07", "s": "ExtraBrain", "u": "https://extrabrain.app/interview-questions/how-i-nailed-my-nvidia-new-grad-interview-in-2026-extrabrain/"}, {"c": "gpu", "t": "GPU & inference", "q": "What a KV cache and FlashAttention are; how TensorRT-LLM and vLLM work", "d": "Inference interviews", "s": "AI Engineering Insider", "u": "https://aiengineeringinsider.substack.com/p/you-should-never-walk-into-an-inference"}, {"c": "gen", "t": "GenAI eng.", "q": "\"tell me about the project related to rag and what worked and what did not\"", "d": "Senior SA, 2025", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/NVIDIA-Senior-Solution-Architect-Interview-Questions-EI_IE7633.0,6_KO7,32.htm"}, {"c": "beh", "t": "Behavioral", "q": "Proudest project; a project that failed; detailed resume questions", "d": "DL SWE, 2025", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/nvidia-deep-learning-interview/"}, {"c": "beh", "t": "Behavioral", "q": "\"why Nvidia? Tell me about yourself.\"", "d": "Solutions Architect, 2025", "s": "Glassdoor snippet", "u": "https://www.glassdoor.ca/Interview/NVIDIA-Solutions-Architect-Interview-Questions-EI_IE7633.0,6_KO7,26.htm"}]}, "OpenAI": {"r": "The reported SWE/MTS path is: an optional OA (HackerRank-style, about 2 problems in 90-120 minutes, more common for new grads), then a recruiter screen (background, why OpenAI, your views on AI), then a technical screen (two 60-minute rounds on the same day, coding and system design), then a virtual onsite of 4-5 rounds: coding, system design, a 45-minute project presentation or deep dive, and 1-2 behavioral rounds.", "q": [{"c": "dsa", "t": "Coding", "q": "In-memory database: create tables, query, indexing (SQL subset with WHERE, maybe joins)", "d": "SDE phone screen, 2025", "s": "1point3acres 1125578", "u": "https://www.1point3acres.com/interview/thread/1125578"}, {"c": "dsa", "t": "Coding", "q": "Resumable iterator (pause/resume, nested structures, skip, reset); then 2D, then async", "d": "SWE, 2025", "s": "1point3acres 1102588", "u": "https://www.1point3acres.com/interview/thread/1102588"}, {"c": "dsa", "t": "Coding", "q": "Time-based key-value store (get value active at time t)", "d": "SWE, undated", "s": "HelloInterview", "u": "https://www.hellointerview.com/blog/openai-coding-questions"}, {"c": "dsa", "t": "Coding", "q": "KV store serialize/deserialize where keys and values can contain delimiters; \"Implement encode and decode for a list of strings\"", "d": "SWE, undated", "s": "HelloInterview", "u": "https://www.hellointerview.com/blog/openai-coding-questions"}, {"c": "dsa", "t": "Coding", "q": "Spreadsheet with cell references, propagation and cycle detection", "d": "SWE, undated", "s": "HelloInterview", "u": "https://www.hellointerview.com/blog/openai-coding-questions"}, {"c": "dsa", "t": "Coding", "q": "Unix `cd` with `.`, `..`, absolute paths, symlinks and cycle detection; multithreaded web crawler", "d": "SWE, undated", "s": "HelloInterview", "u": "https://www.hellointerview.com/blog/openai-coding-questions"}, {"c": "gpu", "t": "Coding / GPU", "q": "\"Implement a GPU scheduling system using credits\"", "d": "Glassdoor, Oct 2025", "s": "Glassdoor RVW99920714", "u": "https://www.glassdoor.co.in/Interview/OpenAI-Interview-E2210885-RVW99920714.htm"}, {"c": "dsa", "t": "Coding + design", "q": "GPU credit and CI/CD job scheduler; GPU credits plus scalable AI inference design", "d": "SWE phone screen, Jul-Sep 2025; April screen", "s": "1point3acres 1154959", "u": "https://www.1point3acres.com/interview/thread/1154959"}, {"c": "dsa", "t": "Coding", "q": "Chat interface with classes, then add status tracking and a counter; refactor nested code while keeping tests passing", "d": "SWE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/openai-software-engineer-interview"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"Design a chat application similar to ChatGPT\"", "d": "SWE, about Sep 2026, rejected", "s": "aced.io", "u": "https://www.aced.io/guides/openai-software-engineer-interview"}, {"c": "mlsd", "t": "ML/LLM design", "q": "GPU job scheduler for a text-to-video service (one GPU per task, fair queueing, preemption, cancellation)", "d": "PracHub, partly 2026, unverified", "s": "PracHub", "u": "https://prachub.com/interview-questions/design-a-text-to-video-gpu-job-scheduler-with-one-gpu-per-task-and-fair-queueing"}, {"c": "gen", "t": "GenAI eng.", "q": "\"Design a retrieval-augmented generation system over a customer's private data.\"", "d": "FDE, about May 2026", "s": "aced.io FDE", "u": "https://www.aced.io/guides/openai-forward-deployed-engineer-interview/questions"}, {"c": "gen", "t": "GenAI eng.", "q": "\"What evaluation would catch failures before a customer sees them?\"", "d": "FDE sample", "s": "aced.io FDE", "u": "https://www.aced.io/guides/openai-forward-deployed-engineer-interview"}, {"c": "sd", "t": "General design", "q": "Payment processing (retries, idempotency); Slack at 100x/1000x; job scheduler with fault tolerance", "d": "SWE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/openai-software-engineer-interview"}, {"c": "sd", "t": "General design", "q": "\"Design a system to schedule jobs in a distributed environment.\"", "d": "FDE, about Aug 2026", "s": "aced.io FDE", "u": "https://www.aced.io/guides/openai-forward-deployed-engineer-interview/questions"}, {"c": "beh", "t": "Behavioral", "q": "\"Why OpenAI, and why not another AI lab?\"; \"How could AI go wrong, and what role do engineers play in preventing that?\"", "d": "SWE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/openai-software-engineer-interview"}, {"c": "beh", "t": "Behavioral", "q": "\"Your largest customer is advocating for a new feature not in your roadmap. What do you do?\"; \"Tell me about a time you made a mistake\"", "d": "FDE, about Sep-Oct 2026", "s": "aced.io FDE", "u": "https://www.aced.io/guides/openai-forward-deployed-engineer-interview/questions"}]}, "Google": {"r": "Reported Google MLE / SWE-ML loops have phone screens on coding plus \"core ML theory\", then an onsite of about 4 rounds: DSA, ML system design, ML domain deep dive, and Googleyness (Glassdoor RVW103308227). An April 2026 L4/L5 MLE loop had 2 virtual and 2 onsite rounds (LeetCode Discuss). SWE III (ML) reports often show about three coding rounds, one ML domain round and a G&L round ([LeetCode report](", "q": [{"c": "dsa", "t": "Coding/DSA", "q": "\"Decode string with tree traversal\"", "d": "MLE L4, onsite Sep 2026", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "dsa", "t": "Coding/DSA", "q": "Rotate an image stored as a 1D array", "d": "L4 SWE AI/ML, Fall 2026", "s": "Blind", "u": "https://www.teamblind.com/post/google-l4-swe-aiml-interview-questions-fall-2026-jcz0wdty"}, {"c": "dsa", "t": "Coding/DSA", "q": "On-call schedule problem, similar to Meeting Rooms I", "d": "MLE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "dsa", "t": "Coding/DSA", "q": "\"Coin Change\"; longest palindromic subsequence with DP; diameter of a binary tree", "d": "AI Engineer Intern, Jan 2026 (below target level)", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "dsa", "t": "Coding / ML", "q": "\"Minimum-Distance Grid Placement\" (ML interview); \"BFS Graph Interview: Shortest Paths and Failure Radius\"; \"Greedy Note Grouping and Finger Assignment\"", "d": "ML/SWE reports, Nov 2026 (titles only)", "s": "1point3acres", "u": "https://www.1point3acres.com/interview/company/google/machine-learning-engineer"}, {"c": "ml", "t": "ML fundamentals", "q": "How to decide a model is good enough; how to improve the user experience; why GPUs train faster than CPUs", "d": "SWE III ML domain round", "s": "LeetCode report", "u": "https://leetcode.com/discuss/post/5525783/google-swe-iii-ml-interview-experience-r-nhht/"}, {"c": "mlsd", "t": "ML domain", "q": "\"Tell me about a machine learning project you worked on\"; \"Improve a given system with your specialization: recommendations, natural language processing, or computer vision\"", "d": "MLE, undated (older)", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"Design an ML experiment tracking and analysis platform.\"", "d": "MLE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "gen", "t": "GenAI eng.", "q": "\"Design an LLM-based Q&A System.\"", "d": "Staff MLE (above target), undated", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "gen", "t": "GenAI design", "q": "GenAI system design in the ML domain round", "d": "Google interview", "s": "Glassdoor RVW101850421", "u": "https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW101850421.htm"}, {"c": "sd", "t": "General design", "q": "\"Design a distributed logging system.\"; \"Design a task scheduler.\"", "d": "MLE L4 Sep 2026; MLE undated", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "beh", "t": "Behavioral", "q": "\"How would you manage multiple deadlines?\"", "d": "MLE L4, Sep 2026", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}, {"c": "beh", "t": "Behavioral", "q": "\"Tell me about a time when you handled a difficult stakeholder\"; \"Describe a time you displayed 'Googleyness' in your work\"; \"Tell me about a skill you recently learned\"", "d": "MLE, undated", "s": "aced.io", "u": "https://www.aced.io/guides/google-machine-learning-engineer-interview/experiences"}]}, "Apple": {"r": "Apple publishes nothing official, and loops are \"extremely team-specific\" (Linkjob.ai Apple, 2026-06-23). A common shape is: a recruiter screen (about 30 minutes), 1-2 CoderPad Python screens (45-60 minutes each), an optional take-home for some teams, then an onsite of 5-8 rounds (1-2 coding, 1-2 ML fundamentals, 1 ML system design, 1 behavioral, 1-2 hiring manager), then a hiring-committee review.", "q": [{"c": "dsa", "t": "Coding/DSA", "q": "Grid of villages (0), wells (1), walls (-1): distance from each village to the nearest well (multi-source BFS)", "d": "MLE, article 2026-06-23", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "dsa", "t": "Coding/DSA", "q": "Topological sort with BFS (Kahn's); min-heap vs max-heap cost; why heap construction is linear", "d": "MLE, 2026-06-23", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "dsa", "t": "Coding/DSA", "q": "DSA problem that pivoted into GenAI (embeddings, vector DBs, hallucinations) in one 45-minute screen", "d": "MLE, 2025", "s": "SpaceComplexity", "u": "https://spacecomplexity.ai/blog/apple-machine-learning-engineer-interview"}, {"c": "dsa", "t": "Coding/DSA", "q": "45-minute CoderPad screen with ML-flavored coding", "d": "MLE Cupertino, 2025-11-17, no offer", "s": "Jointaro", "u": "https://www.jointaro.com/interviews/companies/apple/experiences/machine-learning-engineer-cupertino-california-november-17-2025-no-offer-positive-b49ee1c8/"}, {"c": "dsa", "t": "Coding (ML)", "q": "Write an L2 norm in NumPy alongside a LeetCode medium", "d": "Apple, Glassdoor", "s": "Glassdoor RVW97674157", "u": "https://www.glassdoor.co.uk/Interview/Apple-Interview-E1138-RVW97674157.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "Implement k-means and explain its convergence", "d": "MLE, date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/Apple-Machine-Learning-Engineer-Interview-Questions-EI_IE1138.0,5_KO6,31.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "XGBoost (what boosting optimizes, overfitting control); Word2Vec CBOW vs Skip-gram and negative sampling; regression-tree split cost with Var(X)=E[X²]−E[X]²; probability that n dice sum to M; CLT; MGFs", "d": "MLE, 2026-06-23", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "dl", "t": "DL & LLMs", "q": "\"What is KV cache?\" and how it helps LLM inference", "d": "MLE, date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.ca/Interview/Apple-Machine-Learning-Engineer-Interview-Questions-EI_IE1138.0,5_KO6,31.htm"}, {"c": "dl", "t": "DL & LLMs", "q": "Implement BatchNorm after a project discussion", "d": "Senior MLE (above target), 2025-04-01", "s": "Jointaro", "u": "https://www.jointaro.com/interviews/companies/apple/experiences/senior-machine-learning-engineer-cupertino-ca-april-1-2025-no-offer-neutral-b8ef5499/"}, {"c": "gen", "t": "GenAI eng.", "q": "Hallucination handling, embeddings; NLP next-word prediction", "d": "Full loop, 2025", "s": "Medium", "u": "https://pranalibose.medium.com/my-complete-apple-interview-experience-2025-c56b14cc43f4"}, {"c": "gen", "t": "GenAI eng.", "q": "RAG and prompt engineering vs fine-tuning", "d": "MLE, 2026-06-23 (secondhand)", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"Design a fake-news detection system for Facebook\"; labeling, evaluation, precision/recall", "d": "MLE, 2026-06-23", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "mlsd", "t": "ML/LLM design", "q": "Personalized recommendation system for Apple Music; \"How I would implement a ML feature on apple devices\"", "d": "MLE, date not visible", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/Apple-Machine-Learning-Engineer-Interview-Questions-EI_IE1138.0,5_KO6,31.htm"}, {"c": "sd", "t": "General design", "q": "Design a data-logging system for a search product; traffic peaks, aggregation, load balancing", "d": "MLE, 2026-06-23", "s": "Linkjob.ai", "u": "https://www.linkjob.ai/interview-questions/apple-machine-learning-interview/"}, {"c": "beh", "t": "Behavioral", "q": "Hiring-manager call with basic behavioral questions and a project overview", "d": "MLE Cupertino, 2025-11-17", "s": "Jointaro", "u": "https://www.jointaro.com/interviews/companies/apple/experiences/machine-learning-engineer-cupertino-california-november-17-2025-no-offer-positive-b49ee1c8/"}]}, "Databricks": {"r": "For SWE (including AI-team SWE), the reported loop is: a recruiter screen (about 30 minutes), a technical phone screen (about 1 hour, CoderPad), a hiring manager call (about 1 hour, mostly behavioral), then a 4-5 hour onsite: Coding 1 (algorithms), Coding 2, Coding (concurrency/multithreading), System Design (often in Google Docs), and Cross-functional/Behavioral. The whole process can take up to 8 weeks (interviewing.io).", "q": [{"c": "dsa", "t": "Coding", "q": "Tic-tac-toe family: \"Design Tic-Tac-Toe and QPS data structures\"; \"Generalized m x n Tic-Tac-Toe with a k-in-a-Row Win Check\"; automatic opponent; board snapshots", "d": "Intern Nov 13 2025; SWE Sep 6-18 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks/positions/software-engineer/categories/coding-and-algorithms"}, {"c": "dsa", "t": "Coding", "q": "\"Implement streaming RLE and bit-packed codec\" (compress 0 1 1 1 1 1 1 0 to \"0 1-6 0\")", "d": "New Grad, Dec 10 2025", "s": "PracHub", "u": "https://prachub.com/companies/databricks/positions/software-engineer/categories/coding-and-algorithms"}, {"c": "dsa", "t": "Coding", "q": "\"Find path in implicit Fibonacci tree\" (Hard)", "d": "New Grad Dec 10 2025; again Oct 19 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks/positions/software-engineer/categories/coding-and-algorithms"}, {"c": "dsa", "t": "Coding", "q": "\"First-Match CIDR Firewall: Status of an IP Address or a Whole CIDR Block\"", "d": "SWE, Sep 11 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks/positions/software-engineer/categories/coding-and-algorithms"}, {"c": "dsa", "t": "Coding", "q": "\"Implement a Snapshot Set Iterator\" (Hard)", "d": "SWE, Apr 12 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks/positions/software-engineer/categories/coding-and-algorithms"}, {"c": "dsa", "t": "Coding", "q": "\"Implement Column Pruning and Filter Pushdown on a Query Plan Tree\"", "d": "New Grad, Sep 11 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks"}, {"c": "dsa", "t": "Coding", "q": "Phone screen: weighted paths, house robber, LRU cache; moving average from a data stream", "d": "SWE, undated", "s": "interviewing.io", "u": "https://interviewing.io/databricks-interview-questions"}, {"c": "sd", "t": "Concurrency", "q": "\"Durable Event Writer: Concurrent Appends That Survive Crashes\"; \"Thread-Safe Durable Event Writer Shared by Thousands of Threads\"", "d": "SWE, Oct 19 / Sep 11 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks"}, {"c": "sd", "t": "Concurrency", "q": "\"Implementing an efficient logger that processes messages in a queue\"", "d": "SWE, undated", "s": "interviewing.io", "u": "https://interviewing.io/databricks-interview-questions"}, {"c": "sd", "t": "General design", "q": "Service that returns the cheapest copy of a book (\"Lowest-Price Book Aggregator Fanning Out to Hundreds of Async Bookstores\")", "d": "SWE, undated; Sep 11 2026", "s": "interviewing.io", "u": "https://interviewing.io/databricks-interview-questions"}, {"c": "sd", "t": "General design", "q": "\"Single-Machine Cache with WAL Persistence, Sharded Locks and LRU\"", "d": "New Grad, Sep 11 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks"}, {"c": "dsa", "t": "Coding (FDE)", "q": "\"Here's the written specs, please make it.\" / \"I wrote this code, only parts of it work. Find out why it's failing and fix it.\"", "d": "FDE tech screen", "s": "Prepfully", "u": "https://prepfully.com/interview-guides/databricks-forward-deployed-engineer"}, {"c": "gen", "t": "GenAI eng.", "q": "\"How did you evaluate your AI system's outputs? Were there any big failures?\"; \"When do you decide to fine-tune vs. improve the context & prompts?\"", "d": "AI FDE", "s": "Prepfully", "u": "https://prepfully.com/interview-guides/databricks-forward-deployed-engineer"}, {"c": "ml", "t": "ML fundamentals", "q": "\"How would you debug a model if the offline metrics look fine but the behavior in prod doesn't look excellent?\"; \"After deployment, a model's predictions are drifting. How do you find out why?\"", "d": "AI FDE", "s": "Prepfully", "u": "https://prepfully.com/interview-guides/databricks-forward-deployed-engineer"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"One of our enterprise customers wants an AI solution so employees can search and ask questions about their internal docs, what would you recommend?\"; batch to real-time predictions; notebook prototype to production", "d": "AI FDE", "s": "Prepfully", "u": "https://prepfully.com/interview-guides/databricks-forward-deployed-engineer"}, {"c": "py", "t": "AI-assisted SWE", "q": "\"Validate an AI-Assisted Repository Change Beyond a Successful Build\"", "d": "Senior+, Nov 11 2026", "s": "PracHub", "u": "https://prachub.com/companies/databricks"}, {"c": "beh", "t": "Behavioral", "q": "\"Tell me about a time you had a conflict with a coworker\"; \"Joining a New Team Overwhelmed by On-Call Fires: What Do You Do?\"", "d": "SWE undated; Oct 14 2026", "s": "interviewing.io", "u": "https://interviewing.io/databricks-interview-questions"}, {"c": "beh", "t": "Behavioral", "q": "\"Can you tell me about a project you owned from the first conversation to prod?\"; \"Why Databricks?\"", "d": "FDE", "s": "Prepfully", "u": "https://prepfully.com/interview-guides/databricks-forward-deployed-engineer"}]}, "ServiceNow": {"r": "A ServiceNow Associate MLE loop (about early 2026) was three rounds: DSA (60 minutes), a DP-focused round (60 minutes), and a hiring manager round (45 minutes) covering projects, internships, high-level ML, design and culture fit (Bugfree).", "q": [{"c": "dsa", "t": "Coding/DSA", "q": "Find the repeating and missing numbers; detect a linked-list cycle (Floyd's) and prove why it works; a medium graph problem; coin change with 4 variations (code one, explain three)", "d": "ServiceNow Associate MLE, ~early 2026", "s": "Bugfree", "u": "https://blog.bugfree.ai/servicenow-associate-mle-interview-experience-dsa-dp-heavy"}, {"c": "dsa", "t": "Coding/DSA", "q": "Trapping rain water; first missing positive; subarrays with exactly K distinct; bridges in a graph; LC 920 playlists (PracHub rewrites of LC hards)", "d": "ServiceNow SWE, page updated Oct 21 2026", "s": "PracHub ServiceNow", "u": "https://prachub.com/companies/servicenow"}, {"c": "gen", "t": "GenAI eng.", "q": "Prompt-writing task inside the OA, plus SQL", "d": "ServiceNow AI Engineer, 2026", "s": "Interview Query", "u": "https://www.interviewquery.com/guides/servicenow-ai-engineer"}, {"c": "dl", "t": "ML fundamentals / DL", "q": "How BERT was trained; precision and recall; clustering; document-similarity take-home", "d": "ServiceNow Senior MLE, ~2020 (old)", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/ServiceNow-Senior-Machine-Learning-Engineer-Interview-Questions-EI_IE403326.0,10_KO11,43.htm"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"How would you design moveworks copilot\"", "d": "Moveworks intern, date unknown", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/Moveworks-Mountain-View-Interview-Questions-EI_IE1730936.0,9_IL.10,23_IC1147431.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "\"a hard leet code question was asked\"; ML interviews need more depth than big-tech ML roles", "d": "Moveworks MLE, undated", "s": "Glassdoor snippet", "u": "https://www.glassdoor.com/Interview/Moveworks-Machine-Learning-Engineer-Interview-Questions-EI_IE1730936.0,9_KO10,35.htm"}]}, "Workday": {"r": "A reported Workday MLE loop (April 2026) lists \"1. Screening round (resume and ML basics) 2. ML coding round 3. Software system knowledge round 4. Data manipulation round (pandas) 5. ML theory round\", and then a hiring manager round (Glassdoor RVW101654843). There is also a \"60 min ML system design round\". One candidate said it \"starts with my projects and then an agentic AI design\" (same source).", "q": [{"c": "dl", "t": "DL & LLMs", "q": "\"Do you have experience with LLMs?\"", "d": "MLE screen, date not verified", "s": "Glassdoor Workday MLE", "u": "https://www.glassdoor.ca/Interview/Workday-Machine-Learning-Engineer-Interview-Questions-EI_IE197851.0,7_KO8,33.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "\"Partition Words Into Groups With Identical Letter Counts\"; \"Build a Fuzzy Keyword Index\"", "d": "SWE, Nov 8 2026; Apr 1 2026", "s": "PracHub Workday", "u": "https://prachub.com/companies/workday"}, {"c": "sd", "t": "Software fundamentals", "q": "\"What Happens After You Type a URL Into the Browser, in Full Detail\"; \"Design an Extensible Python File Parser\"", "d": "SWE, Nov 8 2026; Apr 1 2026", "s": "PracHub Workday", "u": "https://prachub.com/companies/workday"}, {"c": "gen", "t": "GenAI / ML design", "q": "Agentic AI design that starts from your own projects", "d": "MLE, 2025-26", "s": "Glassdoor RVW101654843", "u": "https://www.glassdoor.com/Interview/Workday-Interview-E197851-RVW101654843.htm"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"Design AI-Powered Document Search\"", "d": "SWE (ML System Design tag), Apr 1 2026", "s": "PracHub Workday", "u": "https://prachub.com/companies/workday"}, {"c": "sd", "t": "General design", "q": "\"Define and Design Reliability for Ticket Confirmation\" (idempotency)", "d": "Jun 9 2026", "s": "PracHub Workday", "u": "https://prachub.com/companies/workday"}, {"c": "beh", "t": "Behavioral", "q": "\"Project Deep Dive: Ownership, Releases, Redesign, Failure and Performance Work\"; \"Explain What You Value in Your Next Engineering Role\"", "d": "Nov 8 2026; Aug 23 2026", "s": "PracHub Workday", "u": "https://prachub.com/companies/workday"}]}, "Adobe": {"r": "A San Jose MLE (April 2026) reported an \"HR call, followed by one round on DSA. Then 5round interview loop. DSA was just 2 medium questions and another coding round had random forest implementation on a basic example\" (Glassdoor RVW105026172). One October 2025 OA had \"No DSA, but was entirely on Linear Algebra Programming\" (Glassdoor RVW101794622). Intern loops mix a LeetCode problem with \"ML approach for same problem\" ", "q": [{"c": "dsa", "t": "Coding/DSA", "q": "\"Minimum cost to make all elements same with ranged query cost\"", "d": "MLE, 2025", "s": "Glassdoor RVW101877613", "u": "https://www.glassdoor.com/Interview/Adobe-Interview-E1090-RVW101877613.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "\"Determine if a multiple-sum subarray exists\" (likely LC 523)", "d": "MLE, Aug 9 2025", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "dsa", "t": "Coding (ML)", "q": "Random forest implementation \"on a basic example\"", "d": "MLE San Jose, Apr 2026", "s": "Glassdoor RVW105026172", "u": "https://www.glassdoor.com/Interview/Adobe-Interview-E1090-RVW105026172.htm"}, {"c": "dsa", "t": "Coding (ML)", "q": "\"Implement K-means clustering from scratch\"", "d": "MLE, Jan 13 2026", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "dsa", "t": "Coding (ML)", "q": "\"implement a deep neural network for classifying images and ... for classifying phrases\"", "d": "Intern, Dec 2025", "s": "Glassdoor RVW103689334", "u": "https://www.glassdoor.com/Interview/Adobe-Interview-E1090-RVW103689334.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "\"Explain leakage, missing data, and common losses\"", "d": "MLE, Jan 13 2026", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "dl", "t": "DL & LLMs", "q": "\"What are different types of attention mechanisms used in transformers?\"; \"Given text classification problem, which is better suited - BERT or GPT?\"; explain in-context learning", "d": "MLE intern, Summer 2025", "s": "Medium", "u": "https://medium.com/@nalluripavansai/adobe-us-summer-2025-machine-learning-engineer-internship-interview-experience-11e809f8a337"}, {"c": "dl", "t": "DL & LLMs", "q": "\"Explain Transformer Attention Fundamentals\" (Hard)", "d": "MLE, May 19 2026", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "gpu", "t": "GPU & inference", "q": "\"Optimize LLM Training and Serving\" (Hard)", "d": "MLE, May 25 2026", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "gen", "t": "GenAI eng.", "q": "\"Design a natural-language AEP Q&A assistant\" (RAG + AuthN/AuthZ)", "d": "MLE, Aug 9 2025", "s": "PracHub Adobe MLE", "u": "https://prachub.com/companies/adobe/positions/machine-learning-engineer"}, {"c": "mlsd", "t": "ML/LLM design", "q": "\"Design an ML system for ETA estimation\"", "d": "MLE, Oct 2025", "s": "Glassdoor RVW101794622", "u": "https://www.glassdoor.com/Interview/Adobe-Interview-E1090-RVW101794622.htm"}, {"c": "beh", "t": "Behavioral", "q": "\"What features do you recommend for Adobe's product? Have you used Adobe's product? Why Adobe?\"", "d": "2025", "s": "Glassdoor RVW95584962", "u": "https://www.glassdoor.com/Interview/Adobe-Interview-E1090-RVW95584962.htm"}]}, "Applied Materials": {"r": "Peer phone screen, then a 24-hour take-home case study, then project deep dives, SQL and Python coding, behavioral and supply-chain questions. Evidence is thin and mostly older.", "q": [{"c": "ml", "t": "ML fundamentals", "q": "Screen \"majorly focused on Statistical theorems, probability, and how we apply these quantitative tools to solve business problems\"", "d": "Data Scientist, about 2024", "s": "Glassdoor AMAT DS", "u": "https://www.glassdoor.co.in/Interview/Applied-Materials-Data-Scientist-Interview-Questions-EI_IE1139.0,17_KO18,32.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "A better statistical approach to deal with a small dataset; regression model concepts", "d": "Undated", "s": "Glassdoor RVW51633359", "u": "https://www.glassdoor.co.in/Interview/Applied-Materials-Interview-E1139-RVW51633359.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "Solve linear regression with an L2 norm from noisy samples (paraphrased)", "d": "Algorithm Engineer, undated", "s": "Glassdoor AMAT Algorithm Engineer", "u": "https://www.glassdoor.com/Interview/Applied-Materials-Algorithm-Engineer-Interview-Questions-EI_IE1139.0,17_KO18,36.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "24-hour take-home case study, then SQL and Python coding rounds", "d": "Data Scientist", "s": "Glassdoor RVW87732133", "u": "https://www.glassdoor.com/Interview/Applied-Materials-Interview-E1139-RVW87732133.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "SQL: monthly average defect rate per product [guide]", "d": "Prep site", "s": "DataLemur", "u": "https://datalemur.com/blog/applied-materials-sql-interview-questions"}, {"c": "ml", "t": "Domain", "q": "Questions predominantly in Material Science Engineering and Electronics", "d": "Data analytics role", "s": "Glassdoor RVW87732133", "u": "https://www.glassdoor.co.uk/Interview/Applied-Materials-Interview-E1139-RVW87732133.htm"}, {"c": "gen", "t": "GenAI eng.", "q": "Interviewers asked for your thoughts about AI (only GenAI signal found)", "d": "Engineer, undated", "s": "Glassdoor AMAT Engineer", "u": "https://www.glassdoor.com/Interview/Applied-Materials-Engineer-Interview-Questions-EI_IE1139.0,17_KO18,26.htm"}]}, "KLA": {"r": "Rated 4.5/5 difficulty on Glassdoor. About 3 rounds: algorithm and aptitude questions, resume project deep dive, sometimes a research project presentation. Hiring-manager round may include a LeetCode medium.", "q": [{"c": "dl", "t": "DL & LLMs", "q": "\"How dropout works in Neural Network\"", "d": "MLE", "s": "Glassdoor KLA MLE", "u": "https://www.glassdoor.co.in/Interview/KLA-Machine-Learning-Engineer-Interview-Questions-EI_IE1557.0,3_KO4,29.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "\"Basic questions about regression and machine learning\"", "d": "MLE", "s": "Glassdoor KLA MLE", "u": "https://www.glassdoor.co.in/Interview/KLA-Machine-Learning-Engineer-Interview-Questions-EI_IE1557.0,3_KO4,29.htm"}, {"c": "ml", "t": "ML fundamentals", "q": "\"Probability question: need to know combinations\"", "d": "MLE", "s": "Glassdoor KLA MLE", "u": "https://www.glassdoor.co.in/Interview/KLA-Machine-Learning-Engineer-Interview-Questions-EI_IE1557.0,3_KO4,29.htm"}, {"c": "dl", "t": "DL & LLMs", "q": "GANs and learning-rate schedulers", "d": "ML intern, Milpitas", "s": "Glassdoor KLA Milpitas", "u": "https://www.glassdoor.com/Interview/KLA-Milpitas-Interview-Questions-EI_IE1557.0,3_IL.4,12_IC1147428.htm"}, {"c": "dsa", "t": "Coding (ML)", "q": "Implement a 1D convolution (older, 2020-2022)", "d": "Algorithms Engineer", "s": "Glassdoor KLA Algorithm Engineer", "u": "https://www.glassdoor.com/Interview/KLA-Algorithm-Engineer-Interview-Questions-EI_IE1557.0,3_KO4,22.htm"}, {"c": "dsa", "t": "Coding/DSA", "q": "LeetCode medium in the hiring-manager round; titles: bridges in a graph, Next Greater Element II", "d": "Intern / SWE", "s": "PracHub KLA", "u": "https://prachub.com/companies/kla"}, {"c": "gen", "t": "GenAI eng.", "q": "\"Talked about recent projects with focus on deep learning and GenAI. Then asked to deep dive into one project with technical details.\"", "d": "GenAI-era report", "s": "Glassdoor RVW103707706", "u": "https://www.glassdoor.co.in/Interview/KLA-Interview-E1557-RVW103707706.htm"}, {"c": "ml", "t": "Domain", "q": "Rare-defect classification; wafer-to-wafer drift [guide]", "d": "Prep site", "s": "Interviewsense", "u": "https://www.interviewsense.org/opportunities/kla-ai-ml-intern-milpitas/"}]}};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TOPN={dsa:"Coding / DSA",py:"Python & eng",ml:"ML fundamentals",dl:"DL & LLMs",gen:"GenAI eng",mlsd:"ML/LLM design",sd:"System design",gpu:"GPU & inference",beh:"Behavioral"};
+let qc="NVIDIA",qt="all";
+function qitem(c,x,i){const k="q-"+c+"-"+i;const g=/\[guide\]/i.test(x.q);
+  return `<label class="q"><input type="checkbox" id="${esc(k)}" data-k="${esc(k)}" ${done[k]?"checked":""}><div><div class="qt">${esc(x.q.replace(/\s*\[guide\]/i,""))}</div>
+  <div class="qm"><span class="pill">${ic(x.c)}${esc(TOPN[x.c])}</span>${g?'<span class="pill gd">guide</span>':""}<span>${esc(x.d)}</span>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.s)}</a>`:esc(x.s)}</div></div></label>`}
+function renderQ(){
+  const co=document.getElementById("qco");
+  co.innerHTML="<span>Company</span>"+Object.keys(QA).map(k=>`<button class="${qc===k?"on":""}" data-c="${esc(k)}">${esc(k)} <small>${QA[k].q.length}</small></button>`).join("");
+  co.querySelectorAll("button").forEach(b=>b.onclick=()=>{qc=b.dataset.c;qt="all";renderQ()});
+  document.getElementById("qrounds").innerHTML=`<b>${esc(qc)} interview rounds</b>${esc(QA[qc].r)}`;
+  const qs=QA[qc].q.map((x,i)=>[x,i]); const cats=[...new Set(qs.map(([x])=>x.c))];
+  const tp=document.getElementById("qtopic");
+  tp.innerHTML="<span>Topic</span>"+["all",...cats].map(c=>`<button class="${qt===c?"on":""}" data-t="${c}">${c==="all"?"All":esc(TOPN[c])}</button>`).join("");
+  tp.querySelectorAll("button").forEach(b=>b.onclick=()=>{qt=b.dataset.t;renderQ()});
+  const list=qs.filter(([x])=>qt==="all"||x.c===qt);
+  const n=list.filter(([x,i])=>done["q-"+qc+"-"+i]).length;
+  document.getElementById("qcount").textContent=`${list.length} questions · ${n} practiced`;
+  const L=document.getElementById("qlist"); L.innerHTML=list.map(([x,i])=>qitem(qc,x,i)).join("");
+  L.querySelectorAll("input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;save();renderQ()});
+}
+
+/* ===== Daily calendar ===== */
+const START=new Date(2026,11,2), END=new Date(2027,2,31);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const NC=[["Arrays & Hashing",9],["Two Pointers",5],["Sliding Window",6],["Stack",7],["Binary Search",7],["Linked List",11],["Trees",15],["Tries",3],["Heap / Priority Queue",7],["Backtracking",9],["Graphs",13],["Advanced Graphs",6],["1-D Dynamic Programming",12],["2-D Dynamic Programming",11],["Greedy",8],["Intervals",6],["Math & Geometry",8],["Bit Manipulation",7]];
+function ncTopic(n){let c=0;for(const [t,k] of NC){c+=k;if(n<c)return t}return null}
+const MLT=["Transformer & self-attention","Multi-head attention + positional embeddings","KV cache: formula and sizing (Llama 3 70B ≈ 320 KB/token)","Prefill vs decode; TTFT and ITL","Static vs continuous batching; PagedAttention / vLLM","Roofline: tokens/sec for 70B on one H100","Quantization: FP16 / FP8 / INT8 / INT4, AWQ, GPTQ","LoRA and QLoRA","Speculative decoding","Mixture of experts (MoE)","FlashAttention: why attention is memory-bound","Tensor / pipeline / data parallelism, AllReduce","RAG: chunking, embeddings, hybrid search, reranking","RAG evaluation: recall@k, MRR, faithfulness","LLM-as-judge: bias and agreement with humans","Agents: ReAct, tool calling, planning","Agent evaluation: task success, trajectories","Prompt injection and guardrails (NeMo Guardrails)","NVIDIA stack: NIM, TensorRT-LLM, Triton, Dynamo","Google stack: Gemini, Vertex AI, ADK","Bias-variance, overfitting, regularization","Gradient descent, Adam, learning-rate schedules","Precision / recall / F1 / AUC, ranking metrics","Tokenization (BPE) and context length","Fine-tuning vs RAG vs prompting","Embeddings and vector databases (HNSW)","GPU basics: SMs, warps, HBM, memory hierarchy","Profiling: Nsight Systems, low GPU utilization","Cost per 1M tokens and cost-effective deployment","Decoding: greedy, beam search, top-k / top-p"];
+const SDW=["Scale from zero to millions of users","Back-of-the-envelope estimation","A framework for system design interviews","Design a rate limiter","Consistent hashing","Key-value store","Unique ID generator","URL shortener","Web crawler","Notification system","News feed","Chat system","Search autocomplete","YouTube (video)","Google Drive (files)","Caching, queues and databases review"];
+const SDE=["RAG chatbot over company documents","Agentic RAG with internal tools (MCP, permissions)","Deploy LLMs cost-effectively (cost per 1M tokens)","Speed up LLM inference (TTFT vs ITL)","LLM / agent evaluation pipeline","Rate limiter","URL shortener","News feed / ranking (Meta)","Chat system","Real-time RAG over streaming data","Multi-tenant LLM serving (Triton)","Diagnose low GPU utilization","Web crawler","Notification system","Recommendation system","Search autocomplete","Distributed training for a huge LLM","Agent that picks music by weather (tools + eval)"];
+const STORIES=["Tell me about yourself (60–90 s)","Why NVIDIA / Why Google (2 versions)","Project deep dive: Lam agents + eval harness","Project deep dive: Avenio RAG (+40%: know the metric)","A failure or mistake, and what you learned","A conflict settled with data","A tight deadline / changing priorities","Helping a customer or stakeholder","Mentoring / leadership (13 student teams)","Your questions for the interviewer","Why Apple / Why Meta / Why OpenAI (3 versions)","Disagreeing with a senior engineer"];
+const PROJ=[
+ [iso(new Date(2026,11,2)),"P1 · L1: get build.nvidia.com key, run bench.py, learn TTFT/ITL"],
+ [iso(new Date(2026,11,3)),"P1 · L1: write answer: why is decode memory-bound?"],
+ [iso(new Date(2026,11,4)),"P1 · L2: add concurrency to bench.py (asyncio)"],
+ [iso(new Date(2026,11,7)),"P1 · L2: plot latency vs throughput for 1/4/16 users"],
+ [iso(new Date(2026,11,8)),"P1 · Docker basics: images, containers, volumes, ports"],
+ [iso(new Date(2026,11,9)),"P1 · L3: rent a GPU; run NIM in Docker; benchmark"],
+ [iso(new Date(2026,11,10)),"P1 · L4: vLLM FP16 vs FP8 vs INT4 (AWQ)"],
+ [iso(new Date(2026,11,11)),"P1 · L5: profile one run with Nsight Systems"],
+ [iso(new Date(2026,11,14)),"P1 · L6: cost per 1M tokens + charts"],
+ [iso(new Date(2026,11,15)),"P1 · write README + blog post; resume line"],
+ [iso(new Date(2026,11,16)),"P2 · FastAPI basics: routes, models, auth"],
+ [iso(new Date(2026,11,18)),"P2 · LangGraph + MCP agent (tools: search, files, SQL)"],
+ [iso(new Date(2026,11,21)),"P2 · MCP policy proxy (deny by default)"],
+ [iso(new Date(2026,11,23)),"P2 · OPA/Rego or Cedar rules for tool calls"],
+ [iso(new Date(2026,11,28)),"P2 · Kubernetes basics with kind: pods, services, deployments"],
+ [iso(new Date(2026,11,30)),"P2 · Run the agent in a sandbox (gVisor) on kind"],
+ [iso(new Date(2027,0,4)),"P2 · NetworkPolicy egress allowlist; block metadata IP"],
+ [iso(new Date(2027,0,6)),"P2 · Credential broker: short-lived tokens"],
+ [iso(new Date(2027,0,8)),"P2 · NeMo Guardrails for prompt injection"],
+ [iso(new Date(2027,0,11)),"P2 · Red-team set (200+ attacks): block rate + false positives"],
+ [iso(new Date(2027,0,13)),"P2 · CI/CD with GitHub Actions: test → build → deploy"],
+ [iso(new Date(2027,0,15)),"P2 · README, diagram, blog post; resume line"],
+ [iso(new Date(2027,0,18)),"P3 · GCP setup: project, billing alert, Vertex AI"],
+ [iso(new Date(2027,0,20)),"P3 · Gemini API + ADK agent with 3 tools"],
+ [iso(new Date(2027,0,23)),"P3 · Agent eval (tool-call accuracy, task success)"],
+ [iso(new Date(2027,0,25)),"P3 · Deploy to Cloud Run with CI/CD"],
+ [iso(new Date(2027,0,29)),"P3 · README + blog; update Google resume"],
+ [iso(new Date(2027,1,1)),"Polish projects: tests, READMEs, demo videos"],
+ [iso(new Date(2027,1,15)),"Keep projects fresh: small improvements, answer issues"]];
+function projFor(d){const k=iso(d);let cur=PROJ[0][1];for(const [dk,t] of PROJ){if(dk<=k)cur=t;else break}return cur}
+function phaseOf(d){const m=d.getMonth(),y=d.getFullYear();
+ if(y===2026)return "Phase 1 · Foundations + NVIDIA project";
+ if(m===0)return "Phase 2 · Projects + main applications";
+ if(m===1)return "Phase 3 · Mocks + real interviews";
+ return "Phase 4 · Final rounds + offers";}
+const dayIndex=d=>Math.round((d-START)/864e5);
+let NCCOUNT={};
+(function(){let n=0;for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1)){NCCOUNT[iso(d)]=n;const w=d.getDay();n+= (w===0||w===6)?4:(w===5?1:2)}})();
+let SDWI={},SDEI={},STI={};
+(function(){let wd=0,we=0;for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>=1&&w<=4){SDWI[iso(d)]=Math.floor(wd/3);wd++}if(w===0||w===6){SDEI[iso(d)]=we;STI[iso(d)]=we;we++}}})();
+function coding(d){const n=NCCOUNT[iso(d)],w=d.getDay(),k=(w===0||w===6)?4:(w===5?1:2);const t=ncTopic(n);
+ if(t)return {t:"NeetCode 150 · "+t,s:`${k} problem${k>1?"s":""} (#${n+1}${k>1?"–"+(n+k):""}), Python, talk out loud, 25-min timer each`};
+ return {t:"Coding review",s:`${k} medium${k>1?"s":""} from your weakest topic, timed and out loud`};}
+function tasksFor(d){
+ const w=d.getDay(),k=iso(d),we=(w===0||w===6),fri=w===5,m=d.getMonth(),y=d.getFullYear();
+ const ml=MLT[dayIndex(d)%MLT.length], c=coding(d), apps=(y===2027);
+ const L=[];
+ if(!we){
+  L.push({tm:"7:00",tag:"e",t:"English: speak 2 min out loud, record it",s:"Explain yesterday's problem or "+(STORIES[dayIndex(d)%STORIES.length])});
+  L.push({fixed:1,tm:"8:30",t:"Office work",s:"Do great work. Note results and stories (users, time saved, bugs fixed). No prep on work time or laptop."});
+  if(fri){
+   L.push({tm:"7:00 pm",tag:"c",t:c.t,s:c.s});
+   L.push({tm:"7:30",tag:"c",t:"ML/LLM: "+ml,s:"15 min light review"});
+   L.push({tm:"7:45",tag:"a",t:"Check job watcher email; 1 referral message",s:"Light day: rest tonight"});
+  }else{
+   L.push({tm:"7:00 pm",tag:"c",t:c.t,s:c.s});
+   L.push({tm:"8:00",tag:"c",t:"ML/LLM: "+ml,s:"20 min: one-line idea → formula/number → tool"});
+   L.push({tm:"8:20",tag:"c",t:"System design book: "+SDW[Math.min(SDWI[k]||0,SDW.length-1)],s:(SDWI[k]||0)>=SDW.length?"Review your notes and redo one design quickly":"20 min: read and sketch the diagram"});
+   L.push({tm:"8:40",tag:"c",t:"Project: "+projFor(d),s:"40 min (APIs, Docker, CI/CD, Kubernetes as you go)"});
+   L.push({tm:"9:20",tag:"a",t:apps?"Apply track: 1 referral message + check job watcher":"Check job watcher; 1 LinkedIn referral message",s:apps?"Apply within 1–3 days of a new posting":"Build referrals now; main applications start in January"});
+  }
+ }else{
+  const sat=w===6, ei=SDEI[k]||0, si=STI[k]||0;
+  L.push({tm:"9:00",tag:"c",t:c.t+(y===2027&&sat?" — or 1 timed mock coding interview":""),s:c.s});
+  L.push({tm:"10:30",tag:"c",t:"Project: "+projFor(d),s:"90 min of building"});
+  L.push({tm:"1:00 pm",tag:"c",t:"System design out loud: "+SDE[ei%SDE.length],s:"45-min timer: clarify → math → architecture → deep dive → trade-offs → eval/security/cost"});
+  L.push({tm:"2:00",tag:"b",t:"Behavioral: "+STORIES[si%STORIES.length],s:"Write it in STAR + Learning, say it out loud 3 times"});
+  L.push({tm:"2:45",tag:"c",t:"ML/LLM deep dive: "+ml,s:"30 min + write 5 lines in your notes"});
+  L.push({tm:"3:15",tag:"e",t:y===2027?"English: mock interview (Pramp / friend / Claude)":"English: record a 5-min project talk",s:"Listen back; fix 2 phrases"});
+  L.push({tm:"4:00",tag:"a",t:apps?(sat?"Apply to 2–3 good-fit jobs (tailored resume)":"3–5 referral messages + update tracker"):"3 referral messages + update tracker",s:apps?"Google: max 3 per 30 days · NVIDIA: top 3–5 roles":"Attach your project blog post"});
+ }
+ // special days
+ const extra={"2026-12-02":"Start: Project 1 Lesson 1 today","2026-12-31":"Month check: NeetCode count, Project 1 done?","2027-01-04":"Main applications start this week","2027-01-31":"Month check: NeetCode 150, Projects 2–3 done?","2027-02-01":"Start weekly mock interviews (coding + design + behavioral)","2027-02-28":"Month check: interviews scheduled? stories smooth?","2027-03-01":"March: final rounds and offers","2027-03-31":"Plan ends: review and set the next plan"}[k];
+ if(extra)L.unshift({tm:"★",tag:"a",t:extra,s:"Milestone"});
+ return L;}
+const dkey=(k,i)=>"d:"+k+":"+i;
+function dayStats(d){const k=iso(d),L=tasksFor(d);const ids=L.map((x,i)=>x.fixed?null:i).filter(i=>i!==null);const n=ids.filter(i=>done[dkey(k,i)]).length;return [n,ids.length]}
+const TODAY=(()=>{const t=new Date();t.setHours(0,0,0,0);return t<START?new Date(START):(t>END?new Date(END):t)})();
+let selDay=new Date(TODAY), calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
+function renderDay(){const d=selDay,k=iso(d),L=tasksFor(d),[n,t]=dayStats(d);const isT=iso(d)===iso(new Date());
+ document.getElementById("dcard").innerHTML=`<div class="today-h"><h2>${isT?"Today · ":""}${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}</h2><span class="phase">${phaseOf(d)}</span></div>
+ <div class="dmeta">${n} of ${t} done${(d.getDay()===0||d.getDay()===6)?" · weekend ≈ 6 h":(d.getDay()===5?" · light day ≈ 1 h":" · weekday ≈ 3 h after work")}${isT?"":` · <a href="#daily" id="gotoday">back to today</a>`}</div>
+ <div class="dbar"><i style="width:${t?n/t*100:0}%"></i></div>
+ <div class="tasks">${L.map((x,i)=>x.fixed?`<div class="task fixed"><span></span><span class="tm">${x.tm}</span><span class="tt"><b>${x.t}</b><small>${x.s}</small></span></div>`:`<label class="task"><input type="checkbox" data-k="${dkey(k,i)}" ${done[dkey(k,i)]?"checked":""}><span class="tm">${x.tm}</span><span class="tt"><span class="tag ${x.tag}">${{c:"Tech",b:"Behavioral",a:"Apply",e:"English"}[x.tag]}</span><b>${x.t}</b><small>${x.s}</small></span></label>`).join("")}</div>`;
+ document.querySelectorAll("#dcard input").forEach(c=>c.onchange=()=>{done[c.dataset.k]=c.checked;save();renderDay();renderCal()});
+ const g=document.getElementById("gotoday"); if(g)g.onclick=e=>{e.preventDefault();selDay=new Date(TODAY);calMonth=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);renderDay();renderCal()};}
+function renderCal(){const y=calMonth.getFullYear(),m=calMonth.getMonth();document.getElementById("calttl").textContent=MON[m]+" "+y;
+ const first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();let h=DOW.map(x=>`<div class="dow">${x}</div>`).join("");
+ for(let i=0;i<first.getDay();i++)h+=`<button type="button" class="empty" tabindex="-1" aria-hidden="true"></button>`;
+ for(let dd=1;dd<=days;dd++){const d=new Date(y,m,dd);const inR=d>=START&&d<=END;const k=iso(d);
+  if(!inR){h+=`<button type="button" disabled style="opacity:.35"><span class="dn">${dd}</span></button>`;continue}
+  const [n,t]=dayStats(d);const w=d.getDay();const lbl=(w===0||w===6)?SDE[(SDEI[k]||0)%SDE.length]:(ncTopic(NCCOUNT[k])||"Review");
+  h+=`<button type="button" data-d="${k}" class="${w===0||w===6?"we ":""}${k===iso(selDay)?"sel ":""}${k===iso(new Date())?"is-today ":""}${t&&n===t?"done":""}" aria-label="${MON[m]} ${dd}: ${n} of ${t} done"><span class="dn">${dd}</span><span class="dl">${lbl}</span><span class="mb"><i style="width:${t?n/t*100:0}%"></i></span></button>`;}
+ const C=document.getElementById("cal");C.innerHTML=h;
+ C.querySelectorAll("button[data-d]").forEach(b=>b.onclick=()=>{const [Y,M,D]=b.dataset.d.split("-").map(Number);selDay=new Date(Y,M-1,D);renderDay();renderCal();document.getElementById("dcard").scrollIntoView({behavior:"smooth",block:"start"})});
+ document.getElementById("calprev").disabled=(y===START.getFullYear()&&m===START.getMonth());
+ document.getElementById("calnext").disabled=(y===END.getFullYear()&&m===END.getMonth());}
+document.getElementById("calprev").onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCal()};
+document.getElementById("calnext").onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCal()};
+
+/* ===== Jobs by date (reads jobs.json written by the job watcher) ===== */
+const JSTORE="job-status-v1";
+let JS={}; try{JS=JSON.parse(localStorage.getItem(JSTORE)||"{}")}catch(e){}
+function jsave(){try{localStorage.setItem(JSTORE,JSON.stringify(JS))}catch(e){}}
+const ST=[["new","New"],["applied","Applied"],["interview","Interview"],["offer","Offer"],["rejected","Rejected"],["skip","Not for me"]];
+let JDATA=null, jfilter="all";
+const PT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"});
+const PTT=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour:"numeric",minute:"2-digit"});
+const PTD=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",month:"short",day:"numeric",year:"numeric"});
+function pday(ts){const p=PT.formatToParts(new Date(ts));const g=t=>p.find(x=>x.type===t).value;return g("year")+"-"+g("month")+"-"+g("day")}
+const jesc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const jst=id=>(JS[id]&&JS[id].s)||"new";
+function renderJobs2(){
+ const L=document.getElementById("jlist");
+ if(!JDATA){return}
+ const jobs=JDATA.jobs, counts={all:jobs.length};ST.forEach(([k])=>counts[k]=0);jobs.forEach(j=>counts[jst(j.id)]++);
+ document.getElementById("jsum").innerHTML=[["all","All"],...ST].map(([k,l])=>`<button type="button" data-f="${k}" class="${jfilter===k?"on":""}">${l} · ${counts[k]||0}</button>`).join("");
+ document.querySelectorAll("#jsum button").forEach(b=>b.onclick=()=>{jfilter=b.dataset.f;renderJobs2()});
+ document.getElementById("jupd").textContent="Last update: "+PTD.format(new Date(JDATA.updated))+", "+PTT.format(new Date(JDATA.updated))+" PT · "+JDATA.runs.length+" runs logged";
+ const days={};
+ JDATA.runs.forEach(r=>{const d=pday(r.at);(days[d]=days[d]||{runs:[],jobs:[]}).runs.push(r)});
+ jobs.forEach(j=>{const d=pday(j.at);(days[d]=days[d]||{runs:[],jobs:[]}).jobs.push(j)});
+ const keys=Object.keys(days).sort().reverse();
+ let h="";
+ keys.forEach(dk=>{const D=days[dk];const shown=D.jobs.filter(j=>jfilter==="all"||jst(j.id)===jfilter);
+  if(jfilter!=="all"&&!shown.length)return;
+  const [Y,M,Dd]=dk.split("-").map(Number);const label=PTD.format(new Date(Date.UTC(Y,M-1,Dd,20)));
+  const chk=D.runs.reduce((a,r)=>a+r.checked,0);
+  h+=`<div class="jday"><h3>${label}</h3><span>${D.jobs.length} new match${D.jobs.length===1?"":"es"} · ${D.runs.length} run${D.runs.length===1?"":"s"} · ${chk} jobs checked</span></div>`;
+  const byRun={};shown.forEach(j=>{(byRun[j.at]=byRun[j.at]||[]).push(j)});
+  const times=[...new Set([...D.runs.map(r=>r.at),...Object.keys(byRun)])].sort().reverse();
+  times.forEach(t=>{const r=D.runs.find(x=>x.at===t);const js=byRun[t]||[];if(jfilter!=="all"&&!js.length)return;
+   const sk=r?Object.entries(r.skipped).filter(([,v])=>v).map(([k,v])=>v+" "+({not_ca:"outside Bay Area",old:"too old",years:"wrong years",no_years:"no years line",low_match:"weak match"}[k]||k)).join(", "):"";
+   h+=`<div class="jrun">${ic("clock")}<b>${PTT.format(new Date(t))}</b>${r?`<span>checked ${r.checked} · ${r.matched} matched${sk?" · skipped: "+sk:""}${r.errors.length?" · errors: "+r.errors.join(", "):""}</span>`:""}</div>`;
+   js.forEach(j=>{const s=jst(j.id),n=(JS[j.id]&&JS[j.id].n)||"";
+    h+=`<div class="jcard" data-s="${s}"><div><div class="co">${jesc(j.company)}</div><a class="jt" href="${jesc(j.url)}" target="_blank" rel="noopener">${jesc(j.title)}</a>
+     <div class="jm"><span>${jesc(j.location)}</span>${j.salary?`<span>${jesc(j.salary)}</span>`:""}<span>${j.years??"?"} yrs</span><span>${j.match_count} skills match</span>${j.posted?`<span>posted ${jesc(j.posted)}</span>`:""}</div>
+     ${j.years_text?`<div class="jy">“${jesc(j.years_text.slice(0,180))}${j.years_text.length>180?"…":""}”</div>`:""}</div>
+     <div class="jctl"><select data-id="${jesc(j.id)}" aria-label="Status">${ST.map(([k,l])=>`<option value="${k}" ${k===s?"selected":""}>${l}</option>`).join("")}</select><input data-id="${jesc(j.id)}" placeholder="Note (date applied, referral…)" value="${jesc(n)}" aria-label="Note"></div></div>`});
+  });
+ });
+ L.innerHTML=h||'<div class="jempty">No jobs with this status yet.</div>';
+ L.querySelectorAll("select").forEach(x=>x.onchange=()=>{JS[x.dataset.id]={...(JS[x.dataset.id]||{}),s:x.value};jsave();renderJobs2()});
+ L.querySelectorAll("input").forEach(x=>x.onchange=()=>{JS[x.dataset.id]={...(JS[x.dataset.id]||{}),n:x.value};jsave()});
+}
+function loadJobs(){
+ fetch("jobs.json?t="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{JDATA=d;renderJobs2()})
+ .catch(()=>{document.getElementById("jlist").innerHTML='<div class="jempty">This copy cannot load the live job list. Open the live board: <a href="https://saikrishna-paila.github.io/career-board/#jobboard" target="_blank" rel="noopener">saikrishna-paila.github.io/career-board</a></div>'});
+}
+const VIEWS=["daily","jobboard","roadmap","companies","questions","plan","jobs"];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"daily";
+  VIEWS.forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v));
+}
+addEventListener("hashchange",route);
+renderCobar();renderFlow();renderPanel();renderCards();renderPlan();renderJobs();renderQ();renderDay();renderCal();loadJobs();setInterval(loadJobs,15*60*1000);route();
+</script>
+
+</body>
+</html>
