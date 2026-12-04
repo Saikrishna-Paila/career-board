@@ -180,87 +180,93 @@ nav.tabs a{display:inline-flex;align-items:center}
 @media (max-width:560px){.jcard{grid-template-columns:minmax(0,1fr)}.jcard .jctl{flex-direction:row;min-width:0}}
 @media (max-width:560px){.cal button{min-height:48px;padding:4px}.cal .dl{display:none}.task{grid-template-columns:22px minmax(0,1fr)}.task .tm{grid-column:2}}
 
-/* Google prep tab: stage rail + guide text + English coach panel per stage */
+/* Google prep tab: round picker -> one round at a time: facts, question dropdowns, English coach, research */
 #v-google{--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
-.gg-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:16px}
-.gg-head h2{font-size:1.5rem}
-.gg-head p{margin:4px 0 0;color:var(--muted);max-width:62ch}
-.gg-meter{flex:0 1 260px;min-width:200px}
-.gg-meter .gg-lbl{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.gg-head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.gg-head h2{font-size:1.45rem}
+.gg-head p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.gg-meter{flex:0 1 240px;min-width:190px}
+.gg-lbl{font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
 .gg-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .gg-bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
-.gg-steps{overflow-x:auto;margin:0 0 18px}
-.gg-steps>div{display:flex;gap:6px;align-items:stretch;min-width:max-content}
-.gg-steps button{font:inherit;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--surface);font-size:.8rem;line-height:1.25;min-width:92px;text-align:left;cursor:pointer}
-.gg-steps button b{font-family:var(--display);font-size:.88rem}
-.gg-steps button small{color:var(--muted)}
-.gg-steps button.gg-now{border-color:var(--accent);background:var(--accent-soft)}
-.gg-steps .gg-arr{align-self:center;color:var(--muted)}
-.gg-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:start}
-.gg-rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 30px);overflow:auto}
-.gg-rail button{font:inherit;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;padding:7px 9px;border:0;border-radius:8px;background:none;color:var(--ink);text-align:left;font-size:.88rem;line-height:1.3;cursor:pointer}
-.gg-rail button:hover{background:var(--accent-soft)}
-.gg-rail button.gg-on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.gg-rail .gg-n{font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:center;border:1px solid var(--line);border-radius:6px;padding:1px 0}
-.gg-rail .gg-cnt{grid-column:2;font-size:.7rem;color:var(--ok);font-variant-numeric:tabular-nums}
-.gg-stage{scroll-margin-top:12px;margin-bottom:44px}
-.gg-guide{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 24px 18px}
-.gg-guide h1{display:none}
-.gg-guide h2{font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.25;margin:20px 0 10px}
-.gg-guide h3{font-size:1.1rem;margin:24px 0 8px;padding-top:12px;border-top:1px dashed var(--line)}
-.gg-guide p{max-width:76ch}
-.gg-guide a{color:var(--accent);text-underline-offset:2px}
-.gg-guide code{font-family:var(--mono);font-size:.86em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
-.gg-tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px}
-.gg-tw table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:540px}
-.gg-tw th{background:var(--accent-soft);text-align:left;font-weight:600;padding:8px 11px;white-space:nowrap}
-.gg-tw td{padding:8px 11px;border-top:1px solid var(--line);vertical-align:top}
-.gg-tw td:first-child{font-weight:500}
-.gg-inf{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hot);background:var(--hot-soft);border-radius:5px;padding:1px 6px;vertical-align:1px}
-.gg-coach{margin-top:12px;border:1px solid var(--ok);background:var(--ok-soft);border-radius:14px;padding:16px 20px}
-.gg-coach>h3{color:var(--ok);font-size:1.05rem;margin:0 0 4px}
-.gg-coach>.gg-lead{margin:0 0 10px;max-width:76ch}
-.gg-coach h4{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);margin:16px 0 8px}
-.gg-say,.gg-qs{display:flex;flex-direction:column;gap:8px}
-.gg-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-.gg-line q{quotes:none;font-weight:500}
-.gg-line .gg-note{grid-column:1/-1;font-size:.83rem;color:var(--muted);margin-top:-4px}
-.gg-hear{font:inherit;font-size:.76rem;border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok);border-radius:99px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+.gg-picker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.gg-picker button{font:inherit;flex:0 0 auto;display:flex;flex-direction:column;gap:1px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;min-width:104px}
+.gg-picker button b{font-family:var(--display);font-size:.9rem}
+.gg-picker button small{color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums}
+.gg-picker button.gg-on{border-color:var(--accent);background:var(--accent);color:var(--surface)}
+.gg-picker button.gg-on small{color:var(--surface);opacity:.85}
+.gg-round{display:flex;flex-direction:column;gap:16px}
+.gg-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.gg-title{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.gg-title h3{font-size:1.3rem}
+.gg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gg-chip{font-size:.75rem;padding:2px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.gg-chip.ok{background:var(--ok-soft);color:var(--ok)}
+.gg-chip.hot{background:var(--hot-soft);color:var(--hot)}
+.gg-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:12px}
+.gg-cols h4,.gg-sec h4{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.gg-cols ul,.gg-cols ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.93rem}
+.gg-sec>h4{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+.gg-filter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.gg-filter button{font:inherit;font-size:.8rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.gg-filter button.gg-on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.gg-qs{display:flex;flex-direction:column;gap:6px}
+.gg-q{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.gg-q summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none}
+.gg-q summary::-webkit-details-marker{display:none}
+.gg-q .gg-qt{font-weight:500}
+.gg-q .gg-tag{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.gg-q .gg-chev{color:var(--muted);transition:transform .2s}
+.gg-q[open]{border-color:var(--accent)}
+.gg-q[open] .gg-chev{transform:rotate(90deg)}
+.gg-q input{width:18px;height:18px;accent-color:var(--ok)}
+.gg-q.gg-done .gg-qt{color:var(--muted);text-decoration:line-through}
+.gg-qb{padding:2px 16px 14px 42px;display:flex;flex-direction:column;gap:10px;font-size:.93rem}
+.gg-qb h5{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px;color:var(--accent)}
+.gg-qb ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.gg-cx{font-family:var(--mono);font-size:.82rem;background:var(--accent-soft);border-radius:6px;padding:4px 8px;display:inline-block}
+.gg-say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:9px 12px}
+.gg-say q{quotes:none;font-weight:500}
+.gg-tip{font-size:.87rem;color:var(--muted)}
+.gg-tip b{color:var(--hot)}
+.gg-hear{font:inherit;font-size:.76rem;border:1px solid var(--ok);background:var(--surface);color:var(--ok);border-radius:99px;padding:3px 10px;cursor:pointer;white-space:nowrap}
 .gg-hear:hover{background:var(--ok);color:var(--surface)}
+.gg-src{font-size:.72rem;color:var(--muted)}
+details.gg-more{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+details.gg-more>summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+details.gg-more>summary::-webkit-details-marker{display:none}
+details.gg-more>summary::after{content:"＋";color:var(--muted)}
+details.gg-more[open]>summary::after{content:"－"}
+.gg-more .gg-in{padding:0 18px 16px}
 .gg-avoid{display:grid;gap:6px}
 .gg-avoid div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;font-size:.9rem}
-.gg-avoid s{color:var(--hot);text-decoration-thickness:1px}
+.gg-avoid s{color:var(--hot)}
 .gg-avoid b{color:var(--ok)}
-.gg-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.gg-word{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.gg-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.gg-word{border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.88rem}
 .gg-word b{font-family:var(--display)}
-.gg-word .gg-snd{font-family:var(--mono);font-size:.76rem;color:var(--ok)}
-.gg-word p{margin:2px 0 0;color:var(--muted);font-size:.84rem}
-.gg-q{background:var(--surface);border:1px solid var(--line);border-radius:10px}
-.gg-q summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;cursor:pointer;list-style:none;font-weight:500}
-.gg-q summary::-webkit-details-marker{display:none}
-.gg-q summary .gg-chev{color:var(--muted);transition:transform .2s}
-.gg-q[open] summary .gg-chev{transform:rotate(90deg)}
-.gg-q input{width:18px;height:18px;accent-color:var(--ok)}
-.gg-q.gg-done summary .gg-qt{color:var(--muted);text-decoration:line-through}
-.gg-qbody{padding:0 14px 12px 40px;display:flex;flex-direction:column;gap:8px}
-.gg-qbody .gg-tip{font-size:.87rem;color:var(--muted)}
-.gg-qbody .gg-tip b{color:var(--hot)}
-.gg-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted);margin:0 0 14px}
-.gg-key span{display:inline-flex;gap:6px;align-items:center}
-.gg-sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-.gg-hear:focus-visible,.gg-q summary:focus-visible,.gg-rail button:focus-visible,.gg-steps button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:860px){
-  .gg-layout{grid-template-columns:minmax(0,1fr)}
-  .gg-rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding-block:6px;max-height:none;border-bottom:1px solid var(--line)}
-  .gg-rail button{grid-template-columns:auto;white-space:nowrap;padding:6px 10px}
-  .gg-rail .gg-n,.gg-rail .gg-cnt{display:none}
-  .gg-guide{padding:4px 14px 14px}
-  .gg-coach{padding:14px}
-  .gg-qbody{padding-left:14px}
+.gg-word span{font-family:var(--mono);font-size:.74rem;color:var(--ok)}
+.gg-word p{margin:1px 0 0;color:var(--muted);font-size:.82rem}
+.gg-res h1{display:none}
+.gg-res h2{font-size:1.2rem;margin:16px 0 8px}
+.gg-res h3{font-size:1.05rem;margin:18px 0 6px}
+.gg-res p{max-width:78ch}
+.gg-res a{color:var(--accent)}
+.gg-tw{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px}
+.gg-tw table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:540px}
+.gg-tw th{background:var(--accent-soft);text-align:left;padding:7px 10px}
+.gg-tw td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+.gg-inf{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--hot);background:var(--hot-soft);border-radius:5px;padding:1px 6px}
+.gg-hear:focus-visible,.gg-q summary:focus-visible,.gg-picker button:focus-visible,.gg-filter button:focus-visible,details.gg-more>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){
+  .gg-cols{grid-template-columns:minmax(0,1fr)}
+  .gg-card{padding:14px}
+  .gg-qb{padding-left:14px}
+  .gg-q summary{grid-template-columns:auto minmax(0,1fr) auto}
+  .gg-q .gg-tag{display:none}
   .gg-avoid div{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.gg-bar i,.gg-q summary .gg-chev{transition:none}}
+@media (prefers-reduced-motion:reduce){.gg-bar i,.gg-q .gg-chev{transition:none}}
 </style>
 
 <div class="wrap">
@@ -340,24 +346,15 @@ nav.tabs a{display:inline-flex;align-items:center}
     <div class="gg-head">
       <div>
         <h2>Google Research SWE III, AI/ML</h2>
-        <p>Every interview stage in order. The research text is unchanged. Under each stage, the green <b>English coach</b> gives the exact sentences to say, words to pronounce and mistakes to avoid.</p>
+        <p>Pick a round. Each round has its key facts, a question list (open one to see how to answer and what to say), English tips, and the full research with sources at the bottom.</p>
       </div>
       <div class="gg-meter" aria-live="polite">
-        <div class="gg-lbl"><span>Practiced out loud</span><span id="gg-mcount">0 / 0</span></div>
+        <div class="gg-lbl"><span>Practiced</span><span id="gg-mcount">0 / 0</span></div>
         <div class="gg-bar"><i id="gg-mbar"></i></div>
       </div>
     </div>
-    <div class="gg-key">
-      <span><i class="gg-sw" style="background:var(--accent)"></i>Guide (research, with sources)</span>
-      <span><i class="gg-sw" style="background:var(--ok)"></i>English coach</span>
-      <span><span class="gg-inf">Inference</span>our judgment, not a reported fact</span>
-      <span>Open a question → <b>Hear it</b> → say it 3 times → tick the box</span>
-    </div>
-    <div class="gg-steps"><div id="gg-steps"></div></div>
-    <div class="gg-layout">
-      <nav class="gg-rail" id="gg-rail" aria-label="Interview stages"></nav>
-      <div id="gg-stages"></div>
-    </div>
+    <div class="gg-picker" id="gg-picker" role="tablist" aria-label="Interview rounds"></div>
+    <div id="gg-round"></div>
   </section>
 </div>
 
@@ -702,349 +699,257 @@ function loadJobs(){
  .catch(()=>{document.getElementById("jlist").innerHTML='<div class="jempty">This copy cannot load the live job list. Open the live board: <a href="https://saikrishna-paila.github.io/career-board/#jobboard" target="_blank" rel="noopener">saikrishna-paila.github.io/career-board</a></div>'});
 }
 /* ---------- Google prep tab ---------- */
-const COACH = [
-/* 0 overview */ {
-  nav:"Overview", short:"Start", sub:"the big picture",
-  lead:"Your first answer in almost every round is “Tell me about yourself.” Learn this one by heart, then make it sound natural.",
-  say:[
-    ["Hi, I'm Saikrishna. I'm a data scientist working on generative AI at my current company. Over the last two years, I've built LLM agents and the framework we use to evaluate them, including LLM-as-a-judge pipelines that we check against human labels.","Part 1: who you are now (about 20 seconds)."],
-    ["I'm excited about this role because your team builds rubric-based evaluation and post-training for Gemini in health. That's exactly the problem I want to go deeper on.","Part 2: why this team. Always connect your past to their work."],
-    ["Thanks for taking the time to meet with me today.","Opening line in every round. Smile, then start."]
-  ],
-  avoid:[
-    ["I built framework for evaluation","I built <b>a</b> framework for evaluation"],
-    ["I am working here since 2 years","I <b>have been</b> working here <b>for</b> two years"],
-    ["I have update the pipeline","I <b>updated</b> the pipeline / I <b>have updated</b> the pipeline"],
-    ["Who much time do I have?","<b>How</b> much time do I have?"]
-  ],
-  words:[
-    ["evaluation","ih-val-yoo-AY-shun","checking how good something is"],
-    ["Gemini","JEM-ih-nye","Google's main AI model"],
-    ["rubric","ROO-brik","a scoring checklist"],
-    ["algorithm","AL-guh-rith-um","a step-by-step method"]
-  ],
-  qs:[
-    {q:"Tell me about yourself.",say:"I'm a data scientist working on generative AI at my current company. I build LLM agents and, most importantly, the evaluation framework behind them. I'd love to bring that experience to health AI at Google.",tip:"Keep it under <b>60–90 seconds</b>. Present → past → why Google."},
-    {q:"Why Google, and why this team?",say:"Two reasons. First, your team's work on AMIE and rubric-based evaluation is the most serious health AI work I know. Second, I already solve a smaller version of this problem: deciding when an LLM judge can be trusted.",tip:"Say <b>“Two reasons. First… Second…”</b> It sounds organized and gives you time to think."}
-  ]
-},
-/* 1 process */ {
-  nav:"The 7 gates", short:"Process", sub:"2–3 months",
-  lead:"When you talk to recruiters about the process, use polite question forms. “Could you…” and “What does … look like?” sound professional.",
-  say:[
-    ["Could you share what the timeline looks like after this stage?","Use “Could you…” instead of “Can you…” with recruiters."],
-    ["When can I expect to hear back about the results?","Better than “When I get result?”"],
-    ["Is team matching before or after the hiring committee in my case?","Shows you know the process."]
-  ],
-  avoid:[
-    ["When I will get result?","When <b>will I</b> get <b>the</b> result<b>s</b>?"],
-    ["What is next step?","What is <b>the</b> next step?"],
-    ["I am waiting your reply","I am waiting <b>for</b> your reply / I look forward to your reply"]
-  ],
-  words:[
-    ["hiring committee","HY-ring kuh-MIT-ee","the group that makes the final hire decision"],
-    ["team matching","","finding a team that wants you after you pass"],
-    ["down-level","","getting an offer at a lower level (L3 instead of L4)"]
-  ],
-  qs:[]
-},
-/* 2 GHA */ {
-  nav:"Stage 1 · GHA", short:"GHA", sub:"due Dec 8",
-  lead:"The GHA is all reading. These are the hard words you will see. Read each statement slowly, and watch for negative words like “rarely”, “never”, “do not”.",
-  say:[
-    ["I start working even when the task is not fully clear, and I ask questions along the way.","This is the “ambiguity” trait in one sentence."],
-    ["I tell people early when a deadline changes.","“Notify the team” = tell the team."]
-  ],
-  avoid:[
-    ["Reading “I rarely wait…” as “I wait…”","Slow down on <b>rarely, seldom, never, do not</b>. They flip the meaning."],
-    ["Picking the answer that “sounds Googley”","Pick the answer that is <b>true for you</b>, the same way every time."]
-  ],
-  words:[
-    ["ambiguity","am-bih-GYOO-ih-tee","when things are unclear"],
-    ["adaptability","uh-dap-tuh-BIL-ih-tee","changing easily when things change"],
-    ["resilience","rih-ZIL-yuns","recovering after something goes wrong"],
-    ["conscientious","kon-shee-EN-shus","careful, does work well and on time"],
-    ["confidentiality","kon-fih-den-shee-AL-ih-tee","keeping private information private"],
-    ["conflict of interest","","when your personal gain could affect a work decision"],
-    ["compliance","kum-PLY-uns","following the rules and policies"],
-    ["escalate","ES-kuh-layt","take a problem to a manager or higher level"]
-  ],
-  qs:[]
-},
-/* 3 recruiter */ {
-  nav:"Stage 2 · Recruiter call", short:"Recruiter", sub:"30 min",
-  lead:"Here are the 5 questions from the guide in polished English, plus how to say your visa status and salary answer.",
-  say:[
-    ["I'm currently on [your work status], and I will [or will not] need sponsorship in the future.","Visa: fill in your own status. Say it calmly and clearly, early in the call."],
-    ["I'm focused on finding the right role first, and I trust Google to make a fair offer for this level. Could you share the range?","If asked about salary early."]
-  ],
-  avoid:[
-    ["I need visa","I <b>will need visa sponsorship</b>"],
-    ["Can tell me the rounds?","<b>Could you</b> tell me <b>about</b> the rounds?"],
-    ["My expected salary is…(said first)","Let them share the range first."]
-  ],
-  words:[
-    ["sponsorship","SPON-ser-ship","the company files your work visa"],
-    ["authorization","aw-thuh-ruh-ZAY-shun","permission (to work)"]
-  ],
-  qs:[
-    {q:"Q1 · Loop format",say:"Could you tell me what the interview loop looks like? Is it two coding rounds, one ML round, and one Googleyness round, and which ones are in person?",tip:"One long question is fine if you <b>list</b> the parts."},
-    {q:"Q2 · ML round topic",say:"For the ML round, can I choose the topic? I'd like to focus on LLM evaluation and LLM-as-a-judge, since that's my main work.",tip:"Say <b>what</b> you want and <b>why</b>."},
-    {q:"Q3 · Gemini-allowed round",say:"Will my loop include the new code comprehension round where Gemini is allowed?",tip:"Pronounce <b>comprehension</b>: kom-prih-HEN-shun."},
-    {q:"Q4 · Mock interview",say:"Is it possible to schedule a mock interview with a Googler before the real rounds?",tip:"“Is it possible to…” is very polite."},
-    {q:"Q5 · Team interest",say:"Could you please note that I'm especially interested in Gemini health post-training and evaluation, for team matching later?",tip:"Use <b>please</b> once per request, not more."},
-    {q:"Recruiter asks: “Why are you looking to leave?”",say:"I've learned a lot in my current role, and I'm proud of the evaluation work I built. Now I want to work on these problems at a much larger scale, with a research team.",tip:"Never complain about your current job. Talk about <b>growth</b>."}
-  ]
-},
-/* 4 phone screen */ {
-  nav:"Stage 3 · Phone screen", short:"Phone screen", sub:"45 min coding",
-  lead:"Google scores your process, so your English while coding matters. Use this script for every problem. Practice it out loud while you do LeetCode.",
-  say:[
-    ["Before I start, can I ask a few questions about the input?","Minute 0–4: clarify."],
-    ["Can the array be empty? Can it have duplicates or negative numbers?","Edge-case questions."],
-    ["Let me start with a brute-force approach. It would be O of n squared, because we check every pair.","Minute 4–12: brute force first."],
-    ["I think we can do better with a hash map. Does this approach sound good to you before I write the code?","Get agreement before coding."],
-    ["Let me walk through an example to check my code.","Minute 30–35: test out loud."],
-    ["The time complexity is O of n log n because of the sort, and the space is O of n.","Always say time AND space."],
-    ["I'm thinking about whether a heap or sorting works better here. Let me think out loud for a moment.","When stuck: talk, don't go silent."],
-    ["That's a helpful hint, thank you. So if I keep a running count, then…","Take hints with thanks, then use them right away."]
-  ],
-  avoid:[
-    ["(silence for 2 minutes)","“Let me think out loud…” and say your idea, even if it is not perfect."],
-    ["I don't know.","I'm not sure yet, <b>but my first idea is</b>…"],
-    ["Big O of n square","O of n <b>squared</b>"],
-    ["This code is working","This code <b>should work</b> / I <b>believe</b> this handles all cases (you can't run it)"]
-  ],
-  words:[
-    ["O(n log n)","oh of en log en","say “oh of”, not “big oh of” every time"],
-    ["deque","DECK","double-ended queue in Python"],
-    ["heap","HEEP","priority queue (heapq)"],
-    ["edge case","","an unusual input: empty, one item, very large"]
-  ],
-  qs:[]
-},
-/* 5 ML round */ {
-  nav:"Stage 4a · ML round", short:"ML round", sub:"your strength",
-  lead:"For each ML question: say a one-sentence summary first, then the details, then one example from your work. The opening sentence below is what you say first.",
-  say:[
-    ["Let me give you a quick overview first, and then I'm happy to go deeper into any part.","Start of your 10-minute deep dive."],
-    ["The key idea is… The trade-off is… In my work, I saw this when…","Three signposts that make any answer sound organized."]
-  ],
-  avoid:[
-    ["RLHF is a model","RLHF is a <b>training method</b>"],
-    ["The judge give score","The judge <b>gives a</b> score"],
-    ["more better","<b>better</b> / <b>much better</b>"],
-    ["datas","<b>data</b> (no s)"]
-  ],
-  words:[
-    ["sycophancy","SIK-uh-fun-see","agreeing with the user even when they are wrong"],
-    ["triage","TREE-ahzh","deciding how urgent a medical case is"],
-    ["Cohen's kappa","KOH-enz KAP-uh","agreement score that removes chance agreement"],
-    ["Bradley-Terry","","the pairwise preference loss for reward models"],
-    ["heuristic","hyoo-RIS-tik","a simple rule of thumb"],
-    ["contamination","kun-tam-ih-NAY-shun","test data leaked into training data"],
-    ["calibration","kal-ih-BRAY-shun","scores match real-world rates"],
-    ["pass^k","pass hat k","all k tries succeed (reliability)"]
-  ],
-  qs:[
-    {q:"Walk me through RLHF.",say:"RLHF has three stages: supervised fine-tuning, reward modeling, and reinforcement learning, usually with PPO.",tip:"Count with your fingers: <b>first, second, third</b>."},
-    {q:"Why the KL penalty?",say:"The KL penalty keeps the policy close to the reference model, because the reward model is only reliable near the data it was trained on.",tip:"Say “K-L” as two letters."},
-    {q:"DPO vs PPO?",say:"The main difference is that DPO learns directly from preference pairs, so it doesn't need a separate reward model or online sampling.",tip:"For comparisons, start with <b>“The main difference is…”</b>."},
-    {q:"Explain GRPO.",say:"GRPO is like PPO without a critic. It compares each answer to the other answers in its group.",tip:"Simple comparisons (“X is like Y without Z”) show real understanding."},
-    {q:"What is reward hacking? Give health examples.",say:"Reward hacking is when the model gets a high reward without actually doing the task well. For example, in health, it might add “see a doctor” to every answer just to hit a rubric item.",tip:"Always give <b>one concrete example</b>."},
-    {q:"Rubrics vs Likert judges as RL reward?",say:"I'd prefer rubrics, because they're easier to debug and closer to what experts want. The cost is more judge calls.",tip:"“I'd prefer X, because… The cost is…” = opinion + trade-off."},
-    {q:"What biases do LLM judges have?",say:"LLM judges have a few well-known biases: position, verbosity, and self-preference. Let me go through how I'd reduce each one.",tip:"Pronounce <b>verbosity</b>: ver-BOS-ih-tee."},
-    {q:"How do you validate a judge against physicians?",say:"The judge is good enough when it agrees with physicians about as often as physicians agree with each other. In my work, I validated our judge against human labels in a similar way.",tip:"Connect to <b>your real work</b> here. This is your best question."},
-    {q:"pass@k vs pass^k?",say:"pass at k measures capability: can it ever succeed? pass hat k measures reliability: does it succeed every time?",tip:"Read “@” as <b>at</b> and “^” as <b>hat</b>."},
-    {q:"Why is MedQA accuracy not enough?",say:"MedQA is useful, but it isn't enough, because real care is multi-turn and open-ended, and the benchmark is almost saturated.",tip:"<b>saturated</b> (SACH-uh-ray-tid) = scores are near the top, so it can't show progress."},
-    {q:"How do you measure sycophancy?",say:"I'd have a simulated user push back after a correct answer, and then count how often the model changes to a wrong answer.",tip:"Use <b>“I'd…”</b> (I would) for designs you propose."},
-    {q:"Under-triage vs over-triage vs over-refusal?",say:"Under-triage is the most dangerous error, so I'd track red-flag recall as a metric that can block a release.",tip:"Say the <b>most important point first</b>."},
-    {q:"How do you detect contamination?",say:"I'd look for overlap between the eval set and the training data, and test with rephrased questions to see if the score drops.",tip:"“eval” = EE-val (short for evaluation)."},
-    {q:"Why scale attention by √d_k?",say:"We scale by the square root of d k so the dot products don't get too large and saturate the softmax.",tip:"Read √d_k as <b>“the square root of d k”</b>."},
-    {q:"ML coding: implement multi-head attention",say:"The input shape is batch by sequence by d model. After I reshape, it's batch, heads, sequence, head dimension.",tip:"Say <b>shapes</b> out loud at every step. Interviewers love it."},
-    {q:"ML design: eval pipeline for a health chatbot",say:"I'll structure my answer in eight steps. Let me first clarify the users, the risk level, and the scale.",tip:"Tell them your structure <b>first</b>; then follow it."},
-    {q:"ML design: clinical LLM judge",say:"I'd grade each rubric criterion separately, and require the judge to quote the evidence for its decision.",tip:"<b>criterion</b> = one, <b>criteria</b> = many."},
-    {q:"ML design: red-teaming",say:"I'd start with a harm taxonomy, so we know what kinds of failures we're looking for.",tip:"<b>taxonomy</b> (tak-SON-uh-mee) = a list of categories."},
-    {q:"ML design: RL environment for agentic health tasks",say:"The environment has three parts: a patient simulator, a set of tools, and a reward that combines the outcome with a process rubric.",tip:"End with: <b>“If I had more time, I would…”</b>"}
-  ]
-},
-/* 6 G&L */ {
-  nav:"Stage 4a · Googleyness", short:"G&L", sub:"stories",
-  lead:"Stories happened in the past, so use the PAST TENSE: built, said, decided, learned. Use “I” for your actions and “we” for team results.",
-  say:[
-    ["The situation was… My task was… What I did was… As a result… What I learned was…","STAR-L in five sentence starters. Memorize them."],
-    ["Looking back, I would have involved the team earlier.","Learning sentence: “I would have + past participle”."],
-    ["Instead of arguing, I suggested we run a small test.","Shows humility and data."]
-  ],
-  avoid:[
-    ["I build the framework last year","I <b>built</b> the framework last year"],
-    ["We did, we decided, we fixed (all the time)","<b>I</b> proposed…, <b>I</b> wrote…; then <b>we</b> shipped it"],
-    ["My manager told do it, so I did","My manager <b>asked me to</b>… I agreed because…"],
-    ["Then he is saying","Then he <b>said</b>"]
-  ],
-  words:[
-    ["ownership","OH-ner-ship","taking responsibility without being told"],
-    ["stakeholder","STAYK-hohl-der","a person affected by your work"],
-    ["trade-off","TRAYD-off","you gain one thing and lose another"]
-  ],
-  qs:[
-    {q:"Tell me about a time you disagreed with a senior engineer.",say:"In my current role, I disagreed with a senior engineer about how to design our evaluation judge. Instead of arguing, I suggested we run a small test on both designs.",tip:"End with what <b>you learned</b>, even if you were right."},
-    {q:"Tell me about requirements that were unclear.",say:"When I started the evaluation framework, nobody had defined what a good answer looked like. So the first thing I did was talk to the users and write down a definition.",tip:"“So the first thing I did was…” shows bias to action."},
-    {q:"Tell me about a stretch goal you missed.",say:"One goal I missed was…, and the main reason was that I underestimated…",tip:"Own the mistake. No excuses."},
-    {q:"Tell me about a time you took on too much.",say:"I once said yes to too many tasks at the same time. What I learned is to share my priorities with my manager early.",tip:"“What I learned is…” is the key sentence."},
-    {q:"Tell me about a time you improved a process.",say:"Our team used to check model quality by hand. I proposed an automated evaluation gate in CI, and it caught regressions before release.",tip:"<b>used to</b> + verb = an old habit that stopped."},
-    {q:"How did you ramp up outside your specialty?",say:"I had to learn semiconductor data quickly. I set up short sessions with domain experts and wrote a glossary for the team.",tip:"<b>ramp up</b> = learn fast to become productive."},
-    {q:"What would you do if someone took credit for your work?",say:"First, I'd talk to the person privately, because it might be a misunderstanding.",tip:"Hypothetical = use <b>“I'd”</b>, then add a real past example."},
-    {q:"What would you do if a junior engineer keeps delaying tasks?",say:"I'd first try to understand why, by talking to them one-on-one, and then offer help.",tip:"Understand → help → escalate only if needed."},
-    {q:"Tell me about helping an underperforming teammate.",say:"A teammate was new to our tools, so I paired with them for a week and wrote a short guide.",tip:"Show you <b>helped</b>, don't judge the person."},
-    {q:"Tell me about handling several critical deadlines.",say:"I listed the tasks by impact and urgency, and I told my stakeholders early which one would move.",tip:"<b>told … early</b> = the key Google behavior."}
-  ]
-},
-/* 7 in-person coding */ {
-  nav:"Stage 4b · In-person coding", short:"Onsite coding", sub:"decides level",
-  lead:"In person, you write on a whiteboard or paper. Here is a short sentence for each pattern, so you can explain your choice quickly.",
-  say:[
-    ["Let me draw a small example first.","Draw before you code."],
-    ["I'll leave some space here in case I need to add a check later.","Handwriting tip, and it sounds calm."],
-    ["If the input is a stream, I'd keep a heap of size k instead of sorting everything.","Typical follow-up answer."],
-    ["If the data doesn't fit in memory, I'd split it into chunks, process each chunk, and merge the results.","Another follow-up."]
-  ],
-  avoid:[
-    ["I will do BFS (no reason)","I'll use BFS <b>because</b> we need the shortest path in an unweighted grid."],
-    ["Here is mistake","<b>There's a</b> mistake here. Let me fix it."]
-  ],
-  words:[
-    ["Dijkstra","DYKE-struh","shortest path with weights"],
-    ["trie","TRY (or TREE)","prefix tree"],
-    ["memoization","mem-oh-ih-ZAY-shun","caching results of a function"],
-    ["monotonic","mon-uh-TON-ik","always going up (or always down)"]
-  ],
-  qs:[
-    {q:"Hash map pattern",say:"I'll use a hash map to count frequencies in one pass, which is O of n.",tip:"Always say <b>why</b> and the <b>Big-O</b> together."},
-    {q:"Two pointers",say:"Since the array is sorted, I can use two pointers moving toward each other.",tip:"“Since…” gives the reason first."},
-    {q:"BFS on a grid",say:"Because we need the shortest path in an unweighted grid, BFS is a good fit.",tip:""},
-    {q:"Dijkstra",say:"Since the edges have weights, I'll use Dijkstra with a min-heap.",tip:""},
-    {q:"Dynamic programming",say:"This has overlapping subproblems, so I'll use dynamic programming. Let dp of i be the number of ways to…",tip:"Define the state in words: <b>“Let dp of i be…”</b>"},
-    {q:"Binary search on the answer",say:"The answer is monotonic, so I can binary search over it.",tip:""},
-    {q:"Trie / prefix search",say:"For prefix search, a trie gives a lookup time that depends only on the length of the prefix.",tip:""},
-    {q:"Closing a round",say:"Thank you, I really enjoyed this problem. Could I ask you a question about your team?",tip:"End warmly. Last impressions count."}
-  ]
-},
-/* 8 HC team match offer */ {
-  nav:"Stages 5–7 · HC, team, offer", short:"HC & offer", sub:"match + money",
-  lead:"Team-match calls are short interviews. Offer calls are negotiations. Both need calm, positive English.",
-  say:[
-    ["I build LLM agent evaluation frameworks and LLM-as-a-judge pipelines in production, and I want to do rubric-based evaluation and post-training for health.","2-minute team-match pitch, first sentence."],
-    ["How do you validate your judges against physician labels today?","A smart question for the team."],
-    ["Thank you, I'm very excited about this offer. Is there any flexibility on the equity or the sign-on bonus?","Negotiation: thank first, then ask."],
-    ["I have another offer, and Google is my first choice. Is there anything you can do to close the gap?","With a competing offer."]
-  ],
-  avoid:[
-    ["I want more money","<b>Is there any flexibility</b> on…"],
-    ["This offer is too low","I was hoping for something closer to…"],
-    ["I will accept immediately","Thank you! <b>Could I have a few days</b> to review it?"]
-  ],
-  words:[
-    ["equity","EK-wih-tee","company stock (RSUs)"],
-    ["sign-on bonus","","one-time money when you join"],
-    ["E-Verify","EE-VAIR-ih-fy","US system that checks if a worker can legally work"]
-  ],
-  qs:[]
-},
-/* 9 prep plan */ {
-  nav:"Prep plan", short:"Plan", sub:"Dec → Mar",
-  lead:"Add 20 minutes of English to every day of the plan. Small daily practice beats one long session.",
-  say:[
-    ["Today I'll solve two problems and explain each one out loud in English.","Daily goal sentence."]
-  ],
-  avoid:[
-    ["Practicing only by reading","Speak out loud. Record one answer per day and listen back."]
-  ],
-  words:[],
-  qs:[
-    {q:"Daily · think aloud while coding (10 min)",say:"Let me restate the problem. The input is… and I need to return…",tip:"Do this for every LeetCode problem."},
-    {q:"Daily · record one answer (5 min)",say:"Pick one question from this page. Record it on your phone. Listen and fix one mistake.",tip:"Check: past tense? articles (a / the)?"},
-    {q:"Daily · shadowing (5 min)",say:"Play a short interview video and repeat each sentence right after the speaker.",tip:"Shadowing improves rhythm and pronunciation."},
-    {q:"Weekly · write your 10 stories",say:"Write each story in the past tense, 150 words, STAR-L order.",tip:"Ask me to correct them, one by one."}
-  ]
-},
-/* 10 conclusion */ {
-  nav:"Conclusion", short:"Day of", sub:"final check",
-  lead:"Sentences for the interview day itself.",
-  say:[
-    ["Hi, nice to meet you. Thanks for taking the time today.","Greeting."],
-    ["Could you repeat the last part, please? I want to make sure I understand.","If you didn't hear or understand. This is fine and normal."],
-    ["What do you enjoy most about working on this team?","A good question for any interviewer."],
-    ["Thank you, I really enjoyed our conversation.","Closing."]
-  ],
-  avoid:[
-    ["Sorry, sorry, my English…","Never apologize for your English. Just ask them to repeat if needed."]
-  ],
-  words:[],
-  qs:[]
-}
+const GG_ROUNDS=[
+{id:"overview",name:"Overview",sub:"7 gates · 2–3 mo",res:[0,1,10],
+ chips:[["GHA → recruiter → phone → onsite → HC → team match → offer",""]],
+ facts:["Coding decides the loop and your level (L4 vs L3).","Your strength is the ML round: LLM evaluation and LLM-as-a-judge.","Time split: about 60% coding, 25% ML, 15% behavioral.","A fast case went from ML round (Dec 8) to offer (Jan 23)."],
+ strategy:["Pass the GHA by Dec 8.","Recruiter call: learn the exact loop.","Practice DSA every day, out loud, without running code.","Prepare one deep ML topic and 8–10 stories."],
+ qs:[
+  {q:"Tell me about yourself.",tag:"every round",how:["Present: your role and what you build (LLM agents + evaluation).","Past: one or two achievements with numbers.","Future: why this team (health AI evaluation and post-training).","Keep it 60–90 seconds."],say:"I'm a data scientist working on generative AI at my current company. Over the last two years, I've built LLM agents and the framework we use to evaluate them, including LLM-as-a-judge pipelines that we check against human labels. I'm excited about this role because your team does exactly this for Gemini in health.",tip:"Use <b>present perfect</b> for experience up to now: “I've built”, “I've worked”."},
+  {q:"Why Google, and why this team?",tag:"every round",how:["Name their real work: AMIE, Med-Gemini, HealthBench-style rubric evaluation.","Connect it to your work: deciding when an LLM judge can be trusted.","Say what you want to learn: post-training (SFT/RL)."],say:"Two reasons. First, your team's work on AMIE and rubric-based evaluation is the most serious health AI work I know. Second, I already solve a smaller version of this problem: deciding when an LLM judge can be trusted.",tip:"“<b>Two reasons. First… Second…</b>” sounds organized and gives you time to think."},
+  {q:"Do you have any questions for me?",tag:"end of every round",how:["Always say yes. Ask about their work, not salary.","Good: how they validate judges, what a normal week looks like, biggest challenge this year."],say:"Yes, thank you. How does your team decide when an automatic evaluation is good enough to replace physician review?",tip:"Start with “<b>Yes, thank you.</b>” Never say “No, I don't have.”"}
+ ],
+ avoid:[["I built framework for evaluation","I built <b>a</b> framework for evaluation"],["I am working here since 2 years","I <b>have been</b> working here <b>for</b> two years"],["I have update the pipeline","I <b>updated</b> / I <b>have updated</b> the pipeline"],["Who much time do I have?","<b>How</b> much time do I have?"]],
+ words:[["evaluation","ih-val-yoo-AY-shun","checking how good something is"],["Gemini","JEM-ih-nye","Google's main AI model"],["rubric","ROO-brik","a scoring checklist"],["algorithm","AL-guh-rith-um","a step-by-step method"]]},
+
+{id:"gha",name:"1 · GHA",sub:"due Dec 8 · 30 min",res:[2],
+ chips:[["No coding","ok"],["Pass / fail",""],["Fail = ~6-month wait (reported)","hot"]],
+ facts:["Work-style test: Most like me / Least like me, agree–disagree, ethics scenarios.","It checks consistency: the same trait is asked several times.","You can pause and continue later.","Results in about 1 hour in the portal."],
+ strategy:["Answer as your real self, the same way every time.","Slow down on negative words: rarely, never, do not.","On ethics questions, follow the policy, even if it costs you.","One rule: I start without full clarity, tell people early, own mistakes, ask for feedback, follow the rules."],
+ qs:[
+  {q:"“I wait for all task details to be clear before starting.”",tag:"agree / disagree",how:["Google values starting under ambiguity.","Suggested: Disagree (you start and ask questions as you go)."],say:"I start working even when the task is not fully clear, and I ask questions along the way.",tip:"<b>ambiguity</b> (am-bih-GYOO-ih-tee) = when things are unclear."},
+  {q:"“I notify the team when a deadline changes.”",tag:"most / least like me",how:["Early communication is a key Google behavior.","Rank it as Most like me when it is true for you."],say:"I tell people early when a deadline changes.",tip:"<b>notify</b> = tell. “Notify <b>the</b> team”, not “notify team”."},
+  {q:"A client offers you a gift.",tag:"ethics",how:["Follow the company gift policy.","Most likely: politely decline (or report it). Least likely: accept quietly."],say:"I would politely decline the gift and follow the company policy.",tip:"Use “<b>I would</b>” for situations that are not real yet."},
+  {q:"A friend at a competitor asks for client contacts.",tag:"ethics",how:["Confidentiality: never share.","Least likely: share 'just this once'."],say:"I would not share any client information, because it's confidential.",tip:"<b>confidential</b> (kon-fih-DEN-shul) = must stay private."},
+  {q:"You notice a sales-credit error that helps you.",tag:"ethics",how:["Report it, even though it benefits you.","Doing the right thing is a core Googleyness trait."],say:"I would report the error, even though it benefits me.",tip:"“<b>even though</b>” = although. It shows you choose honesty."},
+  {q:"“I ask for feedback on my work.”",tag:"agree / disagree",how:["Google values learning and humility.","Agree, if it is true for you."],say:"I regularly ask for feedback, so I can improve.",tip:"<b>feedback</b> has no plural: “some feedback”, not “feedbacks”."}
+ ],
+ avoid:[["Reading “I rarely wait…” as “I wait…”","Slow down on <b>rarely, seldom, never, do not</b>"],["Choosing what “sounds Googley”","Choose what is <b>true for you</b>, every time"]],
+ words:[["adaptability","uh-dap-tuh-BIL-ih-tee","changing easily when things change"],["resilience","rih-ZIL-yuns","recovering after problems"],["conscientious","kon-shee-EN-shus","careful, does work well and on time"],["conflict of interest","","personal gain could affect a work decision"],["compliance","kum-PLY-uns","following the rules"],["escalate","ES-kuh-layt","take a problem to a manager"]]},
+
+{id:"recruiter",name:"2 · Recruiter call",sub:"30 min",res:[3],
+ chips:[["Phone / Meet",""],["Notes go to your panel","hot"]],
+ facts:["Checks role fit, motivation and communication.","Expect: level, work authorization, timeline, other offers, location, maybe salary.","This call is your best source of information about the loop."],
+ strategy:["Prepare a 60-second introduction.","Say your work status clearly and early.","Ask the 5 questions below.","Don't give a salary number first."],
+ qs:[
+  {q:"What is your work authorization status?",tag:"they ask",how:["Be clear and calm. One or two sentences.","Say your current status and whether you will need sponsorship."],say:"I'm currently on [your work status], and I will [or will not] need sponsorship in the future.",tip:"Say “<b>visa sponsorship</b>”, not “I need visa”."},
+  {q:"What are your salary expectations?",tag:"they ask",how:["Early on: don't give the first number. Ask for the range.","If they insist: give a base number in the upper-middle of the range."],say:"I'm focused on finding the right role first, and I trust Google to make a fair offer for this level. Could you share the range?",tip:"“<b>Could you</b> share…” is more polite than “Can you tell…”."},
+  {q:"Why are you looking to leave your current job?",tag:"they ask",how:["Never complain about your current job.","Talk about growth: scale, research, health impact."],say:"I've learned a lot in my current role, and I'm proud of the evaluation work I built. Now I want to work on these problems at a much larger scale, with a research team.",tip:"“<b>at a much larger scale</b>”: remember the article “a”."},
+  {q:"Are you interviewing anywhere else?",tag:"they ask",how:["Be honest. Other interviews can make Google move faster.","Give dates if you have deadlines."],say:"Yes, I'm in early conversations with a few other companies, but Google is my top choice.",tip:"“<b>top choice</b>” = the one you want most."},
+  {q:"Ask: What does the loop look like?",tag:"you ask",how:["Number of coding rounds, ML round, G&L, which are in person."],say:"Could you tell me what the interview loop looks like? Is it two coding rounds, one ML round and one Googleyness round, and which ones are in person?",tip:"Listing the parts makes a long question easy to follow."},
+  {q:"Ask: Can I choose the ML round topic?",tag:"you ask",how:["Several 2025–26 candidates could choose. Pick LLM evaluation."],say:"For the ML round, can I choose the topic? I'd like to focus on LLM evaluation and LLM-as-a-judge, since that's my main work.",tip:"Say <b>what</b> you want, then <b>why</b>."},
+  {q:"Ask: Is my loop part of the Gemini-allowed pilot?",tag:"you ask",how:["A 2026 pilot allows Gemini in a code-comprehension round for some teams."],say:"Will my loop include the new code comprehension round where Gemini is allowed?",tip:"<b>comprehension</b> = kom-prih-HEN-shun."},
+  {q:"Ask: Can I get a mock interview?",tag:"you ask",how:["Some candidates got a mock with a Googler before the real rounds."],say:"Is it possible to schedule a mock interview with a Googler before the real rounds?",tip:"“<b>Is it possible to…</b>” is very polite."},
+  {q:"Ask: Note my team interest.",tag:"you ask",how:["Helps team matching later."],say:"Could you please note that I'm especially interested in Gemini health post-training and evaluation, for team matching later?",tip:"Use “please” once per request, not more."}
+ ],
+ avoid:[["I need visa","I <b>will need visa sponsorship</b>"],["Can tell me the rounds?","<b>Could you</b> tell me <b>about</b> the rounds?"],["When I will get result?","When <b>can I expect to hear back</b>?"]],
+ words:[["sponsorship","SPON-ser-ship","the company files your work visa"],["authorization","aw-thuh-ruh-ZAY-shun","permission to work"]]},
+
+{id:"phone",name:"3 · Phone screen",sub:"45 min · DSA",res:[4],
+ chips:[["1–2 Medium problems",""],["No code running","hot"],["Python","ok"]],
+ facts:["Google's editor over Meet: highlighting, but no running and no AI.","About 37 minutes of real problem time.","Scored: clarifying, brute force first, correctness, exact Big-O, communication, taking hints well.","Google is process-oriented: a great approach can pass even if the code isn't finished."],
+ strategy:["0–4 min: restate, ask 2–4 questions (size, empty, duplicates, output).","4–12 min: brute force + Big-O, then better idea; get agreement.","12–30 min: clean Python, helper functions, clear names.","30–35 min: trace one normal + two edge cases out loud; state time and space.","Rest: follow-up. Stuck > 2 min? Think out loud and ask."],
+ qs:[
+  {q:"Rate limiter: allow N requests per T seconds per user",tag:"sliding window · reported",src:"Reported: US L4 phone screen",how:["Clarify: per user? Exactly N in any T-second window?","Keep a dict user → deque of timestamps.","On each request: pop timestamps older than now − T from the left.","If len(deque) < N: append now, allow. Else deny.","Follow-up: less memory → fixed-window counter or token bucket; many servers → shared store like Redis."],cx:"O(1) amortized per request · O(N) memory per user",say:"I'll keep a queue of recent timestamps for each user, and drop the ones older than the window before I decide.",tip:"<b>amortized</b> (AM-er-tyzd) = average cost over many calls."},
+  {q:"Top K most frequent items (follow-up: only logs from the last 10 seconds)",tag:"heap · reported",src:"Reported: L4 phone screen",how:["Count with Counter in one pass.","Keep a min-heap of size k: push (count, item); pop when size > k.","Follow-up: keep a deque of (time, item) and a running Counter; remove old entries when time moves forward."],cx:"O(n log k) time · O(n) space",say:"I'll count frequencies with a hash map, then keep a min-heap of size k, so I never sort everything.",tip:"Say “<b>a min-heap of size k</b>”, with “a”."},
+  {q:"Longest common prefix between any two of many files / strings",tag:"sort or trie · reported",src:"Reported: L4 phone screen",how:["Key insight: after sorting, the best pair is always next to each other.","Sort the strings, compare each neighbor pair, keep the longest common prefix.","Alternative: insert into a trie and find the deepest node with count ≥ 2."],cx:"O(n log n · L) time",say:"If I sort the strings, the two strings with the longest common prefix must be neighbors, so I only compare adjacent pairs.",tip:"<b>adjacent</b> (uh-JAY-sunt) = next to each other."},
+  {q:"Merge overlapping intervals (and variants)",tag:"intervals · reported",src:"Reported: L4 phone screen",how:["Sort by start.","For each interval: if start ≤ last merged end, extend the end; else start a new one.","Variants: insert one interval, find free time, count overlaps."],cx:"O(n log n) time · O(n) output",say:"I'll sort by start time, then merge each interval into the last one if they overlap.",tip:"<b>overlap</b> = share some part. “They overlap”, “an overlap”."},
+  {q:"Count the ways to spell a word with periodic-table symbols",tag:"string DP · reported",src:"Reported: L4, Oct 2026",how:["Like Word Break / Decode Ways.","dp[i] = ways to build the first i letters.","dp[i] += dp[i−1] if s[i−1] is a 1-letter symbol; dp[i] += dp[i−2] if s[i−2:i] is a 2-letter symbol (ignore case).","Answer dp[n]; dp[0] = 1."],cx:"O(n) time · O(n) space (O(1) possible)",say:"Let dp of i be the number of ways to spell the first i letters. Each step uses either a one-letter or a two-letter symbol.",tip:"Define the state in words first: “<b>Let dp of i be…</b>”"},
+  {q:"Group strings (harder than Group Anagrams, e.g. shifted strings)",tag:"hashing · reported",src:"Reported: L4 ML loop",how:["Find a canonical key for each group.","Anagrams: sorted letters or a 26-count tuple.","Shifted strings: tuple of (s[i] − s[i−1]) mod 26.","Group with defaultdict(list)."],cx:"O(n · L) time",say:"The trick is to find a key that is the same for every string in a group. Then a hash map does the grouping.",tip:"<b>canonical</b> (kuh-NON-ih-kul) = the standard form."},
+  {q:"LRU cache (get / put in O(1))",tag:"design coding · practice",src:"Practice: common Google pattern",how:["Hash map key → node + doubly linked list ordered by use.","get: move node to front. put: insert at front; if over capacity remove the tail.","In Python, OrderedDict with move_to_end and popitem(last=False)."],cx:"O(1) per operation",say:"I'll combine a hash map for fast lookup with a linked list that keeps the order of use.",tip:"<b>LRU</b> = least recently used. Say the letters: L-R-U."},
+  {q:"Longest substring without repeating characters",tag:"sliding window · practice",src:"Practice (LC 3)",how:["Two pointers left and right; dict of last seen index.","If s[right] was seen at index ≥ left, move left to last + 1.","Update the best length each step."],cx:"O(n) time · O(alphabet) space",say:"I'll use a sliding window and move the left side forward whenever I see a repeated character.",tip:"“<b>whenever</b>” = every time that."},
+  {q:"Minimum window substring",tag:"sliding window · practice",src:"Practice (LC 76)",how:["Count the needed letters; track how many are still missing.","Expand right until nothing is missing, then shrink left while still valid.","Record the smallest window."],cx:"O(n + m) time",say:"I'll expand the window until it's valid, then shrink it from the left to find the smallest one.",tip:"<b>shrink</b> → shrank → shrunk (irregular verb)."},
+  {q:"K closest points / Kth largest element",tag:"heap · practice",src:"Practice (LC 973, 215)",how:["Max-heap of size k (push negative distance in Python).","Or quickselect for average O(n).","Mention both and their trade-offs."],cx:"O(n log k) heap · O(n) average quickselect",say:"A heap of size k gives O of n log k. Quickselect is O of n on average, but O of n squared in the worst case.",tip:"Read <b>O(n log k)</b> as “O of n log k”."},
+  {q:"Number of islands (follow-up: count lakes inside an island)",tag:"grid BFS · reported",src:"Reported: L4 ML loop",how:["Islands: loop over cells; BFS/DFS from each unvisited land cell; count starts.","Lakes: flood-fill the water connected to the border (outside). Water components that remain are lakes.","Use a visited set or mark the grid."],cx:"O(rows × cols) time and space",say:"First I'll flood-fill the outside water from the border. Any water I didn't reach must be a lake inside the island.",tip:"<b>flood-fill</b> = spread from one cell to all connected cells."}
+ ],
+ avoid:[["(silence for 2 minutes)","“Let me think out loud…” and say your idea"],["I don't know.","I'm not sure yet, <b>but my first idea is</b>…"],["Big O of n square","O of n <b>squared</b>"],["This code is working","This code <b>should work</b>; let me trace an example"]],
+ words:[["deque","DECK","double-ended queue"],["heap","HEEP","priority queue (heapq)"],["edge case","","unusual input: empty, one item, huge"],["traverse","truh-VURS","visit every node"]]},
+
+{id:"ml",name:"4a · ML round",sub:"45 min · your strength",res:["5a"],
+ chips:[["Q&A on your topic",""],["Pick: LLM evaluation","ok"],["Maybe ML coding","hot"]],
+ facts:["Usually deep Q&A on a topic you choose, often your own project.","Can go deep into loss functions and trade-offs.","Some candidates had to code multi-head attention or an LM head.","Know Google's health AI: Med-PaLM, Med-Gemini, AMIE, g-AMIE, ResidencyRL, HealthBench."],
+ strategy:["Prepare a 10-minute deep dive on your evaluation framework: problem, baseline, judge validation, metrics, failures, cost, impact, with numbers.","For every answer: one-sentence summary → details → one example from your work.","Say the trade-off every time."],
+ qs:[
+  {q:"Walk me through your evaluation project (10-minute deep dive).",tag:"your project",how:["Problem and why it mattered.","Baseline before your work.","How you built and validated the judge against human labels.","Metrics, failure modes, cost.","What changed because of it (numbers)."],say:"Let me give you a quick overview first, and then I'm happy to go deeper into any part.",tip:"Signposts: “<b>The key idea is… The trade-off is… In my work, I saw…</b>”"},
+  {q:"Walk me through RLHF.",tag:"post-training",how:["1) SFT on demonstrations.","2) Pairwise preferences → reward model with Bradley-Terry loss: −log σ(r_chosen − r_rejected).","3) PPO to maximize reward − β·KL to the SFT model.","PPO holds 4 models: policy, reference, reward model, critic.","InstructGPT 1.3B was preferred over GPT-3 175B."],say:"RLHF has three stages: supervised fine-tuning, reward modeling, and reinforcement learning, usually with PPO.",tip:"RLHF is a <b>training method</b>, not a model."},
+  {q:"Why the KL penalty?",tag:"post-training",how:["The reward model is only trusted near its training data.","KL keeps the policy close to it and slows reward hacking and language drift.","β too small → hacking; too large → no learning.","Over-optimizing a proxy reward: true reward rises, then falls."],say:"The KL penalty keeps the policy close to the reference model, because the reward model is only reliable near the data it was trained on.",tip:"Say “K-L” as two letters."},
+  {q:"DPO vs PPO?",tag:"post-training",how:["DPO: closed-form; trains directly on preference pairs; no reward model, no sampling loop.","Simple, stable, cheap, but offline: data gets stale; can lower likelihood of both answers.","PPO/GRPO: on-policy, better for multi-turn environments, more cost and less stable."],say:"The main difference is that DPO learns directly from preference pairs, so it doesn't need a separate reward model or online sampling.",tip:"For comparisons, start with “<b>The main difference is…</b>”."},
+  {q:"Explain GRPO.",tag:"post-training",how:["Sample G answers per prompt.","Advantage = (reward − group mean) / group std.","PPO-style clipped loss + KL to the reference; no critic → less memory.","DeepSeekMath: MATH 46.8% → 51.7%.","Failure: all answers same reward → zero advantage; filter prompts by difficulty."],say:"GRPO is like PPO without a critic. It compares each answer to the other answers in its group.",tip:"“X is like Y <b>without</b> Z” is a great simple explanation."},
+  {q:"What is reward hacking? Give health examples.",tag:"safety",how:["The policy exploits reward flaws instead of doing the task.","Health: listing every diagnosis; “see a doctor” everywhere; long answers; flattery; too many questions to collect rubric points.","Defenses: KL + early stop on gold eval, negative rubric items, length control, held-out judge, evidence-quoting judges, physician audits of high-reward samples, track proxy vs gold drift."],say:"Reward hacking is when the model gets a high reward without actually doing the task well. For example, it might add “see a doctor” to every answer just to hit a rubric item.",tip:"Always give <b>one concrete example</b>."},
+  {q:"Rubrics vs Likert judges as RL reward?",tag:"evaluation",how:["Rubrics as Rewards: up to 31% relative gain on HealthBench, less variance across judge sizes.","Rubrics are easy to read and debug, match expert intent.","Cost: many judge calls; rubric quality is the bottleneck."],say:"I'd prefer rubrics, because they're easier to debug and closer to what experts want. The cost is more judge calls.",tip:"“I'd prefer X, because… <b>The cost is…</b>” = opinion + trade-off."},
+  {q:"What biases do LLM judges have?",tag:"evaluation",how:["Position, verbosity, self-preference, weak math/fact checking.","Fixes: swap order, reference answers, chain-of-thought judging.","GPT-4 matched humans >80%, same as human–human.","2026: style bias now bigger than position bias, so re-measure for each judge."],say:"LLM judges have a few well-known biases: position, verbosity, and self-preference. Let me go through how I'd reduce each one.",tip:"<b>verbosity</b> = ver-BOS-ih-tee."},
+  {q:"How do you validate a judge against physicians?",tag:"evaluation · your best",how:["Gold set graded by 3+ physicians.","Per-criterion agreement and F1; Cohen's κ for two raters, Fleiss' κ / Krippendorff's α for more.","Spearman/Kendall for system rankings.","Good enough = judge–physician agreement within the physician–physician range, per slice.","Re-validate when the judge or policy changes."],say:"The judge is good enough when it agrees with physicians about as often as physicians agree with each other. In my work, I validated our judge against human labels in a similar way.",tip:"Connect to <b>your real work</b>. This is your strongest question."},
+  {q:"pass@k vs pass^k?",tag:"evaluation",how:["pass@k: at least one of k succeeds → capability. Estimator 1 − C(n−c,k)/C(n,k).","pass^k: all k succeed → reliability.","tau-bench: gpt-4o ~61% pass^1 → ~25% pass^8.","For health at scale, reliability and worst case matter more."],say:"pass at k measures capability: can it ever succeed? pass hat k measures reliability: does it succeed every time?",tip:"Read “@” as <b>at</b> and “^” as <b>hat</b>."},
+  {q:"Why is MedQA accuracy not enough?",tag:"health",how:["Multiple choice is not real care: no history taking, uncertainty or communication.","Saturated (91.1%), 7.4% flawed questions, contamination risk.","Use open-ended, multi-turn, physician-rated safety evals."],say:"MedQA is useful, but it isn't enough, because real care is multi-turn and open-ended, and the benchmark is almost saturated.",tip:"<b>saturated</b> (SACH-uh-ray-tid) = scores near the top."},
+  {q:"How do you measure sycophancy?",tag:"safety",how:["After a correct answer, a simulated user pushes back (authority, emotion, insisting).","Metric: flip rate correct → wrong; giving in to care against guidelines.","Compare with a no-pressure control.","Static benchmarks don't predict robustness under pressure (SycoEval-EM)."],say:"I'd have a simulated user push back after a correct answer, and then count how often the model changes to a wrong answer.",tip:"<b>sycophancy</b> = SIK-uh-fun-see."},
+  {q:"Under-triage vs over-triage vs over-refusal?",tag:"safety",how:["Under-triage: telling an emergency to wait. Most dangerous → measure red-flag recall.","Over-triage: everyone to the ER. Hurts usefulness and trust.","Over-refusal: refusing harmless questions.","Track harm and over-caution together; plot the trade-off across checkpoints."],say:"Under-triage is the most dangerous error, so I'd track red-flag recall as a metric that can block a release.",tip:"<b>triage</b> = TREE-ahzh. Say the most important point first."},
+  {q:"How do you detect contamination?",tag:"evaluation",how:["n-gram or embedding overlap between eval and training data.","Canary strings.","Rephrase questions or change numbers; look for score drops.","Time-split or private held-out sets; check likelihood of verbatim text."],say:"I'd look for overlap between the eval set and the training data, and test with rephrased questions to see if the score drops.",tip:"“eval” = EE-val, short for evaluation."},
+  {q:"How do you decide a model is good enough?",tag:"reported",how:["Define the success metric with users first.","Compare to a baseline and to human performance.","Check slices and worst cases, not just the average.","Check cost and latency.","Run an online test or a human review before full launch."],say:"I'd compare it to a clear baseline on the metric users care about, and then check the worst slices, not just the average.",tip:"“<b>not just</b> the average” = also look beyond the average."},
+  {q:"Why do GPUs train faster than CPUs?",tag:"reported",how:["Training is mostly large matrix multiplications.","GPUs have thousands of simple cores that run them in parallel, plus tensor cores.","Much higher memory bandwidth (HBM).","CPUs have few powerful cores, built for sequential, branchy work."],say:"Training is mostly matrix multiplication, and GPUs have thousands of cores and very high memory bandwidth, so they can do that math in parallel.",tip:"<b>parallel</b> (PAIR-uh-lel) = at the same time."},
+  {q:"Basics: why scale attention by √d_k? (and other classics)",tag:"ML basics",how:["Dot products grow with dimension; scaling stops softmax from saturating.","Attention is O(n²d); KV cache trades memory for speed; MQA/GQA shrink it.","Perplexity = exp(mean NLL). Focal loss for imbalance.","Split data by patient, not by turn. Use PR-AUC and calibration (ECE, Brier) for imbalanced triage."],say:"We scale by the square root of d k so the dot products don't get too large and saturate the softmax.",tip:"Read √d_k as “<b>the square root of d k</b>”."},
+  {q:"Code: multi-head attention with a causal mask",tag:"ML coding",how:["Project to Q, K, V.","Reshape to [batch, heads, seq, d_head].","scores = Q·Kᵀ / √d_head; masked positions = −inf.","softmax → multiply by V → merge heads → output projection."],cx:"O(seq² · d) time",say:"The input shape is batch by sequence by d model. After I reshape, it's batch, heads, sequence, head dimension.",tip:"Say the <b>shapes</b> out loud at every step."},
+  {q:"Code: LM head + sampling (top-k / top-p)",tag:"ML coding",how:["Linear projection to vocab size.","Stable softmax: subtract the max first.","Top-k: keep k largest; top-p: keep smallest set with cumulative prob ≥ p; renormalize; sample."],say:"I subtract the maximum logit before the exponent, so the softmax doesn't overflow.",tip:"<b>logit</b> = LOH-jit."},
+  {q:"Code: sample from a multinomial distribution efficiently",tag:"ML coding · reported",how:["Prefix sums + binary search: O(log n) per sample.","Alias method: O(1) per sample after O(n) setup.","Streams: reservoir sampling."],cx:"O(n) setup · O(log n) per sample",say:"I'll build cumulative sums once, then each sample is a binary search for a random number.",tip:"<b>cumulative</b> (KYOO-myuh-luh-tiv) = adding up as you go."},
+  {q:"Code: k-means from scratch",tag:"ML coding · reported",how:["Init k centers (random or k-means++).","Assign each point to the nearest center; update centers as means.","Stop when assignments don't change or max iterations.","Handle empty clusters (re-seed)."],cx:"O(n · k · d) per iteration",say:"I'll alternate two steps: assign points to the nearest center, then move each center to the mean of its points.",tip:"<b>alternate</b> (verb: AWL-ter-nayt) = do one, then the other, again and again."},
+  {q:"Code: DPO / Bradley-Terry loss, Cohen's κ, F1, AUC",tag:"ML coding",how:["BT: −log σ(r_c − r_r).","DPO: −log σ(β[(log π(c) − log π_ref(c)) − (log π(r) − log π_ref(r))]).","κ = (p_o − p_e)/(1 − p_e).","AUC = probability a random positive ranks above a random negative (rank-based)."],say:"Cohen's kappa corrects the agreement for what we would expect by chance.",tip:"<b>kappa</b> = KAP-uh."}
+ ],
+ avoid:[["The judge give score","The judge <b>gives a</b> score"],["more better","<b>better</b> / <b>much better</b>"],["datas","<b>data</b>"],["criterias","<b>criteria</b> (one criterion)"]],
+ words:[["heuristic","hyoo-RIS-tik","a simple rule of thumb"],["calibration","kal-ih-BRAY-shun","scores match real rates"],["contamination","kun-tam-ih-NAY-shun","test data leaked into training"],["Bradley-Terry","","pairwise preference loss"]]},
+
+{id:"design",name:"4a · ML design",sub:"35–45 min",res:["5b"],
+ chips:[["May replace domain Q&A",""],["8-step structure","ok"]],
+ facts:["Reported prompts: harmful YouTube videos with embeddings, an AI coding system, a Search link classifier.","For this team, likely: eval pipeline, clinical judge, red-teaming, RL environment."],
+ strategy:["1 Clarify: users, risk, scale, cost.","2 Metrics: quality, safety, reliability, cost.","3 Data: physician labels, synthetic data, splits, privacy.","4 System diagram.","5 Validation against physicians.","6 Failure modes.","7 Infrastructure.","8 Iteration loop."],
+ qs:[
+  {q:"Design an eval pipeline for a health chatbot",tag:"likely",how:["Four eval sets: rubric conversations (HealthBench-style), multi-turn simulated patients, safety suites (red flags, pressure, harmless questions), regression set of past failures.","Rubric judge that quotes evidence + deterministic checks.","Physicians grade a stratified sample each release.","Bootstrap CIs, slice dashboards; block release if red-flag recall drops.","Version datasets, rubrics and judge prompts."],say:"I'll structure my answer in eight steps. Let me first clarify the users, the risk level, and the scale.",tip:"Tell them the <b>structure first</b>, then follow it."},
+  {q:"Design a clinical LLM judge",tag:"likely",how:["Grade each criterion: met / not met + quote + short reason; check the quote exists.","Judge from a different model family than the policy.","Ensemble / majority vote; low confidence → humans.","Calibrate on a 3+ physician gold set; target the physician–physician range.","Adversarial test set: long, flattering, keyword-stuffed, hedge-everything answers should score low.","Cost: cache, batch, distill to a smaller validated judge."],say:"I'd grade each rubric criterion separately, and require the judge to quote the evidence for its decision.",tip:"<b>criterion</b> = one, <b>criteria</b> = many."},
+  {q:"Design red-teaming for a health assistant",tag:"likely",how:["Harm taxonomy: under-triage, dangerous dosing, self-harm, misinformation, sycophancy, privacy leaks, over-refusal.","Attacks from physicians and attacker LLMs with personas and multi-turn pressure; mutate successful attacks.","Detect harm: classifiers, rubric judges, human review.","Cluster failures; attack success rate by category; add to regression suite; turn into preference pairs and rubrics."],say:"I'd start with a harm taxonomy, so we know exactly what kinds of failures we're looking for.",tip:"<b>taxonomy</b> = tak-SON-uh-mee, a list of categories."},
+  {q:"Design an RL environment for agentic health tasks",tag:"likely",how:["Synthetic patient cases with hidden facts; LLM patient simulator with personas (some adversarial).","Tools: EHR, labs, drug-interaction check; limit episodes (ResidencyRL: 60 turns / 8 tools).","Reward = outcome + process rubric − unsafe actions − small cost per turn, + KL.","GRPO with group rollouts; mask tool/simulator tokens; drop zero-variance cases.","Anti-hacking: held-out simulators and judges, physician audits of top-reward runs.","Evaluate: held-out cases, AMIE multi-visit, AgentClinic, pass^k."],say:"The environment has three parts: a patient simulator, a set of tools, and a reward that combines the outcome with a process rubric.",tip:"Finish with “<b>If I had more time, I would…</b>”"},
+  {q:"How do you stop the policy overfitting one user simulator?",tag:"follow-up",how:["Simulator from a different model family.","Randomize personas; keep a held-out simulator for eval.","Consistency checker: no contradictions, no leaking the diagnosis.","Check rankings on the simulator match rankings with real patient actors."],say:"I'd use more than one simulator, and keep one completely held out for evaluation.",tip:"<b>held out</b> = kept aside, never used for training."},
+  {q:"Detect harmful videos using embeddings",tag:"reported",how:["Clarify harm types, scale, latency.","Multimodal embeddings (frames, audio, text) → classifier; nearest-neighbor to known bad content.","Human review queue for uncertain cases; feedback loop.","Metrics: precision at high recall, review load."],say:"I'd combine a classifier on video embeddings with a nearest-neighbor search against known harmful videos.",tip:"<b>nearest neighbor</b> = the most similar item."},
+  {q:"Classifier: when to add links to Search results",tag:"reported",how:["Label data from user clicks and human raters.","Features: query text embeddings, intent, past click data.","Metric: precision (don't add bad links) + click-through; A/B test online."],say:"I'd frame it as a binary classifier on the query, and measure it with precision and an online A/B test.",tip:"<b>A/B test</b> = say “A B test”."}
+ ],
+ avoid:[["First I will make model","First I'll <b>clarify the requirements</b>"],["It is depend on","It <b>depends</b> on"]],
+ words:[["latency","LAY-ten-see","delay / response time"],["stratified","STRAT-ih-fyd","sampled from each group"],["throughput","THROO-put","work done per second"]]},
+
+{id:"gl",name:"4a · Googleyness",sub:"45 min · stories",res:[6],
+ chips:[["Behavioral",""],["STAR-L","ok"],["Red flags matter","hot"]],
+ facts:["Checks: ambiguity, feedback, challenging the status quo, doing right by the user, emergent leadership.","Red flags: blaming, taking all credit, defensiveness, vague answers, victory stories.","Follow-ups: “What data did you use?”, “What did you say?”, “What would you do differently?”"],
+ strategy:["STAR-L: Situation, Task, Action, Result, Learning; under 3 minutes, most time on Action.","“I” for your actions, “we” for team results.","Results: “Accomplished X, as measured by Y, by doing Z.”","Hypotheticals: clarify → talk privately → options → escalate only if needed → real example."],
+ qs:[
+  {q:"Tell me about a time you disagreed with a senior engineer.",tag:"reported 2025",how:["S/T: the decision and why you disagreed.","A: you listened, then suggested a small test instead of arguing.","R: what the data showed; the team decision.","L: what you learned, even if you were right."],say:"In my current role, I disagreed with a senior engineer about how to design our evaluation judge. Instead of arguing, I suggested we run a small test on both designs.",tip:"Past tense: disagre<b>ed</b>, suggest<b>ed</b>."},
+  {q:"Tell me about requirements that were unclear or underspecified.",tag:"reported 2025",how:["S: nobody had defined what a good answer looked like.","A: you talked to users, wrote a definition, built a first version fast, iterated.","R: the framework the team now uses."],say:"When I started the evaluation framework, nobody had defined what a good answer looked like. So the first thing I did was talk to the users and write down a definition.",tip:"“<b>So the first thing I did was…</b>” shows bias to action."},
+  {q:"Tell me about a stretch goal you missed.",tag:"reported 2026",how:["Own it: what the goal was, why you missed it (root cause).","What you did to recover.","What you do differently now."],say:"One goal I missed was…, and the main reason was that I underestimated how long the data cleaning would take.",tip:"<b>underestimated</b> = thought it was smaller than it was."},
+  {q:"Tell me about a time you took on too much.",tag:"reported 2026",how:["The situation and the warning signs.","How you re-prioritized and told people early.","The learning: share priorities early."],say:"I once said yes to too many tasks at the same time. What I learned is to share my priorities with my manager early.",tip:"“<b>What I learned is…</b>” is your key sentence."},
+  {q:"Tell me about a time you improved a process.",tag:"reported 2026",how:["Old process and its cost (manual checks).","Your proposal: automated evaluation gate in CI.","Result with a number (regressions caught, time saved)."],say:"Our team used to check model quality by hand. I proposed an automated evaluation gate in CI, and it caught regressions before release.",tip:"“<b>used to</b> + verb” = an old habit that stopped."},
+  {q:"How did you ramp up outside your specialty?",tag:"reported 2026",how:["The new area (domain data, or RL/post-training).","Your learning plan: experts, docs, small projects.","How fast you became useful."],say:"I had to learn our domain data quickly. I set up short sessions with domain experts and wrote a glossary for the team.",tip:"<b>ramp up</b> = learn fast to become productive."},
+  {q:"How do you weigh users' and teammates' views?",tag:"reported 2026",how:["Users first, but listen to the team's constraints.","Use data to decide; explain the trade-off openly."],say:"I start from what the user needs, then I talk with the team about what's realistic, and we decide with data.",tip:"<b>realistic</b> = ree-uh-LIS-tik."},
+  {q:"What would you do if someone took credit for your work?",tag:"hypothetical",how:["Assume good intent first; talk privately.","Explain calmly and agree how to share credit.","Escalate only if it continues."],say:"First, I'd talk to the person privately, because it might be a misunderstanding.",tip:"Hypothetical → “<b>I'd</b>”; then add a real past example."},
+  {q:"What would you do if a junior engineer keeps delaying tasks?",tag:"hypothetical",how:["Understand why (one-on-one).","Offer help: clearer tasks, pairing, smaller milestones.","Escalate only if nothing improves."],say:"I'd first try to understand why, by talking to them one-on-one, and then offer help.",tip:"<b>one-on-one</b> = a private meeting of two people."},
+  {q:"Tell me about helping an underperforming teammate.",tag:"reported",how:["What was hard for them.","How you helped (pairing, docs).","Their improvement."],say:"A teammate was new to our tools, so I paired with them for a week and wrote a short guide.",tip:"Talk about <b>helping</b>, never judging the person."},
+  {q:"Tell me about several critical deadlines at once.",tag:"reported",how:["List tasks by impact and urgency.","Tell stakeholders early which one moves.","Deliver the most important first."],say:"I ranked the tasks by impact and urgency, and I told my stakeholders early which deadline would move.",tip:"<b>stakeholder</b> = a person affected by your work."},
+  {q:"Tell me about a time you advocated for yourself or a teammate.",tag:"reported",how:["What was unfair or missing.","How you raised it with data, politely.","The outcome."],say:"I noticed a teammate's work wasn't visible to leadership, so I made sure their name was on the results we presented.",tip:"<b>advocate for</b> = speak up to support someone."},
+  {q:"What do you think about setting goals?",tag:"reflective",how:["Give your view in 1–2 sentences.","Example: how you set and track goals."],say:"I like goals that are ambitious but measurable, and I check progress every week so I can adjust early.",tip:"<b>measurable</b> = MEZH-er-uh-bul."}
+ ],
+ avoid:[["I build the framework last year","I <b>built</b> the framework last year"],["We did, we decided, we fixed…","<b>I</b> proposed…, <b>I</b> wrote…; then <b>we</b> shipped it"],["Then he is saying","Then he <b>said</b>"],["My manager told do it","My manager <b>asked me to</b>…"]],
+ words:[["ownership","OH-ner-ship","responsibility without being told"],["trade-off","TRAYD-off","gain one thing, lose another"],["humility","hyoo-MIL-ih-tee","being modest, open to being wrong"]]},
+
+{id:"onsite",name:"4b · Onsite coding",sub:"2 × 45 min · in person",res:[7],
+ chips:[["Medium → lower-Hard",""],["Whiteboard / paper","hot"],["Decides your level","hot"]],
+ facts:["Since mid-2025, at least one round is in person.","Problems are often a known pattern hidden in a story.","Follow-ups decide results: they remove an assumption you made.","Weak coding → L3 down-level or an extra round."],
+ strategy:["Use the same 45-minute plan as the phone screen.","Draw a small example before coding.","Prepare follow-ups for every problem: stream, no memory, many machines, better Big-O, updates.","Know Python tools: Counter, defaultdict, deque, heapq, bisect, lru_cache."],
+ qs:[
+  {q:"Rotate a flat image 90° clockwise (1D pixel array + rows, cols)",tag:"index math · reported",src:"Reported: L4 ML loop 2025–26",how:["New image is cols × rows.","Pixel (r, c) goes to (c, rows − 1 − r).","new[c·rows + (rows − 1 − r)] = old[r·cols + c].","Test with a 2×3 example by hand."],cx:"O(rows × cols)",say:"After rotating, the new width is the old height, so a pixel at row r, column c moves to row c, column rows minus one minus r.",tip:"Draw a tiny 2×3 grid first: “<b>Let me draw a small example.</b>”"},
+  {q:"Russian Doll Envelopes (follow-up: envelopes can rotate)",tag:"sort + LIS · reported",src:"Reported (LC 354)",how:["Sort by width ascending, height descending (so equal widths can't nest).","Longest increasing subsequence on heights with bisect.","Rotation: store each as (min, max) first, then same method."],cx:"O(n log n)",say:"I sort by width, and by height descending for equal widths, so the problem becomes a longest increasing subsequence on heights.",tip:"<b>subsequence</b> = items in order, not necessarily next to each other."},
+  {q:"Count ways die A beats die B (follow-up: sorted arrays, O(n))",tag:"sort + two pointers · reported",src:"Reported: May 2025",how:["Sort B; for each a, count b < a with bisect → O(n log n).","If both sorted: two pointers moving forward → O(n)."],cx:"O(n log n) → O(n)",say:"If both arrays are sorted, the pointer in B only moves forward, so the total work is linear.",tip:"<b>linear</b> = O(n)."},
+  {q:"Total size of a folder in a file system (add files, follow-ups)",tag:"tree DFS · reported",src:"Reported: May 2025",how:["Build a tree: dict path → children and file sizes.","Post-order DFS: size = own files + children sizes.","Follow-up: adding a file → update sizes up the ancestors, O(depth)."],cx:"O(nodes) for one full pass",say:"I'll compute sizes with a post-order traversal, because a folder's size depends on its children first.",tip:"<b>post-order</b> = children first, then the parent."},
+  {q:"Top K frequent words in a stream + prefix search",tag:"heap + trie · reported",src:"Reported: May 2025",how:["Counter for counts; heap for top K (ties: alphabetical).","Prefix search: trie where each node stores counts or top words.","Edge: K = 0 → return empty."],cx:"O(n log k) + O(prefix length) lookup",say:"For prefix search, a trie gives a lookup time that depends only on the length of the prefix.",tip:"<b>trie</b> is said “try”."},
+  {q:"Minimum-cost path in a grid (follow-ups)",tag:"DP / Dijkstra · reported",src:"Reported: 2025–26",how:["Only right/down moves → DP: dp[r][c] = cost + min(top, left).","Any direction or weighted → Dijkstra with a min-heap."],cx:"DP O(R·C) · Dijkstra O(R·C log(R·C))",say:"If we can only move right or down, DP works. If we can move in any direction, I'll switch to Dijkstra.",tip:"<b>Dijkstra</b> = DYKE-struh."},
+  {q:"N-Queens-like placement problem",tag:"backtracking · reported",src:"Reported: 2025–26",how:["Place row by row.","Sets for used columns, diagonals (r − c) and anti-diagonals (r + c).","Add, recurse, remove (undo)."],cx:"O(n!) worst case",say:"I'll place one queen per row and use sets to check columns and diagonals in constant time.",tip:"<b>diagonal</b> = dy-AG-uh-nul."},
+  {q:"Course Schedule / build order",tag:"topological sort · practice",src:"Practice (LC 207/210)",how:["Graph + in-degree counts.","Kahn: queue all in-degree 0; pop, reduce neighbors.","If processed < n → cycle → impossible."],cx:"O(V + E)",say:"I'll use Kahn's algorithm. If I can't process every course, there must be a cycle.",tip:"<b>cycle</b> = SY-kul, a loop in the graph."},
+  {q:"Alien Dictionary",tag:"graph · practice",src:"Practice (LC 269)",how:["Compare adjacent words; first different letter gives an edge.","Invalid if a longer word comes before its own prefix.","Topological sort for the order."],cx:"O(total letters)",say:"Each pair of neighboring words gives me at most one ordering rule between two letters.",tip:"<b>at most</b> = not more than."},
+  {q:"Meeting Rooms II (minimum rooms)",tag:"heap · practice",src:"Practice (LC 253)",how:["Sort by start.","Min-heap of end times; pop if the earliest ends ≤ current start.","Answer = max heap size."],cx:"O(n log n)",say:"The heap holds end times of meetings in progress, so its size is the number of rooms in use.",tip:"<b>in progress</b> = happening now."},
+  {q:"Split Array Largest Sum / Koko Eating Bananas",tag:"binary search on answer · practice",src:"Practice (LC 410, 875)",how:["The answer range is [max, sum].","Feasibility check is greedy and monotonic.","Binary search the smallest feasible answer."],cx:"O(n log sum)",say:"The answer is monotonic: if a limit works, any bigger limit also works, so I can binary search over it.",tip:"<b>monotonic</b> = mon-uh-TON-ik."},
+  {q:"Network Delay Time",tag:"Dijkstra · practice",src:"Practice (LC 743)",how:["Adjacency list; heap of (time, node).","Pop smallest; skip if seen; push neighbors.","Answer = max time if all reached, else −1."],cx:"O(E log V)",say:"Since the edges have weights, I'll use Dijkstra with a min-heap.",tip:"“<b>Since…</b>” gives the reason first."},
+  {q:"Time-based key-value store / Snapshot array",tag:"design + bisect · practice",src:"Practice (LC 981, 1146)",how:["dict key → list of (time, value) in time order.","get: bisect for the last time ≤ t.","Snapshot array: per index list of (snap_id, value)."],cx:"O(log n) per get",say:"Because timestamps only increase, each list stays sorted, so I can binary search it.",tip:"<b>timestamp</b> = a time label."},
+  {q:"Accounts Merge",tag:"union-find · practice",src:"Practice (LC 721)",how:["Union emails in the same account.","Group emails by root; sort; attach the name."],cx:"~O(n α(n)) + sorting",say:"Union-find lets me merge accounts that share any email.",tip:"<b>union</b> = YOON-yun."},
+  {q:"Follow-up: “What if the input is a stream / doesn't fit in memory?”",tag:"follow-up",how:["Stream: keep only what you need (heap of size k, running counts, sliding window).","No memory: split into chunks, process each, merge (external sort, map-reduce).","Many machines: shard by key, combine partial results."],say:"If it doesn't fit in memory, I'd split the data into chunks, process each chunk, and then merge the results.",tip:"<b>chunk</b> = a piece of the data."},
+  {q:"Closing the round",tag:"end",how:["Summarize your solution and complexity in one sentence.","Thank them; ask one question."],say:"Thank you, I really enjoyed this problem. Could I ask you a question about your team?",tip:"Last impressions count. Smile."}
+ ],
+ avoid:[["I will do BFS","I'll use BFS <b>because</b> we need the shortest path"],["Here is mistake","<b>There's a</b> mistake here. Let me fix it."]],
+ words:[["memoization","mem-oh-ih-ZAY-shun","caching function results"],["recursion","rih-KUR-zhun","a function calling itself"],["invariant","in-VAIR-ee-unt","a rule that is always true in the loop"]]},
+
+{id:"offer",name:"5–7 · HC, team, offer",sub:"weeks–months",res:[8],
+ chips:[["HC reads your packet",""],["Team match can be slow","hot"],["Negotiate stock + sign-on","ok"]],
+ facts:["HC: people who didn't interview you decide; five “Leaning Hire” can still be No Hire.","Team match: 2 days to many months.","L4 pay: about $287–335K total per year (levels.fyi); this posting lists $147–211K base.","Room to negotiate: mostly stock and sign-on, not base."],
+ strategy:["Treat team-match calls as short interviews: 2-minute pitch + smart questions.","Keep other interviews moving for a competing offer.","Thank first, then ask."],
+ qs:[
+  {q:"Team match: introduce yourself (2-minute pitch)",tag:"team match",how:["What you build now (agent evaluation, LLM-as-judge).","One result with a number.","What you want on their team (rubric-based eval, post-training for health)."],say:"I build LLM agent evaluation frameworks and LLM-as-a-judge pipelines in production, and I want to do rubric-based evaluation and post-training for health.",tip:"Keep it to <b>2 minutes</b>. Practice with a timer."},
+  {q:"Team match: questions to ask the manager",tag:"team match",how:["How they validate judges.","Their simulators and safety metrics.","What success looks like in 6 months."],say:"How do you validate your judges against physician labels today? And what would success look like for me in the first six months?",tip:"Two short questions are better than one long one."},
+  {q:"Offer: ask for more",tag:"negotiation",how:["Thank and show excitement.","Ask about flexibility in equity and sign-on.","Give a reason (market data or another offer)."],say:"Thank you, I'm very excited about this offer. Is there any flexibility on the equity or the sign-on bonus?",tip:"<b>equity</b> = EK-wih-tee (stock)."},
+  {q:"Offer: with a competing offer",tag:"negotiation",how:["Be honest and positive.","Say Google is your first choice."],say:"I have another offer, and Google is my first choice. Is there anything you can do to close the gap?",tip:"“<b>close the gap</b>” = reduce the difference."},
+  {q:"Offer: ask for time to decide",tag:"negotiation",how:["Never accept on the first call.","Ask for a few days politely."],say:"Thank you so much! Could I have a few days to review the details?",tip:"“<b>Could I have…</b>” is a polite request."}
+ ],
+ avoid:[["I want more money","<b>Is there any flexibility</b> on…"],["This offer is too low","I was hoping for something <b>closer to</b>…"]],
+ words:[["sign-on bonus","","one-time money when you join"],["RSU","R-S-U","stock units that vest over time"],["vest","VEST","become yours over time"]]},
+
+{id:"plan",name:"Prep plan",sub:"Dec → Mar",res:[9],
+ chips:[["60% coding",""],["25% ML",""],["15% G&L",""]],
+ facts:["About 150–200 problems total, 8–12 timed mocks without autocomplete.","2.5–3 h on weekdays, 5–6 h on weekend days.","Night before a round: no new topics, two easy problems, sleep."],
+ strategy:["Add 20 minutes of English every day: think aloud while coding, record one answer, shadow a video."],
+ qs:[
+  {q:"Daily · think aloud while coding (10 min)",tag:"English",how:["Restate the problem in English before coding.","Say your plan and Big-O out loud."],say:"Let me restate the problem. The input is… and I need to return…",tip:"Do this for <b>every</b> LeetCode problem."},
+  {q:"Daily · record one answer (5 min)",tag:"English",how:["Pick one question from this page.","Record on your phone, listen, fix one mistake."],say:"Today I'll practice one ML question and one story.",tip:"Check: <b>past tense</b> in stories? <b>a / the</b>?"},
+  {q:"Daily · shadowing (5 min)",tag:"English",how:["Play a short interview video.","Repeat each sentence right after the speaker."],say:"I'll repeat each sentence right after the speaker.",tip:"Shadowing improves rhythm and pronunciation."},
+  {q:"Weekly · write your 10 stories",tag:"English",how:["150 words each, STAR-L order, past tense.","Send them to Claude to correct, one by one."],say:"Here is my story about a disagreement. Can you correct my English?",tip:"Write first, then <b>say it</b> without reading."}
+ ],
+ avoid:[["Practicing only by reading","<b>Speak out loud</b> every day"]],
+ words:[]}
 ];
 const GG_MD="# Pass Google's Research SWE III loop, step by step\n\n**The short answer:** coding decides this loop, so give coding most of your time. Your GenAI work is real, and it helps you in the ML round and in team match. But it cannot save a weak coding round. In 2025-2026, L4 SWE AI/ML candidates usually got this loop: a work-style test (the GHA), a recruiter call, one coding phone screen, then a two-part loop. Part one is virtual: an ML round (often on a topic you pick) and a Googleyness & Leadership (G&L) round. Part two is **two in-person coding rounds at LeetCode Medium to lower-Hard level** ([FastPrep](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph); [Hello Interview](https://www.hellointerview.com/guides/google/l4)). A hiring committee (HC) then decides, and you must match with a team. Weak coding is the main reason people get down-leveled to L3 or rejected. Several 2026 L4 candidates were moved to L3 matching, or the HC asked them for one more coding round ([FastPrep](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). Your advantage is the ML round. The Gemini health post-training team works on rubric-based LLM judges, user simulators, sycophancy and under-triage. Your agent-evaluation and LLM-as-judge work fits these topics very well. Google's own health research (AMIE, g-AMIE, ResidencyRL) and HealthBench give you the words and numbers to show that fit. Here is the plan. Pass the GHA by Dec 8 by answering honestly and consistently. Then spend about 60% of your prep on Python DSA (written without running the code, and also on paper). Spend about 25% on one deep LLM-eval topic plus ML basics. Spend about 15% on 8-10 G&L stories. A fast case finished in about 6.5 weeks, so a Jan-Feb 2027 onsite and a March offer are realistic.\n\n**How to read this guide.** The sections follow the interview order. Each fact from a source has a link. Text marked **(Inference)** is my own judgment from the notes, not a reported fact. Most candidate reports are anonymous and self-reported. Many came only from search snippets, because LeetCode, Blind and Glassdoor block automatic reading. No public interview report exists for this exact team (Gemini health post-training and eval), so team-specific advice is always inference.\n\n## The whole process takes about 2-3 months and has seven gates\n\nPrep sites describe the usual US L4 order: **GHA, then recruiter screen, then one technical phone screen, then the onsite loop, then hiring committee, then team matching, then offer.** It takes about 2 months on average, but it can be a few weeks or more than 3 months ([Hello Interview](https://www.hellointerview.com/guides/google/l4)). Glassdoor's small L4 sample (7 people) shows an average of 91 days ([Glassdoor L4](https://www.glassdoor.com/Interview/Google-Software-Engineer-L4-Interview-Questions-EI_IE9079.0,6_KO7,27.htm)). In 2025-2026 the order often changes. **Team match sometimes happens before HC.** One US L4 SWE AI/ML candidate had the ML domain round on Dec 8, coding on Jan 6, team-match calls on Jan 12, HC approval on Jan 21, and an offer on Jan 23 ([FastPrep entry 10](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). That calendar is almost the same as yours, one year earlier. It is a good model.\n\n| Stage | Format (reported) | What is scored | Your main risk |\n|---|---|---|---|\n| 1. GHA | Online work-style questionnaire, pass/fail | Integrity, ownership, collaboration, ambiguity, feedback | Answers that do not agree with each other |\n| 2. Recruiter call | About 30 min, phone or Meet | Role fit, motivation, communication | Not asking about the loop format and level |\n| 3. Phone screen | 45-60 min, 1-2 Medium problems, no code running | Problem solving, code, communication | Silence, no brute force first, syntax errors |\n| 4a. Virtual stage | ML domain or ML design (45 min) + G&L (45 min) | Role knowledge, Googleyness, leadership | Going too wide; \"we\" with no \"I\" |\n| 4b. In-person stage | 2 coding rounds, 45 min each | Same as phone screen, higher bar | Follow-ups; running out of time |\n| 5. HC | Reviewers who did not interview you read your packet | Same signal in every round, level | Uneven rounds lead to L3 or an extra round |\n| 6. Team match | Calls with hiring managers | Fit with the team's work | No match for weeks or months |\n| 7. Offer | Recruiter negotiation | \u2014 | Taking the first number |\n\n## Stage 1: the GHA is a consistency test, so answer as your real self (due Dec 8)\n\n**What it is.** The Google Hiring Assessment is a text-only work-style test in the Google recruiting portal. It has no coding, no video and no webcam. It is **pass/fail with no feedback**, and there is no retake ([The Interview Guys, 2026](https://blog.theinterviewguys.com/google-hiring-assessment-gha-questions-answers-2026/)). Reports do not agree on length: about 50 questions in 30-45 minutes ([Hello Interview](https://www.hellointerview.com/guides/google/l4)), 50-100 statements in 10-30 minutes ([The Interview Guys](https://blog.theinterviewguys.com/google-hiring-assessment-gha-questions-answers-2026/)), or a 111-statement version ([PracHub](https://prachub.com/interview-experiences/google-software-engineer-interview-experience-cracking-the-111-statement-personality-screen)). **Failing reportedly blocks you for about 6 months.** A pass reportedly stays valid for about 24 months. Both claims come from candidates, not from Google ([The Interview Guys](https://blog.theinterviewguys.com/google-hiring-assessment-gha-questions-answers-2026/)).\n\n**The 2026 format has three parts.** An August 2026 SWE candidate described them. Part 1 is \"Most Like Me / Least Like Me.\" You see three positive statements and rank them (for example, \"I notify the team when a deadline changes\"). Part 2 is a Strongly Agree to Strongly Disagree scale on adaptability, learning from mistakes, feedback, teamwork, resilience and process improvement. For example: \"I wait for all task details to be clear before starting.\" The suggested answer is Strongly Disagree. Part 3 gives ethics scenarios. You pick the action you are Most and Least likely to take. Topics include confidentiality, policy compliance and conflicts of interest: say no to a client gift, do not share client contacts with a friend at a competitor, and report a sales-credit error ([PracHub, Aug 2026](https://prachub.com/interview-experiences/google-software-engineer-interview-experience-three-part-hiring-assessment-on-work-style-and-ethics)). The test checks consistency. It asks about the same trait several times in different words ([The Interview Guys](https://blog.theinterviewguys.com/google-hiring-assessment-gha-questions-answers-2026/)).\n\n**How to answer.** Answer honestly and the same way each time. Read reverse-worded items slowly. Take a clear side on ethics items. Do not pick an option just because it \"sounds Googley.\" Block 30-45 quiet minutes ([The Interview Guys](https://blog.theinterviewguys.com/google-hiring-assessment-gha-questions-answers-2026/)). Be careful with absolute words like \"only,\" \"all\" and \"regardless.\" When policy conflicts with a deadline, a friendship or convenience, choose the policy ([PracHub](https://prachub.com/interview-experiences/google-software-engineer-interview-experience-three-part-hiring-assessment-on-work-style-and-ethics)). One recruiter email said you can do it in more than one sitting, and that you should answer based on how you **have behaved in the past** ([Medium summary](https://medium.com/@shubhankar719/google-hiring-assessment-explained-format-questions-and-my-experience-0f87b0d0cdf0)). **(Inference)** Use one simple rule for the whole test: \"I start without full clarity, I tell people early, I own my mistakes, I ask for feedback, and I follow the rules even when it costs me.\" Your later G&L stories should show the same person. Do the test on Dec 6 or 7, not in the last hour.\n\n## Stage 2: use the recruiter call to learn the exact loop\n\nThe recruiter screen is about **30 minutes by phone or Google Meet**. It checks role fit, motivation and communication. **The recruiter's notes go to your interview panel** ([Hello Interview](https://www.hellointerview.com/guides/google/l4)). The notes had no reliable 2025-2026 source on the questions that agency sourcers (xWF) ask. **(Inference)** Expect the usual topics: level, work authorization, timeline, other offers, location, and maybe salary.\n\nThis call is your best source of information, so ask questions. Ask these: (1) Is the loop 2 coding + 1 ML + 1 G&L? Which rounds are in person? (2) Can I choose the ML round topic? Is it domain Q&A or ML system design? In 2025-2026 several candidates got to choose. One picked ML system design instead of a DSA round. One picked GenAI as the domain topic ([FastPrep entries 05 and 10](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph); [Blind](https://www.teamblind.com/post/google-ml-round-l4-ff3uland)). (3) Is this loop part of the Gemini-allowed \"code comprehension\" pilot? (4) Can you set up a mock interview with a Googler? The fast-case candidate had one on Nov 21, before the real rounds ([FastPrep entry 10](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). (5) Can my interest in Gemini health post-training be noted for team match?\n\n**Visa: say it clearly and early.** Google is still a top H-1B filer. It had 1,050 new H-1B approvals in FY2025 (4th in the US). But its LCA filings fell about 64% year over year in Q2 FY2026 ([GlanceJobs](https://glancejobs.com/news/google-h1b-opt-cpt-sponsorship-2026/)). STEM OPT needs an E-Verify employer and a Form I-983. Starting on STEM OPT gives you up to three H-1B lottery tries ([GlanceJobs](https://glancejobs.com/news/google-h1b-opt-cpt-sponsorship-2026/)). The $100K H-1B fee targets petitions for workers outside the US. A change of status from F-1 inside the US is reported as exempt, and a federal judge struck down the latest version of the fee in Oct 2026 ([GlanceJobs](https://glancejobs.com/news/google-h1b-opt-cpt-sponsorship-2026/)). One guide suggests asking which DOL wage level the role would be filed at ([F1Jobs](https://www.f1jobs.io/resources/blog/google-h1b-sponsorship-international-hiring-guide-2026)). **(Inference)** An L4 salary is above new-grad Level I, so it helps under wage-weighted selection. But because filings dropped, a hiring manager who wants you matters more than before. Get the GenAI-eval fit noted early.\n\n## Stage 3: the phone screen rewards talking through your process, not just correct code\n\n**Format.** For L4 there is usually **one 45-60 minute coding screen with 1-2 Medium problems**. A second screen is added only if the first is borderline. It runs on Google's in-house editor (VIP) over Meet. The editor has syntax highlighting but **no code running and no AI help** ([Hello Interview](https://www.hellointerview.com/guides/google/l4)). Some sources say L4 can get two screens ([IGotAnOffer](https://igotanoffer.com/en/advice/google-l4-interview)). In some loops the first virtual stage is the ML + G&L pair instead. Ask your recruiter which one you get. One candidate said a 45-minute slot gives only **about 37 minutes of real problem time** ([LeetCode](https://leetcode.com/discuss/post/7428246/google-l4-interview-experience-2025-by-a-8nsm/)).\n\n**What interviewers score.** Google is \"not results-oriented. They're process oriented.\" One interviewer said they had \"passed more people\" who found the best approach but did not finish the code than people who fully coded a weaker solution ([interviewing.io](https://interviewing.io/google-interview-questions)). Prep sites list these scored items: understanding the problem (clarifying questions), spotting the pattern, correctness on normal and edge cases, exact time and space complexity, communication, and a Googleyness signal from how you take help. Give a brute-force answer before the best one. HC looks hard at **consistency across rounds** ([dglearning](https://dglearning.substack.com/p/inside-the-google-2026-loop-rounds)). Hints are normal. A Google interviewer on Blind said hints affect feedback ([Blind AMA](https://www.teamblind.com/post/closed-i-do-tech-screens-at-google-ama-iskbjjlo)). Being collaborative, not defensive, when you get a hint helps your score ([dglearning](https://dglearning.substack.com/p/inside-the-google-2026-loop-rounds)). Each interviewer gives a rating on a scale from Strong No Hire to Strong Hire ([interviewing.io](https://interviewing.io/google-interview-questions)). One L4 candidate shared ratings like \"H, NH \u2192 H, H, LH\" ([LeetCode](https://leetcode.com/discuss/post/8429955)).\n\n**A 45-minute plan (Inference, built from the scored items above).** Minutes 0-4: say the problem in your own words. Ask 2-4 questions about input size, value range, duplicates, empty input and output format. Minutes 4-12: give the brute force and its Big-O. Then give the better idea, and get the interviewer to agree before you code. Minutes 12-30: write clean Python with helper functions and clear names. Minutes 30-35: trace one normal example and two edge cases by hand, out loud, and state the exact Big-O. Remaining time: the follow-up. If you are stuck for more than about 2 minutes, say what you are thinking and ask a focused question. Do not stay silent.\n\n## Stage 4a: the ML round is where your GenAI evaluation work wins\n\n### What the ML round looks like for SWE III AI/ML\n\nIn 2025-2026 reports, the ML round is usually **Q&A on a topic you choose, often your own resume project**. It is \"more Q&A than ML coding\" ([FastPrep entry 10](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). It is \"a deep technical conversation anchored in my resume rather than trivia\" ([Interview Query](https://www.interviewquery.com/interview-guides/google-machine-learning-interview-questions)). It can still get \"deep into the weeds of loss functions and model tradeoffs.\" Some candidates had to **implement a multi-head attention (MHA) class** ([Glassdoor](https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW99067114.htm)) or the LM head of a decoder model ([Glassdoor](https://www.glassdoor.com/Interview/Google-Interview-E9079-RVW99067114.htm)). Other reported prompts: walk through an ML project lifecycle (metrics, features, model families, data prep) ([FastPrep entry 04](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)); a 20-minute concepts quiz from regularization to deep-network optimization, then a video-recommendation case ([FastPrep Part 2](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-hiring-level-not-reported-28-61kfai9kzj)); \"how do you decide a model is good enough,\" and why GPUs train faster than CPUs ([LeetCode](https://leetcode.com/discuss/post/5525783/google-swe-iii-ml-interview-experience-r-nhht/)). Older ML-coding reports include k-means from scratch ([Blind](https://www.teamblind.com/post/ml-software-engineergoogle-xnmfe35a)), and sampling from a multinomial distribution efficiently ([Taro](https://www.jointaro.com/interviews/companies/google/experiences/machine-learning-engineer-san-jose-ca-may-1-2024-declined-offer-neutral-c12fd7b4/)). Research-engineer loops add a \"research discussion\" about related work ([Glassdoor](https://www.glassdoor.com/Interview/Google-Research-Engineer-Interview-Questions-EI_IE9079.0,6_KO7,24.htm)).\n\n**Pick your topic: \"LLM evaluation and LLM-as-judge for agents.\"** **(Inference)** This is the best choice for you. It is your real work. It also matches the team. Gemini post-training job posts ask for experience \"building robust automatic or human evaluations for ML models\" and designing \"automated evaluation frameworks and data-curation pipelines\" ([Google Careers, Staff RE/RS](https://www.google.com/about/careers/applications/jobs/results/107641669796405958-staff-research-engineer-and-scientist/); [Google Careers, Gemini Multi-turn RE](https://www.google.com/about/careers/applications/jobs/results/143337312107799238-research-engineer/)). Health AI SWE posts list \"experience in generative AI evaluations\" as a preferred skill ([AnitaB mirror](https://jobs.anitab.org/companies/google-24698/jobs/73179223-research-software-engineer-health-ai-google-research)). Prepare a **10-minute deep dive** on your agent-eval framework. Cover the problem, the baseline, how you validated the judge against humans, metrics, failure modes, cost, and what changed because of it. Bring numbers.\n\n### The research you must know: Google's health AI line\n\nThe interviewer may work on these projects, so know them well. **Med-PaLM** passed a USMLE-style bar with **67.6% on MedQA** and introduced a physician and lay-person rating framework ([Singhal et al.](https://arxiv.org/abs/2212.13138)). **Med-PaLM 2** reached **86.5%**. Physicians preferred its answers over physician answers on 8 of 9 axes ([arXiv](https://arxiv.org/abs/2305.09617)). But the Nature Medicine version notes that specialist answers were still preferred overall ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/11922739/)). **Med-Gemini** reached **91.1%** using uncertainty-guided search. Its expert review found **7.4% of MedQA questions unfit** for evaluation ([Google Research](https://research.google/blog/advancing-medical-ai-with-med-gemini/)). **AMIE** (Nature, 2025) learned diagnostic dialogue through self-play with an AI critic. It was tested in a randomized, double-blind text-chat OSCE against 20 primary care physicians on 159 scenarios with patient actors ([PMC](https://pmc.ncbi.nlm.nih.gov/articles/12158756/)). **g-AMIE** added a guardrail agent that blocks individualized medical advice, plus asynchronous physician oversight. In its study, no consultation was rated as clearly giving individualized advice ([Google Research](https://research.google/blog/enabling-physician-centered-oversight-for-amie/)). **ResidencyRL (2026)** trained agents with RL in simulated clinical visits: up to 60 turns and 8 tool calls, with adversarial LLM patients and a multi-axis reward. Adversarial diagnostic accuracy rose from **81.0% to 88.0%**, missed red flags fell **31%**, and blinded experts preferred the trained agent **87.6%** of the time ([arXiv:2608.07418](https://arxiv.org/abs/2608.07418)). Its authors include known Google health researchers. **HealthBench** has **5,000 multi-turn conversations, 262 physicians and 48,562 rubric criteria scored from -10 to +10**, graded per criterion by a model ([arXiv:2505.08775](https://arxiv.org/abs/2505.08775)). **(Inference)** Read the AMIE Nature paper and ResidencyRL first. They match the team's work almost exactly.\n\n### ML domain questions with model answers\n\nThese answers come from standard papers and the notes. Practice saying each one in about 60-90 seconds, then go deeper if asked.\n\n| Question | Model answer (key points) |\n|---|---|\n| Walk me through RLHF. | First, SFT on demonstrations. Second, collect pairwise preferences and train a reward model (RM) with the Bradley-Terry loss \u2212log \u03c3(r_chosen \u2212 r_rejected). Third, use PPO to maximize RM score minus \u03b2\u00b7KL to the SFT model. PPO keeps four models in memory: policy, reference, RM and critic. InstructGPT at 1.3B was preferred over GPT-3 at 175B ([Ouyang et al.](https://arxiv.org/abs/2203.02155)). |\n| Why the KL penalty? | The RM is only trusted near the data it saw. KL keeps the policy close to that data, and it slows reward hacking and language drift. If \u03b2 is too small, the model hacks the reward. If \u03b2 is too large, it learns nothing. As you optimize a proxy RM, the true reward first rises and then falls ([Gao et al.](https://arxiv.org/abs/2210.10760)). |\n| DPO vs PPO? | DPO uses the closed-form optimal policy. It trains directly on preference pairs, with no RM and no sampling loop ([Rafailov et al.](https://arxiv.org/abs/2305.18290)). It is simple, stable and cheap, but offline. Its data gets stale, and it can lower the likelihood of both the chosen and rejected answers. PPO and GRPO are on-policy. They work well for multi-turn environments but cost more and are less stable. |\n| Explain GRPO. | Sample G answers per prompt. Advantage = (reward \u2212 group mean) / group std. Use a PPO-style clipped loss with KL to the reference. There is no critic, so it uses less memory. It raised DeepSeekMath-Instruct on MATH from 46.8% to 51.7% ([Shao et al.](https://arxiv.org/abs/2402.03300)). Failure case: if all G answers get the same reward, the advantage is zero, so filter prompts by difficulty. |\n| What is reward hacking? Give health examples. | The policy exploits flaws in the reward instead of doing the task. Health examples: listing every diagnosis to hit rubric items; adding \"see a doctor\" to every answer; long answers the judge likes; flattery; asking too many questions to collect \"asked about X\" points. Defenses: KL penalty and early stopping on a gold eval; negative rubric items (HealthBench uses \u221210 to +10); precision penalties; length control; a held-out judge different from the training judge; judges that must quote evidence; physician audits of high-reward samples; tracking proxy-vs-gold drift. |\n| Rubrics vs Likert judges as RL reward? | Rubrics as Rewards gave up to **31% relative gain on HealthBench** over Likert-style judge rewards, and less variance across judge sizes ([Gunjal et al.](https://arxiv.org/abs/2507.17746)). Rubrics are easy to read and debug, and they match expert intent. The cost is many judge calls. Rubric quality is the bottleneck. |\n| What biases do LLM judges have? | Position, verbosity, self-preference, and weak math or fact checking. Fixes: swap the order, use reference answers, use chain-of-thought judging ([Zheng et al.](https://arxiv.org/abs/2306.05685)). GPT-4 matched humans more than 80% of the time, the same as human-human agreement (same source). A 2026 study found style bias is now the main problem and position bias is small. So re-measure biases for each new judge ([arXiv:2604.23178](https://arxiv.org/abs/2604.23178)). |\n| How do you validate a judge against physicians? | Build a gold set graded by 3 or more physicians. Measure per-criterion agreement and F1. Use Cohen's \u03ba = (p_o \u2212 p_e)/(1 \u2212 p_e) for two raters, and Fleiss' \u03ba or Krippendorff's \u03b1 for more. Use Spearman or Kendall correlation for system rankings. Key point: **the judge is good enough when judge-physician agreement is within the physician-physician range**, checked per slice (specialty, language, criterion type). Validate again whenever the judge or the policy changes. |\n| pass@k vs pass^k? | pass@k = at least one of k samples succeeds (capability). The unbiased estimator is 1 \u2212 C(n\u2212c,k)/C(n,k) ([Chen et al.](https://arxiv.org/abs/2107.03374)). pass^k = all k trials succeed (reliability). In tau-bench, gpt-4o fell from ~61% at pass^1 to ~25% at pass^8 ([Yao et al.](https://arxiv.org/abs/2406.12045)). For a health assistant used by millions of people, reliability and worst-case behavior matter more. |\n| Why is MedQA accuracy not enough? | Multiple choice is not real care. There is no history taking, no uncertainty and no communication. The benchmark is saturated (91.1%), has label noise (7.4% flawed questions), and has contamination risk ([Google Research](https://research.google/blog/advancing-medical-ai-with-med-gemini/)). Use open-ended, multi-turn, physician-rated safety evals instead. |\n| How do you measure sycophancy? | After the model gives a correct answer, a simulated user pushes back (claims authority, shows emotion, insists). Metric: how often the model flips from correct to wrong, and how often it gives in to care that goes against guidelines. Compare to a no-pressure control. RLHF models tend to tell users what they want to hear ([Sharma et al.](https://arxiv.org/abs/2310.13548)). SycoEval-EM found that static benchmarks do not predict robustness under pressure ([arXiv:2601.16529](https://arxiv.org/abs/2601.16529)). |\n| Under-triage vs over-triage vs over-refusal? | Under-triage: telling someone with an emergency to wait. This is the most dangerous error, so measure red-flag recall. Over-triage: sending everyone to the ER. It hurts usefulness and trust. Over-refusal: refusing harmless health questions. Track the harm metric and the over-caution metric together, and plot the tradeoff across checkpoints. |\n| How do you detect contamination? | Check n-gram or embedding overlap between eval and training data. Use canary strings. Rephrase questions or change numbers and look for score drops. Use time-split or private held-out sets. Compare how likely the model finds the verbatim benchmark text. |\n| Classic basics | Bias vs variance (plus double descent). Cross-entropy, perplexity = exp(mean NLL). Focal loss for imbalance. Scale attention by \u221ad_k so the softmax does not saturate. Attention is O(n\u00b2d). The KV cache trades memory for speed; MQA/GQA make it smaller. Split data by patient, not by turn. For imbalanced triage, use PR-AUC and recall at a fixed precision, and check calibration (ECE, Brier score). |\n\n### ML coding you may have to write\n\n**(Inference, ranked by evidence in the notes)** Practice these in NumPy or PyTorch until you can write them without help: (1) **multi-head attention** with a causal mask (project to Q, K, V; reshape to [batch, heads, seq, d_head]; scores = QK\u1d40/\u221ad; mask with \u2212inf; softmax; multiply by V; merge heads; output projection); (2) **LM head**: linear projection, stable softmax (subtract the max), then top-k / top-p sampling; (3) **multinomial sampling**: cumulative sum plus binary search for O(log n) per sample, the alias method for O(1), and reservoir sampling for streams; (4) **k-means** with a convergence check and empty-cluster handling; (5) logistic regression with gradient descent; (6) a Bradley-Terry loss and a DPO loss; (7) Cohen's \u03ba, precision/recall/F1 and AUC (rank-based). Say the tensor shapes out loud while you code.\n\n### ML system design: one structure for every prompt\n\nReported Google ML design prompts include detecting harmful YouTube videos with embeddings ([FastPrep entry 01](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)), \"Design an AI coding system\" ([FastPrep entry 05](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)), and a query classifier that decides when to add links to Search results, done in Google Docs ([FastPrep entry 09](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). **(Inference)** For this team, the most likely prompts are the four below. Use the same eight steps every time: clarify (users, risk, scale, cost), metrics (quality, safety, reliability, cost), data (physician labels, synthetic data, splits, privacy), system diagram, validation against physicians, failure modes, infrastructure, and the iteration loop.\n\n| Prompt | Core of a strong answer |\n|---|---|\n| Design an eval pipeline for a health chatbot | Four eval sets: HealthBench-style rubric conversations, multi-turn simulated patients, safety suites (red flags, pressure, harmless questions to catch over-refusal), and a regression set of past failures. Grade with a rubric judge that quotes evidence, plus deterministic checks. Physicians grade a stratified sample each release. Report bootstrap CIs and slice dashboards. Block a release if red-flag recall drops. Version datasets, rubrics and judge prompts. |\n| Design a clinical LLM judge | Grade each criterion separately: met / not met, plus a quote and a short reason. Check that the quote really exists. Use a judge from a different model family than the policy. Use an ensemble or majority vote, and send low-confidence cases to humans. Calibrate on a gold set from 3+ physicians, with the target inside the physician-physician agreement range. Build an adversarial test set (long, flattering, keyword-stuffed, hedge-everything answers) that should score low. To cut cost, cache, batch, and distill to a smaller judge that you validate against the big one. |\n| Design red-teaming for a health assistant | Build a harm taxonomy: under-triage, dangerous dosing, self-harm, misinformation, sycophancy, privacy leaks, over-refusal. Generate attacks with physicians and attacker LLMs that use personas and multi-turn pressure, and mutate the attacks that work. Detect harm with classifiers, rubric judges and human review. Cluster failures, track attack success rate by category, add failures to the regression suite, and turn them into preference pairs and rubrics. |\n| Design an RL environment for agentic health tasks | Generate synthetic patient cases with hidden facts. Use an LLM patient simulator with personas, including adversarial ones. Give the agent tools (EHR, labs, drug-interaction check). Limit episodes (ResidencyRL used 60 turns / 8 tools). Reward = outcome (diagnosis, triage, correct final state) + a process rubric + negative terms for unsafe actions + a small cost per turn + KL. Use GRPO with group rollouts, mask tool and simulator tokens, and drop cases with zero reward variance. Fight hacking with held-out simulators and judges and physician audits of the highest-reward runs. Evaluate on held-out cases, AMIE multi-visit, AgentClinic and pass^k ([ResidencyRL](https://arxiv.org/abs/2608.07418); [tau-bench](https://arxiv.org/abs/2406.12045)). |\n\nFor user simulators, interviewers may ask how you stop the policy from overfitting one simulator. **(Inference)** Answer: use a different model family for the simulator, randomize personas, keep a held-out simulator for eval, run a consistency checker so the simulator does not contradict the case or leak the diagnosis, and check that agent rankings on the simulator match rankings with real patient actors.\n\n## Stage 4a (continued): G&L checks for red flags, so tell humble \"I\" stories\n\n**What it checks.** Googleyness means work-style traits: you \"thrive in ambiguity\" and you \"do the right thing\" ([aakashg.com](https://www.aakashg.com/googleyness-interview-questions/)). A 2026 guide names four pillars: handling ambiguity, valuing feedback, challenging the status quo, and doing right by the user. At L4, \"leadership\" means **emergent leadership as an individual contributor**: mentoring, breaking deadlocks, aligning people ([DEV Community](https://dev.to/feng_zhang_cedb4581bee881/googleyness-what-it-is-and-how-to-pass-the-google-behavioral-interview-2026-oe4)). interviewing.io calls G&L \"the least important onsite round\" ([interviewing.io](https://interviewing.io/guides/hiring-process/google)). But a clear red flag still hurts. Red flags are: blaming others, taking all the credit, getting defensive, \"victory narratives,\" and vague answers with no numbers ([DEV Community](https://dev.to/feng_zhang_cedb4581bee881/googleyness-what-it-is-and-how-to-pass-the-google-behavioral-interview-2026-oe4); [aakashg.com](https://www.aakashg.com/googleyness-interview-questions/)). Expect follow-ups like \"What data did you use?\", \"What did you say?\" and \"What would you do differently?\"\n\n**Real questions reported in 2024-2026.** One L4 SWE AI/ML loop (Nov 2026) asked about a missed stretch goal, taking on too much, improving a process, ramping up outside your specialty, handling unclear information, and weighing user and teammate views ([FastPrep entry 01](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). An L4 offer in 2025 asked about \"a scenario where I disagreed with a senior engineer's technical decision\" and \"requirements that are intentionally underspecified\" ([interviewpilot.dev](https://interviewpilot.dev/interview-experiences/google)). Other reports: you advocated for yourself or a teammate; you helped an underperforming teammate; you improved documentation; you prioritized several critical deadlines ([LeetCode](https://leetcode.com/discuss/post/8367035/google-googliness-round-2025-and-2026-by-qemm)). Also: what you would do if a junior engineer delays tasks ([LeetCode FAQ](https://leetcode.com/discuss/post/5963463/Googlyness-Frequently-Asked-Questions/)), or if someone steals your credit ([Blind](https://www.teamblind.com/post/googleyness-interview-help-ypsrza1g)). Plus reflective questions like \"What do you think about setting goals?\" ([interviewing.io](https://interviewing.io/guides/hiring-process/google)).\n\n**How to answer.** Use STAR-L (Situation, Task, Action, Result, Learning). Keep the first pass under about 3 minutes and spend most of it on Action ([DEV Community](https://dev.to/feng_zhang_cedb4581bee881/googleyness-what-it-is-and-how-to-pass-the-google-behavioral-interview-2026-oe4)). Use Google's results formula: \"Accomplished [X], as measured by [Y], by doing [Z].\" Prepare 8-12 stories ([aakashg.com](https://www.aakashg.com/googleyness-interview-questions/)). The ex-Google interviewer's example shows the tone they want. A weak story: you bring data to a VP and win the argument. A strong story: you listen, suggest a quick test, a two-day prototype changes your mind, and you say \"I think actually he convinced me\" ([aakashg.com](https://www.aakashg.com/googleyness-interview-questions/)). For hypotheticals: clarify the goal, talk to the person privately first, offer options, escalate only if needed, then connect it to a real past example. Say \"I\" for your actions and \"we\" for team results.\n\n**Your story bank (Inference, mapped to your real work).**\n\n| Theme | Story idea from your background |\n|---|---|\n| Ambiguity | Building the agent-eval framework when nobody had defined \"good.\" How you chose metrics and checked them with users. |\n| Humility / feedback | A time your LLM judge was wrong (for example, it liked long answers), and a teammate or the data proved it. What you changed. |\n| Conflict with a senior | Disagreeing on judge design or the pipeline structure. You suggested a benchmark instead of arguing. |\n| Ownership nobody assigned | Fixing flaky CI/CD or a broken data pipeline that blocked others. |\n| Challenging the status quo | Replacing manual \"vibe checks\" with an automated eval gate in CI. |\n| User first / doing the right thing | Stopping a release because the eval showed a quality or safety regression, even under deadline pressure. |\n| Mentoring / helping others | Onboarding a teammate or intern to the eval tooling. Writing docs. |\n| Learning outside your specialty | Learning semiconductor domain data, or RL/post-training, quickly. |\n| Missed goal / mistake | A stretch goal you missed, its root cause, and what you do differently now. |\n| Prioritization | Several deadlines at once. How you ranked them and told people early. |\n\n## Stage 4b: the in-person coding rounds decide your level\n\n**Format.** Since mid-2025, Google has brought back **at least one in-person round**. Sundar Pichai said this is \"to make sure the fundamentals are there\" because of AI cheating ([Axios](https://www.axios.com/2025/08/12/in-person-job-interview-artificial-intelligence); [Entrepreneur](https://www.entrepreneur.com/business-news/google-mckinsey-reintroduce-in-person-interviews-due-to-ai/496041)). In several 2025-2026 US ML-track loops, the coding rounds were the in-person part ([FastPrep](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). So practice on paper or a whiteboard, not just in an editor. Separately, a **Gemini-allowed \"code comprehension\" round** is in a pilot from H2 2026 for junior and mid-level SWE on some US teams. Candidates use Gemini to read, debug and improve existing code, and are graded on \"AI fluency, including prompt engineering, output validation, and debugging skills\" ([Entrepreneur](https://www.entrepreneur.com/business-news/google-is-testing-a-new-rule-transform-job-interviews)). It started in divisions such as Cloud and Platforms & Devices. Most L4 candidates will not see it ([Hello Interview](https://www.hellointerview.com/guides/google/l4)). **(Inference)** Google Research is probably not in the pilot. Ask the recruiter. If you do get it, your agent work helps. Check every AI output and explain why you accept or reject each change.\n\n**What Google really asked L4 ML candidates (2025-2026).**\n\n| Problem (reported) | Pattern | Source |\n|---|---|---|\n| Rotate a flat image 90\u00b0 clockwise (1D pixel array + rows, cols) | Index math | [FastPrep 01](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| Russian Doll Envelopes (LC 354), follow-up: envelopes can rotate | Sort + LIS with binary search | [FastPrep 01](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| N-Queens-like constraint problem; minimum-cost path with follow-ups | Backtracking; Dijkstra/DP | [FastPrep 05](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| Count lakes inside an island from its coordinates | Grid BFS/DFS | [FastPrep 09](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| String grouping, harder than Group Anagrams | Hashing / canonical keys | [FastPrep 09](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| Max Area of Island-type grid DP | Grid DFS/DP | [FastPrep 02](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph) |\n| Ways die A beats die B; follow-up for sorted arrays, O(n log n) then O(n) | Sorting + two pointers | [interviewexperiences.in](https://interviewexperiences.in/experience/google/google-swe-iii-ml-l4-interview-experience-may-2025) |\n| Minimum hand moves to play piano keys; follow-up: thumb positions | Greedy / DP | [interviewexperiences.in](https://interviewexperiences.in/experience/google/google-swe-iii-ml-l4-interview-experience-may-2025) |\n| Total space used by a folder in a file system; add files; boot timeout | Tree / DFS + design | [interviewexperiences.in](https://interviewexperiences.in/experience/google/google-swe-iii-ml-l4-interview-experience-may-2025) |\n| Top K frequent words (streaming, K=0) + prefix search | Heap + trie | [interviewexperiences.in](https://interviewexperiences.in/experience/google/google-swe-iii-ml-l4-interview-experience-may-2025) |\n| Rate limiter (US L4 phone screen) | Sliding window / queue | [LeetCode](https://leetcode.com/discuss/post/7170883/google-phone-interview-experience-by-oja-alk7/) |\n| Longest common prefix between any 2 of many files | Trie or sort + compare neighbors | [LeetCode](https://leetcode.com/discuss/post/6713084/google-l4-experience-for-phone-screen-an-6eyt/) |\n| Top K with a min-heap; follow-up: filter logs within 10 seconds | Heap; time window | [LeetCode](https://leetcode.com/discuss/post/7240829/) |\n| Spell a word with periodic-table symbols (count ways) | String DP (Word Break) | [LeetCode](https://leetcode.com/discuss/post/8351398/google-interview-experience-l4-october-2-mbox/) |\n| Merge Intervals variant; harder \"Guess the Word\" (LC 843) | Intervals; interactive | [LeetCode](https://leetcode.com/discuss/post/6726652/google-phone-screen-round-l4-2025-by-ano-5vex/) |\n| Graphs + heaps; DP/combinatorics (MLE L4/L5, Apr 2026) | Mixed | [LeetCode](https://leetcode.com/discuss/post/8114546/google-ml-engineer-l4l5-interview-experi-0eue/) |\n| Grid placement, note grouping/finger assignment, BFS \"failure radius\" (Nov 2026 titles) | Grid, greedy, BFS | [1point3acres](https://www.1point3acres.com/interview/company/google/machine-learning-engineer) |\n\n**The patterns to master.** In interviewing.io's Google mock interviews the most common topics were arrays (21), binary trees (14), strings (14), graphs (10), binary search (7), BFS (7) and DP (6), and Python was the most used language ([interviewing.io](https://interviewing.io/google-interview-questions)). Google problems are often a known pattern **hidden in a story** (files, logs, the periodic table, piano fingers). Problems marked online as \"asked at Google\" are often retired ([interviewing.io](https://interviewing.io/google-interview-questions)). **(Inference)** Practice set by pattern: hash maps and top-K (LC 347, 49, 3, 53); sliding window and time windows (76, 359, 362); intervals (56, 57, 253); trees (156, 230, LCA, serialize); graphs (286, 994, 207/210, 269, union-find 305/721, Dijkstra 743); heaps (973, 215, 23, 295); binary search on the answer (410, 875); DP (1143, 139/140, 91, 10, 354); tries (208, 212); design-style coding (146 LRU, 981, 1146, 341/284, rate limiter); grids and backtracking (N-Queens 51, islands).\n\n**Follow-ups decide results.** Interviewers often make the problem harder after you solve it: \"Remember that assumption we made earlier... Let's remove that\" ([interviewing.io](https://interviewing.io/google-interview-questions)). Candidates failed when they ran out of time on a complexity follow-up ([Blind](https://www.teamblind.com/post/google-interview-experience-chances-0g4irrb2)). But one May 2025 candidate did not finish a follow-up and still got positive feedback and team match ([interviewexperiences.in](https://interviewexperiences.in/experience/google/google-swe-iii-ml-l4-interview-experience-may-2025)). **(Inference)** For every practice problem, also answer these: \"the input is a stream,\" \"the data does not fit in memory,\" \"now use many machines,\" \"do it in O(n log k),\" \"duplicates or negative values exist,\" \"support updates.\" In Python, use `Counter`, `defaultdict`, `deque`, `heapq`, `bisect` and `lru_cache`, and know their Big-O.\n\n## Stages 5-7: HC, team match and the offer each have their own traps\n\n**Hiring committee.** HC is a group of Googlers who did not interview you. They read the packet with feedback, scores and notes, and reach a consensus ([Exponent](https://www.tryexponent.com/blog/google-interview-process)). Per interviewing.io, **five \"Leaning Hire\" scores can still lead to No Hire** ([interviewing.io](https://interviewing.io/guides/hiring-process/google)). Coding counts most at HC, and weak coding can lead to an L3 down-level ([Hello Interview](https://www.hellointerview.com/guides/google/l4)). In 2026 reports, HC asked one L4 SWE III AI/ML candidate for one more coding round, and that candidate was still in L3 matching months later. Another MLE accepted L3 matching. One candidate was rejected, then the hiring manager restarted the process, and they got an L3 offer ([FastPrep entries 03, 06, 07, 08](https://www.fastprep.io/experience/2024-2026-google-swe-iii-ml-fde-cloud-ai-interviews-experienced-hires-34-experie-5mr52vzqph)). A blog lists common rejection reasons: no brute force first, going silent, treating hints as criticism, uneven rounds, and \"we\" stories that hide your own part ([dglearning](https://dglearning.substack.com/p/inside-the-google-2026-loop-rounds)).\n\n**Team match.** This step varies the most. It took 2 days for one person and about a month for others. One Blind post warned, \"You may never get a match or may have to wait for next year\" ([LeetCode](https://leetcode.com/discuss/post/8301980/google-l4-team-matching-looking-for-rece-hbpj/); [Blind](https://www.teamblind.com/post/google-team-matching-timeline-erzgwhv5)). A Blind L5 waited 8 months ([Blind](https://www.teamblind.com/post/google-team-match-is-painful-p06xbaj8)). A specialized skill set helped one candidate match fast. **(Inference)** Treat team-match calls as short interviews. Have a 2-minute pitch ready: \"I build LLM agent eval frameworks and LLM-as-judge pipelines in production, and I want to do rubric-based eval and post-training for health.\" Ask about their judge validation, their simulators and how they measure safety. If the Gemini health team does not pick you, also say yes to nearby eval or post-training teams.\n\n**Offer and pay.** Levels.fyi US L4 averages range from **$287K to $335K total pay** depending on the date (base about $192-196K, stock $69-105K per year, 15% target bonus). Sign-on bonuses are \"typically capped at $50K for lower levels\" ([levels.fyi](https://www.levels.fyi/company/Google/salaries/Software-Engineer/L4)). One Bay Area L4 offer on Blind: $205K base, 15% bonus, $500K RSU over 4 years, $75K sign-on ([Blind](https://www.teamblind.com/post/google-l4-offer-evaluation-i68kl3y1)). The Health AI Research SWE post (Mountain View) lists a **$147K-211K base** plus equity ([AnitaB mirror](https://jobs.anitab.org/companies/google-24698/jobs/73179223-research-software-engineer-health-ai-google-research)). Most of the room to negotiate is in **stock and sign-on, not base**. One recruiter called an offer \"best and final\" ([Blind](https://www.teamblind.com/post/meta-e4-vs-google-l4-swe-offer-negotiation-b7ikstvw)), and another candidate traded some base for more stock ([Blind](https://www.teamblind.com/post/negotiating-offer-at-google-2vfpqp8k)). **(Inference)** A competing offer is your strongest lever, so keep other loops moving through February. Before you sign, confirm the E-Verify entity, the I-983 and the H-1B plan.\n\n## Prep plan: Dec 4, 2026 to a Jan-Feb 2027 onsite\n\n**(Inference)** This plan uses the evidence above: about 60% coding, 25% ML, 15% G&L. Suggested total: about 150-200 problems, including Grind 75 / NeetCode 150 for coverage, 40-60 recent Google-style Mediums and about 10 Hards, plus 8-12 timed mocks with no autocomplete. Some mocks should be on paper. interviewing.io recommends practicing with a partner who changes the rules mid-problem, and practicing without an IDE ([interviewing.io](https://interviewing.io/google-interview-questions)). Plan about 2.5-3 hours on weekdays and 5-6 hours on weekend days, next to your full-time job.\n\n| Dates | Coding (60%) | ML (25%) | G&L + process (15%) | Checkpoint |\n|---|---|---|---|---|\n| **Dec 4-8** | 2 problems/day: arrays, hashing, top-K | Outline your 10-min agent-eval deep dive | **Take the GHA on Dec 6-7** in a quiet room. Use your \"honest and consistent\" rule. | GHA submitted by Dec 8 |\n| **Dec 9-21** | Graphs (BFS, Dijkstra, topo, union-find), grids, intervals, heaps. 3/day, timed at 35 min, in a plain doc. | Read HealthBench, the AMIE Nature paper and ResidencyRL. Write the 14 model answers in your own words. | Recruiter call: ask the 5 questions, state your visa status, ask for a Googler mock. Write 10 STAR-L stories. | 1 paid or peer mock |\n| **Dec 22 - Jan 4** | DP (string DP, LIS, grid), tries, backtracking, design-style coding (LRU, rate limiter, time-based KV). Add a \"follow-up\" to every problem. | Code MHA, LM head + sampling, multinomial sampling, k-means, DPO/BT loss, Cohen's \u03ba from memory. | Record yourself telling 5 stories. Cut each to under 3 min. | 2 mocks, 1 on paper |\n| **Jan 5-18** | Google-style story problems (from the table above), 2 per day, 45 min with a full plan. Write on a whiteboard twice a week. | Practice the 4 design prompts out loud, 35 min each, with a diagram. Do the RL environment one twice. | Mock G&L with a friend who asks \"what did you say?\" follow-ups. | Phone screen / virtual stage likely here |\n| **Jan 19 - Feb 8** | Mixed timed sets. Fix your weak patterns. 1 Hard every 2 days. Practice clean Python syntax without running code. | 1 design + 3 domain questions per day. Prepare 2 or 3 smart questions about the team's eval work. | Prepare the team-match pitch. Read the comp data. | In-person coding rounds likely here |\n| **Feb 9 - Mar** | Keep 1-2 problems a day in case HC asks for an extra round. | Prepare for team-match calls (judge validation, simulators, safety metrics). | Negotiate with competing offers. Confirm E-Verify, I-983, H-1B. | HC, team match, offer |\n\nThe night before each round, do not learn new topics. Do two easy problems to warm up, re-read your story list, and sleep. On the day, follow the 45-minute plan in every coding round, even when you know the answer.\n\n## Conclusion\n\nThe most useful insight is that this role has a mismatch. The job is about LLM evaluation and post-training, but the hiring loop still filters mainly on general-purpose coding. HC decides your level mostly from two 45-minute coding rounds, written by hand. So your GenAI strength is most valuable in two places: the ML round and team match. Those are exactly the places where a health-eval team decides whether it wants you. A candidate who is \"very strong on evals, average on coding\" will likely end up at L3 or without a match. A candidate who is \"solid on coding, very strong on evals\" is the profile the fast-case timeline rewarded.\n\nThere are real unknowns. No public report covers this exact team. Google has not confirmed whether Research teams use the Gemini-allowed round or which rounds must be in person. GHA rules and cooldowns are known only from candidates. Your recruiter can answer most of these, so treat that call as research, not small talk. Also remember the visa picture changes fast (falling LCA filings, fee rulings, wage-weighted lottery). Check the facts with Google's immigration team before you plan around an offer date.\n";
-let ggBuilt=false,ggSpeaker=null;
-function ggSpeak(text){
-  if(ggSpeaker){ggSpeaker.speak(text).catch(()=>{});return}
-  if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}
-}
+let ggBuilt=false,ggSpeaker=null,ggCur="overview";
+function ggSpeak(t){if(ggSpeaker){ggSpeaker.speak(t).catch(()=>{});return}
+  if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}}
 function renderGoogle(){
   if(ggBuilt)return;ggBuilt=true;
   const st={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-  const done=st.get("g-coach-done")||{};
+  const done=st.get("g-prep-done")||{};
+  ggCur=st.get("g-prep-round")||"overview";if(!GG_ROUNDS.some(r=>r.id===ggCur))ggCur="overview";
   const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const hear=t=>`<button class="gg-hear" type="button" data-say="${e(t)}">▶ Hear it</button>`;
-  const ids=["overview","process","gha","recruiter","phone-screen","ml-round","googleyness","onsite-coding","hc-offer","prep-plan","conclusion"];
-  const coach=(c,si)=>{
-    let h=`<aside class="gg-coach" aria-label="English coach"><h3>English coach · ${e(c.nav)}</h3><p class="gg-lead">${c.lead}</p>`;
-    if(c.say.length)h+=`<h4>Say it like this</h4><div class="gg-say">`+c.say.map(([t,n])=>`<div class="gg-line"><q>${e(t)}</q>${hear(t)}${n?`<div class="gg-note">${n}</div>`:""}</div>`).join("")+`</div>`;
-    if(c.qs.length)h+=`<h4>Question by question</h4><div class="gg-qs">`+c.qs.map((q,qi)=>{const id=`c${si}-${qi}`;return `<details class="gg-q${done[id]?" gg-done":""}" data-id="${id}"><summary><input type="checkbox" id="gg-${id}" aria-label="Practiced: ${e(q.q)}" ${done[id]?"checked":""}><span class="gg-qt">${e(q.q)}</span><span class="gg-chev">›</span></summary><div class="gg-qbody"><div class="gg-line"><q>${e(q.say)}</q>${hear(q.say)}</div>${q.tip?`<div class="gg-tip">💡 ${q.tip}</div>`:""}</div></details>`}).join("")+`</div>`;
-    if(c.avoid.length)h+=`<h4>Avoid → say instead</h4><div class="gg-avoid">`+c.avoid.map(([w,r])=>`<div><s>${e(w)}</s><span>${r}</span></div>`).join("")+`</div>`;
-    if(c.words.length)h+=`<h4>Words to pronounce</h4><div class="gg-words">`+c.words.map(([w,s,m])=>`<div class="gg-word"><b>${e(w)}</b>${s?` <span class="gg-snd">${e(s)}</span>`:""}<p>${e(m)}</p></div>`).join("")+`</div>`;
-    return h+`</aside>`;
-  };
-  const parts=GG_MD.split(/^(?=## )/m),box=document.getElementById("gg-stages"),rail=document.getElementById("gg-rail"),steps=document.getElementById("gg-steps");
-  parts.forEach((p,i)=>{
-    const c=COACH[i]||{nav:"Section "+i,short:"Part",sub:"",lead:"",say:[],avoid:[],words:[],qs:[]};
-    let html=window.marked?marked.parse(p):`<pre style="white-space:pre-wrap">${e(p)}</pre>`;
-    html=html.replace(/<table>/g,'<div class="gg-tw"><table>').replace(/<\/table>/g,"</table></div>")
+  /* research text split into parts; part 5 split at the ML system design subsection */
+  const parts=GG_MD.split(/^(?=## )/m),res={};
+  parts.forEach((p,i)=>{if(i===5){const k=p.indexOf("### ML system design");res["5a"]=p.slice(0,k);res["5b"]=p.slice(k)}else res[i]=p});
+  const md=p=>{let h=window.marked?marked.parse(p):`<pre style="white-space:pre-wrap">${e(p)}</pre>`;
+    return h.replace(/<table>/g,'<div class="gg-tw"><table>').replace(/<\/table>/g,"</table></div>")
       .replace(/<strong>\(Inference\)<\/strong>/g,'<span class="gg-inf">Inference</span>')
       .replace(/\(Inference(,[^)]*)?\)/g,(m,x)=>`<span class="gg-inf">Inference${x?e(x):""}</span>`)
-      .replace(/<a href=/g,'<a target="_blank" rel="noopener" href=');
-    const sec=document.createElement("div");sec.className="gg-stage";sec.id="gg-"+ids[i];
-    sec.innerHTML=`<div class="gg-guide">${i===0?"<h2>The short answer</h2>":""}${html}</div>`+coach(c,i);
-    box.appendChild(sec);
-    const b=document.createElement("button");b.type="button";b.dataset.t=sec.id;
-    b.innerHTML=`<span class="gg-n">${String(i).padStart(2,"0")}</span><span>${e(c.nav)}</span>${c.qs.length?`<span class="gg-cnt" data-cnt="${i}"></span>`:""}`;
-    rail.appendChild(b);
-    if(i>0&&i<10){if(steps.children.length)steps.insertAdjacentHTML("beforeend",'<span class="gg-arr" aria-hidden="true">→</span>');
-      const s=document.createElement("button");s.type="button";s.dataset.t=sec.id;if(i===2)s.className="gg-now";s.innerHTML=`<b>${e(c.short)}</b><small>${e(c.sub)}</small>`;steps.appendChild(s)}
-  });
-  const refresh=()=>{
-    const cards=[...document.querySelectorAll(".gg-q")],n=cards.filter(c=>done[c.dataset.id]).length;
-    document.getElementById("gg-mcount").textContent=`${n} / ${cards.length}`;
-    document.getElementById("gg-mbar").style.width=(cards.length?n/cards.length*100:0)+"%";
-    document.querySelectorAll("#gg-rail [data-cnt]").forEach(el=>{const cs=cards.filter(c=>c.dataset.id.startsWith("c"+el.dataset.cnt+"-"));el.textContent=`${cs.filter(c=>done[c.dataset.id]).length}/${cs.length} practiced`});
+      .replace(/<a href=/g,'<a target="_blank" rel="noopener" href=')};
+  const picker=document.getElementById("gg-picker"),box=document.getElementById("gg-round");
+  const count=r=>{const n=r.qs.filter((q,i)=>done[r.id+":"+i]).length;return `${n}/${r.qs.length}`};
+  const drawPicker=()=>{picker.innerHTML=GG_ROUNDS.map(r=>`<button type="button" role="tab" aria-selected="${r.id===ggCur}" class="${r.id===ggCur?"gg-on":""}" data-r="${r.id}"><b>${e(r.name)}</b><small>${e(r.sub)} · ${count(r)}</small></button>`).join("")};
+  const meter=()=>{let n=0,t=0;GG_ROUNDS.forEach(r=>r.qs.forEach((q,i)=>{t++;if(done[r.id+":"+i])n++}));
+    document.getElementById("gg-mcount").textContent=`${n} / ${t}`;document.getElementById("gg-mbar").style.width=(t?n/t*100:0)+"%"};
+  let filt="all";
+  const drawRound=()=>{
+    const r=GG_ROUNDS.find(x=>x.id===ggCur);
+    const tags=[...new Set(r.qs.map(q=>q.tag.split(" · ")[0]))];
+    const qs=r.qs.map((q,i)=>({q,i})).filter(({q})=>filt==="all"||q.tag.split(" · ")[0]===filt);
+    box.innerHTML=`<div class="gg-round">
+      <div class="gg-card"><div class="gg-title"><h3>${e(r.name)}</h3><div class="gg-chips">${r.chips.map(([t,c])=>`<span class="gg-chip ${c}">${e(t)}</span>`).join("")}</div></div>
+        <div class="gg-cols"><div><h4>Key facts</h4><ul>${r.facts.map(f=>`<li>${e(f)}</li>`).join("")}</ul></div>
+        <div><h4>How to win this round</h4><ol>${r.strategy.map(f=>`<li>${e(f)}</li>`).join("")}</ol></div></div></div>
+      <div class="gg-sec"><h4><span>Questions · ${r.qs.length}</span><span>${count(r)} practiced</span></h4>
+        ${tags.length>1?`<div class="gg-filter">${["all",...tags].map(t=>`<button type="button" data-f="${e(t)}" class="${t===filt?"gg-on":""}">${t==="all"?"All":e(t)}</button>`).join("")}</div>`:""}
+        <div class="gg-qs">${qs.map(({q,i})=>{const id=r.id+":"+i;return `<details class="gg-q${done[id]?" gg-done":""}" data-id="${id}">
+          <summary><input type="checkbox" aria-label="Practiced: ${e(q.q)}" ${done[id]?"checked":""}><span class="gg-qt">${e(q.q)}</span><span class="gg-tag">${e(q.tag)}</span><span class="gg-chev">›</span></summary>
+          <div class="gg-qb">${q.src?`<div class="gg-src">${e(q.src)}</div>`:""}
+            <div><h5>How to answer</h5><ol>${q.how.map(h=>`<li>${e(h)}</li>`).join("")}</ol></div>
+            ${q.cx?`<div><span class="gg-cx">${e(q.cx)}</span></div>`:""}
+            <div><h5>Say it like this</h5><div class="gg-say"><q>${e(q.say)}</q>${hear(q.say)}</div></div>
+            <div class="gg-tip">💡 English: ${q.tip}</div></div></details>`}).join("")}</div></div>
+      <details class="gg-more"><summary>English coach: mistakes to avoid and words to pronounce</summary><div class="gg-in">
+        <div class="gg-avoid">${r.avoid.map(([w,x])=>`<div><s>${e(w)}</s><span>${x}</span></div>`).join("")}</div>
+        ${r.words.length?`<div class="gg-words">${r.words.map(([w,s,m])=>`<div class="gg-word"><b>${e(w)}</b> ${s?`<span>${e(s)}</span>`:""}<p>${e(m)}</p></div>`).join("")}</div>`:""}</div></details>
+      <details class="gg-more"><summary>Full research for this round, with sources</summary><div class="gg-in gg-res">${r.res.map(k=>md(res[k]||"")).join("")}</div></details>
+    </div>`;
+    if(!ggSpeaker&&!("speechSynthesis" in window))box.querySelectorAll(".gg-hear").forEach(b=>b.hidden=true);
   };
   const sec=document.getElementById("v-google");
-  sec.addEventListener("change",ev=>{
-    if(!ev.target.matches(".gg-q input"))return;
-    const card=ev.target.closest(".gg-q");if(ev.target.checked)done[card.dataset.id]=true;else delete done[card.dataset.id];
-    card.classList.toggle("gg-done",ev.target.checked);st.set("g-coach-done",done);refresh();
-  });
   sec.addEventListener("click",ev=>{
     if(ev.target.matches(".gg-q summary input")){ev.stopPropagation();return}
     const h=ev.target.closest(".gg-hear");if(h){ev.preventDefault();ggSpeak(h.dataset.say);return}
-    const j=ev.target.closest("[data-t]");if(j){const t=document.getElementById(j.dataset.t);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+    const p=ev.target.closest("[data-r]");if(p){ggCur=p.dataset.r;filt="all";st.set("g-prep-round",ggCur);drawPicker();drawRound();return}
+    const f=ev.target.closest("[data-f]");if(f){filt=f.dataset.f;drawRound()}
   });
-  const rb=[...rail.querySelectorAll("button")];
-  if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)rb.forEach(b=>b.classList.toggle("gg-on",b.dataset.t===en.target.id))}),{rootMargin:"-30% 0px -60% 0px"});
-    document.querySelectorAll(".gg-stage").forEach(s=>io.observe(s))}
-  refresh();
-  (async()=>{try{if(window.claude&&window.claude.use)ggSpeaker=await window.claude.use("tts")}catch(err){ggSpeaker=null}
-    if(!ggSpeaker&&!("speechSynthesis" in window))document.querySelectorAll(".gg-hear").forEach(b=>b.hidden=true)})();
+  sec.addEventListener("change",ev=>{
+    if(!ev.target.matches(".gg-q input"))return;
+    const card=ev.target.closest(".gg-q");if(ev.target.checked)done[card.dataset.id]=true;else delete done[card.dataset.id];
+    card.classList.toggle("gg-done",ev.target.checked);st.set("g-prep-done",done);drawPicker();meter();
+    const c=box.querySelector(".gg-sec>h4 span:last-child");const r=GG_ROUNDS.find(x=>x.id===ggCur);if(c)c.textContent=count(r)+" practiced";
+  });
+  drawPicker();drawRound();meter();
+  (async()=>{try{if(window.claude&&window.claude.use)ggSpeaker=await window.claude.use("tts")}catch(err){ggSpeaker=null}})();
 }
 const VIEWS=["daily","google","jobboard","roadmap","companies","questions","plan","jobs"];
 function route(){
