@@ -302,7 +302,7 @@ details.gg-more[open]>summary::after{content:"－"}
     <div class="calnav"><button type="button" id="calprev" aria-label="Previous month">‹ Prev</button><h3 id="calttl"></h3><button type="button" id="calnext" aria-label="Next month">Next ›</button></div>
     <div class="cal" id="cal"></div>
     <div class="legend2"><span><span class="tag c">Tech</span>coding, ML, design, projects</span><span><span class="tag b">Behavioral</span>stories</span><span><span class="tag a">Apply</span>referrals, applications</span><span><span class="tag e">English</span>speaking</span></div>
-    <p class="note">Plan: Dec 2, 2026 – Mar 31, 2027. Weekdays ≈ 3 h after office work; weekends ≈ 6 h; Friday is a light day. Ticks are saved in this browser. Tap any day to see its list.</p>
+    <p class="note">Plan: Dec 2, 2026 – Mar 31, 2027 · 10-week sprint from Dec 7: apply before the holidays, interview in January, accept an offer by Feb 15. Weekdays ≈ 3 h after office work; weekends ≈ 6 h; Friday is a light day. Ticks are saved in this browser. Tap any day to see its list.</p>
   </section>
 
   <section id="v-jobboard" hidden>
@@ -587,7 +587,7 @@ function ncTopic(n){let c=0;for(const [t,k] of NC){c+=k;if(n<c)return t}return n
 const MLT=["Transformer & self-attention","Multi-head attention + positional embeddings","KV cache: formula and sizing (Llama 3 70B ≈ 320 KB/token)","Prefill vs decode; TTFT and ITL","Static vs continuous batching; PagedAttention / vLLM","Roofline: tokens/sec for 70B on one H100","Quantization: FP16 / FP8 / INT8 / INT4, AWQ, GPTQ","LoRA and QLoRA","Speculative decoding","Mixture of experts (MoE)","FlashAttention: why attention is memory-bound","Tensor / pipeline / data parallelism, AllReduce","RAG: chunking, embeddings, hybrid search, reranking","RAG evaluation: recall@k, MRR, faithfulness","LLM-as-judge: bias and agreement with humans","Agents: ReAct, tool calling, planning","Agent evaluation: task success, trajectories","Prompt injection and guardrails (NeMo Guardrails)","NVIDIA stack: NIM, TensorRT-LLM, Triton, Dynamo","Google stack: Gemini, Vertex AI, ADK","Bias-variance, overfitting, regularization","Gradient descent, Adam, learning-rate schedules","Precision / recall / F1 / AUC, ranking metrics","Tokenization (BPE) and context length","Fine-tuning vs RAG vs prompting","Embeddings and vector databases (HNSW)","GPU basics: SMs, warps, HBM, memory hierarchy","Profiling: Nsight Systems, low GPU utilization","Cost per 1M tokens and cost-effective deployment","Decoding: greedy, beam search, top-k / top-p"];
 const SDW=["Scale from zero to millions of users","Back-of-the-envelope estimation","A framework for system design interviews","Design a rate limiter","Consistent hashing","Key-value store","Unique ID generator","URL shortener","Web crawler","Notification system","News feed","Chat system","Search autocomplete","YouTube (video)","Google Drive (files)","Caching, queues and databases review"];
 const SDE=["RAG chatbot over company documents","Agentic RAG with internal tools (MCP, permissions)","Deploy LLMs cost-effectively (cost per 1M tokens)","Speed up LLM inference (TTFT vs ITL)","LLM / agent evaluation pipeline","Rate limiter","URL shortener","News feed / ranking (Meta)","Chat system","Real-time RAG over streaming data","Multi-tenant LLM serving (Triton)","Diagnose low GPU utilization","Web crawler","Notification system","Recommendation system","Search autocomplete","Distributed training for a huge LLM","Agent that picks music by weather (tools + eval)"];
-const STORIES=["Tell me about yourself (60–90 s)","Why NVIDIA / Why Google (2 versions)","Project deep dive: work agents + eval harness","Project deep dive: startup RAG (+40%: know the metric)","A failure or mistake, and what you learned","A conflict settled with data","A tight deadline / changing priorities","Helping a customer or stakeholder","Mentoring / leadership (13 student teams)","Your questions for the interviewer","Why Apple / Why Meta / Why OpenAI (3 versions)","Disagreeing with a senior engineer"];
+const STORIES=["Tell me about yourself (60–90 s)","Why NVIDIA / Why Apple / Why ServiceNow (3 versions)","Project deep dive: work agents + eval harness","Project deep dive: startup RAG (+40%: know the metric)","A failure or mistake, and what you learned","A conflict settled with data","A tight deadline / changing priorities","Helping a customer or stakeholder","Mentoring / leadership (13 student teams)","Your questions for the interviewer","Why Salesforce / Why Adobe / Why Intuit (3 versions)","Disagreeing with a senior engineer"];
 const PROJ=[
  [iso(new Date(2026,11,2)),"P1 · L1: get build.nvidia.com key, run bench.py, learn TTFT/ITL"],
  [iso(new Date(2026,11,3)),"P1 · L1: write answer: why is decode memory-bound?"],
@@ -599,27 +599,23 @@ const PROJ=[
  [iso(new Date(2026,11,11)),"P1 · L5: profile one run with Nsight Systems"],
  [iso(new Date(2026,11,14)),"P1 · L6: cost per 1M tokens + charts"],
  [iso(new Date(2026,11,15)),"P1 · write README + blog post; resume line"],
- [iso(new Date(2026,11,16)),"P2 · FastAPI basics: routes, models, auth"],
- [iso(new Date(2026,11,18)),"P2 · LangGraph + MCP agent (tools: search, files, SQL)"],
- [iso(new Date(2026,11,21)),"P2 · MCP policy proxy (deny by default)"],
- [iso(new Date(2026,11,23)),"P2 · OPA/Rego or Cedar rules for tool calls"],
- [iso(new Date(2026,11,28)),"P2 · Kubernetes basics with kind: pods, services, deployments"],
- [iso(new Date(2026,11,30)),"P2 · Run the agent in a sandbox (gVisor) on kind"],
- [iso(new Date(2027,0,4)),"P2 · NetworkPolicy egress allowlist; block metadata IP"],
- [iso(new Date(2027,0,6)),"P2 · Credential broker: short-lived tokens"],
- [iso(new Date(2027,0,8)),"P2 · NeMo Guardrails for prompt injection"],
- [iso(new Date(2027,0,11)),"P2 · Red-team set (200+ attacks): block rate + false positives"],
- [iso(new Date(2027,0,13)),"P2 · CI/CD with GitHub Actions: test → build → deploy"],
- [iso(new Date(2027,0,15)),"P2 · README, diagram, blog post; resume line"],
- [iso(new Date(2027,0,18)),"P3 · GCP setup: project, billing alert, Vertex AI"],
- [iso(new Date(2027,0,20)),"P3 · Gemini API + ADK agent with 3 tools"],
- [iso(new Date(2027,0,23)),"P3 · Agent eval (tool-call accuracy, task success)"],
- [iso(new Date(2027,0,25)),"P3 · Deploy to Cloud Run with CI/CD"],
- [iso(new Date(2027,0,29)),"P3 · README + blog; update Google resume"],
- [iso(new Date(2027,1,1)),"Polish projects: tests, READMEs, demo videos"],
- [iso(new Date(2027,1,15)),"Keep projects fresh: small improvements, answer issues"]];
+ [iso(new Date(2026,11,16)),"Flagship eval harness · repo + 50-case test set (your own data, no company code)"],
+ [iso(new Date(2026,11,18)),"Eval harness · LLM-as-judge + tool-call accuracy metrics"],
+ [iso(new Date(2026,11,21)),"Eval harness · judge vs human agreement check + results table"],
+ [iso(new Date(2026,11,23)),"Eval harness · README, diagram, short blog post; add to resume"],
+ [iso(new Date(2026,11,28)),"Present the eval harness in 5 min, out loud (project deep dive practice)"],
+ [iso(new Date(2027,0,4)),"Interview month: use project time for the next company's prep (Company focus tab)"],
+ [iso(new Date(2027,1,1)),"Offer month: compare and negotiate; light project polish"],
+ [iso(new Date(2027,1,16)),"Keep projects fresh: small improvements, answer issues"]];
 function projFor(d){const k=iso(d);let cur=PROJ[0][1];for(const [dk,t] of PROJ){if(dk<=k)cur=t;else break}return cur}
-function phaseOf(d){const m=d.getMonth(),y=d.getFullYear();
+const SPRINT=iso(new Date(2026,11,7));
+function phaseOf(d){const m=d.getMonth(),y=d.getFullYear(),k=iso(d);
+ if(k>=SPRINT){
+  if(k<="2026-12-20")return "Sprint 1 · Apply + referrals before the holidays";
+  if(k<="2027-01-04")return "Sprint 2 · Holiday practice (coding, ML, stories)";
+  if(k<="2027-01-31")return "Sprint 3 · Interview month";
+  if(k<="2027-02-15")return "Sprint 4 · Offers: accept by Feb 15";
+  return "Sprint 5 · Close, onboard, keep sharp";}
  if(y===2026)return "Phase 1 · Foundations + NVIDIA project";
  if(m===0)return "Phase 2 · Projects + main applications";
  if(m===1)return "Phase 3 · Mocks + real interviews";
@@ -634,7 +630,7 @@ function coding(d){const n=NCCOUNT[iso(d)],w=d.getDay(),k=(w===0||w===6)?4:(w===
  return {t:"Coding review",s:`${k} medium${k>1?"s":""} from your weakest topic, timed and out loud`};}
 function tasksFor(d){
  const w=d.getDay(),k=iso(d),we=(w===0||w===6),fri=w===5,m=d.getMonth(),y=d.getFullYear();
- const ml=MLT[dayIndex(d)%MLT.length], c=coding(d), apps=(y===2027);
+ const ml=MLT[dayIndex(d)%MLT.length], c=coding(d), apps=(y===2027||k>=SPRINT), sp=k>=SPRINT, early=sp&&k<="2026-12-20", offer=k>="2027-02-01";
  const L=[];
  if(!we){
   L.push({tm:"7:00",tag:"e",t:"English: speak 2 min out loud, record it",s:"Explain yesterday's problem or "+(STORIES[dayIndex(d)%STORIES.length])});
@@ -648,7 +644,7 @@ function tasksFor(d){
    L.push({tm:"8:00",tag:"c",t:"ML/LLM: "+ml,s:"20 min: one-line idea → formula/number → tool"});
    L.push({tm:"8:20",tag:"c",t:"System design book: "+SDW[Math.min(SDWI[k]||0,SDW.length-1)],s:(SDWI[k]||0)>=SDW.length?"Review your notes and redo one design quickly":"20 min: read and sketch the diagram"});
    L.push({tm:"8:40",tag:"c",t:"Project: "+projFor(d),s:"40 min (APIs, Docker, CI/CD, Kubernetes as you go)"});
-   L.push({tm:"9:20",tag:"a",t:apps?"Apply track: 1 referral message + check job watcher":"Check job watcher; 1 LinkedIn referral message",s:apps?"Apply within 1–3 days of a new posting":"Build referrals now; main applications start in January"});
+   L.push({tm:"9:20",tag:"a",t:early?"Apply: 1–2 roles today (NVIDIA, Apple, ServiceNow, Salesforce, Adobe, Intuit) + 1 referral message":offer?"Offers: follow up with recruiters, compare offers, ask about start date":apps?"Apply track: 1 referral message + check job watcher":"Check job watcher; 1 LinkedIn referral message",s:early?"Tell recruiters: \"I'm hoping to finalize something by mid-February.\"":offer?"Goal: accept the best offer by Feb 15":apps?"Apply within 1–3 days of a new posting":"Build referrals now; main applications start in January"});
   }
  }else{
   const sat=w===6, ei=SDEI[k]||0, si=STI[k]||0;
@@ -658,10 +654,10 @@ function tasksFor(d){
   L.push({tm:"2:00",tag:"b",t:"Behavioral: "+STORIES[si%STORIES.length],s:"Write it in STAR + Learning, say it out loud 3 times"});
   L.push({tm:"2:45",tag:"c",t:"ML/LLM deep dive: "+ml,s:"30 min + write 5 lines in your notes"});
   L.push({tm:"3:15",tag:"e",t:y===2027?"English: mock interview (Pramp / friend / Claude)":"English: record a 5-min project talk",s:"Listen back; fix 2 phrases"});
-  L.push({tm:"4:00",tag:"a",t:apps?(sat?"Apply to 2–3 good-fit jobs (tailored resume)":"3–5 referral messages + update tracker"):"3 referral messages + update tracker",s:apps?"Google: max 3 per 30 days · NVIDIA: top 3–5 roles":"Attach your project blog post"});
+  L.push({tm:"4:00",tag:"a",t:apps?(sat?"Apply to 2–3 good-fit jobs (tailored resume)":"3–5 referral messages + update tracker"):"3 referral messages + update tracker",s:sp?"Order: NVIDIA → Apple (referral) → ServiceNow → Salesforce → Adobe → Intuit. Google is on hold.":apps?"NVIDIA: top 3–5 roles":"Attach your project blog post"});
  }
  // special days
- const extra={"2026-12-02":"Start: Project 1 Lesson 1 today","2026-12-31":"Month check: NeetCode count, Project 1 done?","2027-01-04":"Main applications start this week","2027-01-31":"Month check: NeetCode 150, Projects 2–3 done?","2027-02-01":"Start weekly mock interviews (coding + design + behavioral)","2027-02-28":"Month check: interviews scheduled? stories smooth?","2027-03-01":"March: final rounds and offers","2027-03-31":"Plan ends: review and set the next plan"}[k];
+ const extra={"2026-12-02":"Start: Project 1 Lesson 1 today","2026-12-07":"10-week sprint starts: goal = accepted offer by Feb 15","2026-12-08":"Ask your Apple contact for a referral (send 2–3 job links)","2026-12-12":"Goal by today: 6+ applications sent","2026-12-20":"Goal by today: 10–12 applications at 5–6 companies","2026-12-31":"Check: NeetCode count, stories ready, recruiter calls booked for January?","2027-01-05":"Interview month: say yes to every interview slot this week","2027-01-31":"Check: which loops are at onsite? Ask recruiters for offer timing","2027-02-01":"Offer month: ask each recruiter about their mid-February hiring cutoff","2027-02-15":"Target: best offer accepted today","2027-03-01":"March: confirm next steps with your new employer's HR","2027-03-31":"Plan ends: review and set the next plan"}[k];
  if(extra)L.unshift({tm:"★",tag:"a",t:extra,s:"Milestone"});
  return L;}
 const dkey=(k,i)=>"d:"+k+":"+i;
