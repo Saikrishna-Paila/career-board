@@ -1,6 +1,286 @@
 {
- "updated": "2026-12-01T19:13Z",
+ "updated": "2026-12-07T09:47Z",
  "runs": [
+  {
+   "at": "2026-12-07T08:21Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-07T08:21Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-06T23:05Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-06T23:05Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-06T13:39Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 2,
+    "old": 0,
+    "years": 2,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-06T13:39Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 2,
+    "old": 0,
+    "years": 2,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-06T01:56Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-06T01:56Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-05T17:31Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 4,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-05T17:31Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 4,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-05T07:46Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 3,
+    "old": 0,
+    "years": 0,
+    "no_years": 2,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-05T07:46Z",
+   "checked": 5,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 3,
+    "old": 0,
+    "years": 0,
+    "no_years": 2,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-04T21:07Z",
+   "checked": 15,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 7,
+    "old": 4,
+    "years": 1,
+    "no_years": 2,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-04T21:07Z",
+   "checked": 15,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 7,
+    "old": 4,
+    "years": 1,
+    "no_years": 2,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-04T10:38Z",
+   "checked": 20,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 9,
+    "old": 0,
+    "years": 4,
+    "no_years": 2,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-04T10:38Z",
+   "checked": 20,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 9,
+    "old": 0,
+    "years": 4,
+    "no_years": 2,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-03T18:29Z",
+   "checked": 27,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 13,
+    "old": 0,
+    "years": 5,
+    "no_years": 7,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-03T18:29Z",
+   "checked": 27,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 13,
+    "old": 0,
+    "years": 5,
+    "no_years": 7,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-02T16:30Z",
+   "checked": 25,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 12,
+    "old": 0,
+    "years": 5,
+    "no_years": 0,
+    "low_match": 3
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-02T16:30Z",
+   "checked": 25,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 12,
+    "old": 0,
+    "years": 5,
+    "no_years": 0,
+    "low_match": 3
+   },
+   "errors": [],
+   "source": "mac"
+  },
   {
    "at": "2026-12-01T18:13Z",
    "checked": 17,
@@ -12,7 +292,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-01T18:13Z",
+   "checked": 17,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 11,
+    "old": 1,
+    "years": 4,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-12-01T06:40Z",
@@ -25,7 +320,22 @@
     "no_years": 2,
     "low_match": 2
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-01T06:40Z",
+   "checked": 25,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 13,
+    "old": 1,
+    "years": 7,
+    "no_years": 2,
+    "low_match": 2
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-30T15:07Z",
@@ -38,7 +348,22 @@
     "no_years": 1,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-30T15:07Z",
+   "checked": 6,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 4,
+    "no_years": 1,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-30T01:57Z",
@@ -51,7 +376,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-30T01:57Z",
+   "checked": 2,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-29T16:54Z",
@@ -64,7 +404,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-29T16:54Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-29T06:26Z",
@@ -77,7 +432,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-29T06:26Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-28T22:31Z",
@@ -90,7 +460,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-28T22:31Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 1,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-28T12:53Z",
@@ -103,7 +488,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-28T12:53Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 2,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-28T02:38Z",
@@ -116,7 +516,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-28T02:38Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 1,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-27T18:02Z",
@@ -129,7 +544,22 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-27T18:02Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   },
   {
    "at": "2026-11-27T07:04Z",
@@ -142,23 +572,108 @@
     "no_years": 0,
     "low_match": 0
    },
-   "errors": []
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-11-27T07:04Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
   }
  ],
  "jobs": [
   {
-   "id": "google:124422815959917254",
-   "company": "Google",
-   "title": "Research Software Engineer III, AI/ML",
-   "location": "Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
-   "skills": "LLM, large language model, agentic, retrieval, evaluation, machine learning",
+   "id": "workday:/job/USA-CA-Pleasanton/Software-Engineer---Context-and-Semantics--AI-_JR-0110210",
+   "company": "Workday",
+   "title": "Software Engineer - Context and Semantics (AI)",
+   "location": "USA, CA, Pleasanton",
+   "salary": "$148K–$222K",
+   "years": 3,
+   "years_text": "3+ years of professional software engineering experience focusing on backend development, microservices, or data systems.",
+   "skills": "Python, SQL, LLM, LLMs, generative AI, agent, agents, agentic, RAG, retrieval, vector, LangChain, LlamaIndex, AWS, GCP, data pipelines",
+   "match_count": 16,
+   "posted": "2026-12-03",
+   "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/Software-Engineer---Context-and-Semantics--AI-_JR-0110210",
+   "at": "2026-12-04T10:38Z"
+  },
+  {
+   "id": "workday:/job/USACAHome-Office-Bay-Area/Applied-AI-Architect_JR-0112127-1",
+   "company": "Workday",
+   "title": "Applied AI Architect",
+   "location": "USA.CA.Home Office Bay Area | USA Remote",
+   "salary": "$139K–$208K",
+   "years": 3,
+   "years_text": "3+ years of experience in Human Resource, Financials, or IT domain expertise.",
+   "skills": "LLMs, agent, agents, agentic, RAG, MCP",
    "match_count": 6,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/124422815959917254-research-software-engineer-iii-ai-ml",
-   "at": "2026-12-01T18:13Z"
+   "posted": "2026-12-02",
+   "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USACAHome-Office-Bay-Area/Applied-AI-Architect_JR-0112127-1",
+   "at": "2026-12-04T10:38Z"
+  },
+  {
+   "id": "apple:200697459",
+   "company": "Apple",
+   "title": "Data Scientist - Software Engineering",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": 3,
+   "years_text": "3+ years of data science or related experience, preferably in a consumer tech company.",
+   "skills": "Python, SQL, LLM, LLMs, GenAI, machine learning",
+   "match_count": 6,
+   "posted": "2026-12-02",
+   "url": "https://jobs.apple.com/en-us/details/200697459/data-scientist-software-engineering",
+   "at": "2026-12-03T18:29Z"
+  },
+  {
+   "id": "amzn:95071631-e1e5-40e6-9421-1603a34199cc",
+   "company": "Amazon",
+   "title": "Worldwide Specialist Solutions Architect - AI, Data & Inference, Data & AI GTM",
+   "location": "Santa Clara, California, USA",
+   "salary": "",
+   "years": 3,
+   "years_text": "- 3+ years of design, implementation, or consulting in applications and infrastructures experience",
+   "skills": "generative AI, fine-tuning, machine learning, deep learning, AWS",
+   "match_count": 5,
+   "posted": "2026-12-03",
+   "url": "https://www.amazon.jobs/en/jobs/10619947/worldwide-specialist-solutions-architect-ai-data-inference-data-ai-gtm",
+   "at": "2026-12-03T18:29Z"
+  },
+  {
+   "id": "workday:/job/USA-CA-Pleasanton/Machine-Learning-Engineer---Document-Intelligence_JR-0107515",
+   "company": "Workday",
+   "title": "Machine Learning Engineer III - Document Intelligence",
+   "location": "USA, CA, Pleasanton | USA, CA, Santa Clara",
+   "salary": "$160K–$240K",
+   "years": 3,
+   "years_text": "Deep Technical ML Capability: 3+ years of experience researching, developing and deploying production-grade ML systems, including expertise in deep learning, NL",
+   "skills": "Python, SQL, LLM, LLMs, generative AI, agents, agentic, RAG, retrieval, LangChain, LangGraph, evaluation, fine-tuning, NLP, PyTorch, machine learning, deep learning, AWS, GCP, Docker, text-to-SQL, observability, data pipelines",
+   "match_count": 23,
+   "posted": "2026-12-01",
+   "url": "https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/Machine-Learning-Engineer---Document-Intelligence_JR-0107515",
+   "at": "2026-12-02T16:30Z"
+  },
+  {
+   "id": "apple:200697269",
+   "company": "Apple",
+   "title": "AI Engineer – Algorithm Evaluation & Agentic Systems",
+   "location": "Sunnyvale ",
+   "salary": "",
+   "years": 3,
+   "years_text": "MS and a minimum of 3 years relevant industry experience",
+   "skills": "Python, LLM, generative AI, agents, agentic, embeddings, evaluation, PyTorch, machine learning, deep learning",
+   "match_count": 10,
+   "posted": "2026-12-01",
+   "url": "https://jobs.apple.com/en-us/details/200697269/ai-engineer-algorithm-evaluation-agentic-systems",
+   "at": "2026-12-02T16:30Z"
   },
   {
    "id": "salesforce:/job/California---San-Francisco/Machine-Learning-Engineer---MTS_JR368439",
@@ -312,174 +827,6 @@
    "match_count": 5,
    "posted": "2026-11-24",
    "url": "https://www.amazon.jobs/en/jobs/10613194/applied-scientist-ii-amz10587308",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:132867596763439814",
-   "company": "Google",
-   "title": "Machine Learning Engineer, AI/ML Expert for Agents and TrustGraph, Google Ads",
-   "location": "Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in Python or more programming languages, or 1 year of experience with an advanced degree.",
-   "skills": "Python, LLM, LLMs, generative AI, GenAI, agent, agents, multi-agent, retrieval, evaluation, machine learning",
-   "match_count": 11,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-ai-ml-expert-for-agents-and-trustgraph-google-ads",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:115014381934125766",
-   "company": "Google",
-   "title": "Software Engineer, AI/ML, ML Infrastructure, Search Ads",
-   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in one or more programming languages.",
-   "skills": "LLMs, generative AI, retrieval, evaluation, machine learning",
-   "match_count": 5,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/115014381934125766-software-engineer-ai-ml-ml-infrastructure-search-ads",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:82450594073060038",
-   "company": "Google",
-   "title": "Senior Research Scientist, Foundational AI in Health",
-   "location": "Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with modern machine learning frameworks such as JAX, PyTorch, or TensorFlow and distributed training on accelerators.",
-   "skills": "Python, LLMs, generative AI, evaluation, PyTorch, machine learning, data pipelines",
-   "match_count": 7,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/82450594073060038-senior-research-scientist-foundational-ai-in-health",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:81598080377332422",
-   "company": "Google",
-   "title": "Software Engineer III, AI Agent Architecture",
-   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA | Irvine, CA, USA | Irvine, CA, USA | Sunnyvale, CA, USA | Irvine, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
-   "skills": "LLMs, generative AI, agent, retrieval, evaluation, machine learning, deep learning, GCP",
-   "match_count": 8,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:101544438928417478",
-   "company": "Google",
-   "title": "Software Engineer, Generative Media AI, Apparel ML",
-   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in one or more programming languages, or 1 year of experience with an advanced degree.",
-   "skills": "generative AI, GenAI, retrieval, evaluation, machine learning",
-   "match_count": 5,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/101544438928417478-software-engineer-generative-media-ai-apparel-ml",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:99790896123257542",
-   "company": "Google",
-   "title": "Software Engineer, Knowledge Catalog For AI",
-   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA | Sunnyvale, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with developing large-scale infrastructure, distributed systems or networks, or experience with compute technologies or storage.",
-   "skills": "SQL, generative AI, agents, agentic, retrieval",
-   "match_count": 5,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/99790896123257542-software-engineer-knowledge-catalog-for-ai",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:124165355219100358",
-   "company": "Google",
-   "title": "Software Engineer III, AI/ML, App Ads Quality",
-   "location": "Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with one or more general purpose programming languages including but not limited to: C/C++, Python, or Java.",
-   "skills": "Python, LLM, generative AI, GenAI, retrieval, evaluation, machine learning",
-   "match_count": 7,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/124165355219100358-software-engineer-iii-ai-ml-app-ads-quality",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:76331955745891014",
-   "company": "Google",
-   "title": "Software Engineer III, AI/ML, Google Ads",
-   "location": "Mountain View, CA, USA | Mountain View, CA, USA | Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience programming in Python or C++.",
-   "skills": "Python, generative AI, retrieval, evaluation, machine learning",
-   "match_count": 5,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/76331955745891014-software-engineer-iii-ai-ml-google-ads",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:89559942574285510",
-   "company": "Google",
-   "title": "Software Developer III, AI/ML GenAI, Google Ads",
-   "location": "Mountain View, CA, USA | Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience programming in Python or C++.",
-   "skills": "Python, LLM, generative AI, GenAI, retrieval, evaluation, machine learning",
-   "match_count": 7,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/89559942574285510-software-developer-iii-ai-ml-genai-google-ads",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:108702755693961926",
-   "company": "Google",
-   "title": "Software Engineer III, AI/ML Recommendations, Rankings, Predictions",
-   "location": "Mountain View, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with software development in one or more programming languages.",
-   "skills": "LLM, generative AI, agent, retrieval, evaluation, machine learning",
-   "match_count": 6,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/108702755693961926-software-engineer-iii-ai-ml-recommendations-rankings-predictions",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:134132420877132486",
-   "company": "Google",
-   "title": "Software Engineer III, AI Infrastructure, Core",
-   "location": "San Jose, CA, USA | San Jose, CA, USA | San Jose, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience with GenAI techniques (e.g., LLMs, Multi-Modal, Large Vision Models) or with GenAI-related concepts (e.g., language modeling, computer vis",
-   "skills": "Python, LLMs, generative AI, GenAI, agentic, retrieval, machine learning, data pipelines",
-   "match_count": 8,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/134132420877132486-software-engineer-iii-ai-infrastructure-core",
-   "at": "2026-11-27T07:59Z"
-  },
-  {
-   "id": "google:121713962638025414",
-   "company": "Google",
-   "title": "Software Engineer III, AI/ML GenAI, Google Cloud AI",
-   "location": "Sunnyvale, CA, USA | Sunnyvale, CA, USA",
-   "salary": "",
-   "years": 2,
-   "years_text": "2 years of experience programming in Python or C++.",
-   "skills": "Python, LLM, GenAI, retrieval, evaluation",
-   "match_count": 5,
-   "posted": null,
-   "url": "https://www.google.com/about/careers/applications/jobs/results/121713962638025414-software-engineer-iii-ai-ml-genai-google-cloud-ai",
    "at": "2026-11-27T07:59Z"
   }
  ]
