@@ -279,7 +279,7 @@ details.gg-more[open]>summary::after{content:"－"}
 
 <div class="wrap">
   <h1>AI Interview Roadmap</h1>
-  <p class="sub">What to learn for ServiceNow, Salesforce, Adobe, Apple, NVIDIA and other AI teams. Click any box to see its topics and tick them off.</p>
+  <p class="sub">What to learn for NVIDIA, Apple, ServiceNow, Salesforce, Adobe and other AI teams. Click any box to see its topics and tick them off.</p>
   <nav class="tabs" id="tabs">
     <a href="#daily"><i class="ic" data-ic="calendar"></i>Daily calendar</a>
     <a href="#jobboard"><i class="ic" data-ic="briefcase"></i>Jobs by date</a>
@@ -425,14 +425,14 @@ const ALL=ORDER.map(([id,w])=>{const a=[DSA,...AREAS].find(x=>x.id===id);a.when=
 
 // importance 1-5 per company
 const CO={
+ NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:4,proj:5,eng:4,apply:4,must:"GPU and inference math, NIM, TensorRT-LLM, Nsight, NeMo Guardrails, agent security (OpenShell). Deep dive on your last 2 years. In-person onsite required; AI tools in interviews disqualify you.",tier:"High pay, busier",life:"Team-dependent; some teams intense",wait:"No official rule; other teams anytime"},
+ Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,proj:3,eng:4,apply:3,must:"On-device ML, privacy, model compression, Core ML",tier:"Top pick (referral)",life:"Mostly good, team-dependent; ~3 office days",wait:"No official rule; other teams right away"},
  ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,proj:4,eng:3,apply:3,must:"Enterprise agents, agent evaluation, workflows",tier:"Top pick",life:"Good, calmer than startups",wait:"No strict rule; same role often ~6 months"},
  Salesforce:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:4,proj:4,eng:4,apply:3,must:"Agentforce: enterprise AI agents, tool calling, trust layer and agent evaluation; RAG over company data. HQ San Francisco.",tier:"Top pick",life:"Good benefits and balance",wait:"No strict rule; same role often ~6 months"},
  Adobe:{dsa:4,py:4,ml:4,dl:4,gen:4,mlsd:4,sd:3,gpu:2,beh:3,proj:4,eng:3,apply:3,must:"Firefly and AI Assistant (Acrobat): GenAI over documents, RAG on PDFs, evaluation. HQ San Jose.",tier:"Top pick",life:"Very good",wait:"No strict rule; same role often ~6 months"},
- Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,proj:3,eng:4,apply:3,must:"On-device ML, privacy, model compression, Core ML",tier:"Top pick (referral)",life:"Mostly good, team-dependent; ~3 office days",wait:"No official rule; other teams right away"},
  Intuit:{dsa:3,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:3,gpu:1,beh:4,proj:4,eng:4,apply:3,must:"GenAI platform and Intuit Assist agents. Interviews often include a craft demo (build or present something). HQ Mountain View.",tier:"Top pick",life:"Good",wait:"No strict rule; same role often ~6 months"},
  LinkedIn:{dsa:4,py:3,ml:4,dl:3,gen:4,mlsd:5,sd:4,gpu:1,beh:4,proj:3,eng:4,apply:3,must:"Ranking and recommendation ML design, LLM features and agents (Hiring Assistant). Microsoft benefits. HQ Sunnyvale.",tier:"Top pick",life:"Very good culture and balance",wait:"Same team often 6–12 months; other teams OK"},
  "Waymo / Verily":{dsa:4,py:4,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:3,proj:4,eng:3,apply:3,must:"Alphabet companies with their own hiring, so the Google assessment wait does not apply. Verily: health AI. Waymo: ML infra and evaluation.",tier:"Top pick",life:"Good, Alphabet benefits",wait:"Own rules, not blocked by Google's wait"},
- NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:4,proj:5,eng:4,apply:4,must:"GPU and inference math, NIM, TensorRT-LLM, Nsight, NeMo Guardrails, agent security (OpenShell). Deep dive on your last 2 years. In-person onsite required; AI tools in interviews disqualify you.",tier:"High pay, busier",life:"Team-dependent; some teams intense",wait:"No official rule; other teams anytime"},
  Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,proj:4,eng:3,apply:4,must:"Spark, data pipelines, SQL, Mosaic AI",tier:"High pay, busier",life:"Fast pace",wait:"Often 6–12 months after the final round"},
  OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,proj:5,eng:4,apply:5,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast",tier:"Busy",life:"Long hours common",wait:"Often 6–12 months after interviews"},
  Meta:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:5,sd:4,gpu:2,beh:4,proj:3,eng:4,apply:4,must:"Fast coding (often 2 problems in 45 min), ML system design for feeds and ranking, Llama, move-fast impact stories",tier:"Busy",life:"Weaker balance",wait:"Often 6–12 months after interviews"},
@@ -493,6 +493,10 @@ const PLAN=[
 function renderPlan(){document.getElementById("tl").innerHTML=PLAN.map(p=>`<div class="ph"><div class="wk">${p.wk}</div><h3>${p.t}</h3><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
 
 const J=[
+ ["NVIDIA","Senior AI Agent Test Developer (SDET)","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Agent-Test-Developer--SDET_JR2029313"],
+ ["NVIDIA","Senior AI Engineer","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Engineer_JR2025309"],
+ ["NVIDIA","Senior Software Engineer, Agentic AI","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agentic-AI_JR2017340"],
+ ["Apple","Search: generative AI (Cupertino)","Search","https://jobs.apple.com/en-us/search?search=generative%20AI&location=santa-clara-valley-cupertino-SCV"],
  ["Applied Materials","Data Scientist – Agentic AI / ML","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/Data-Scientist---Agentic-AI---ML_R2633850"],
  ["Applied Materials","AI/ML Engineer","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/AI-ML-Engineer_R2631042"],
  ["KLA","Agentic AI Software Engineer – Equipment Data Analytics","Great","https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Agentic-AI-Software-Engineer---Equipment-Data-Analytics_2641710"],
@@ -509,13 +513,9 @@ const J=[
  ["OpenAI","Software Engineer, Agent Platform","Stretch","https://jobs.ashbyhq.com/openai/783704d7-5afa-45aa-899b-1d6799f73004"],
  ["Amazon","Delivery Consultant – GenAI/ML, AWS","Good","https://www.amazon.jobs/en/jobs/10446961/delivery-consultant-genai-ml-data-science-professional-services-aws-industries"],
  ["Amazon","ML Engineer II, AWS Inference Optimization","Good","https://www.amazon.jobs/en/jobs/10587705/machine-learning-engineer-ii-aws-inference-optimization"],
- ["NVIDIA","Senior AI Agent Test Developer (SDET)","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Agent-Test-Developer--SDET_JR2029313"],
- ["NVIDIA","Senior AI Engineer","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Engineer_JR2025309"],
- ["NVIDIA","Senior Software Engineer, Agentic AI","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agentic-AI_JR2017340"],
  ["Google","SWE III, AI Agent Architecture","On hold","https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture"],
  ["Google","ML Engineer, Agents & TrustGraph, Google Ads","On hold","https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-aiml-expert-for-agents-and-trustgraph-google-ads"],
  ["Google","SWE III, AI/ML GenAI, Google Workspace","On hold","https://www.google.com/about/careers/applications/jobs/results/121215133593543366-software-engineer-iii-aiml-genai-google-workspace"],
- ["Apple","Search: generative AI (Cupertino)","Search","https://jobs.apple.com/en-us/search?search=generative%20AI&location=santa-clara-valley-cupertino-SCV"],
  ["AMD","Search: LLM (California)","Search","https://careers.amd.com/careers-home/jobs?keywords=LLM&location=California"],
  ["Salesforce","Search: Agentforce AI engineer","Search","https://careers.salesforce.com/en/jobs/?search=agentforce%20AI%20engineer&country=United+States+of+America"],
  ["Tesla","Search: generative AI","Search","https://www.tesla.com/careers/search/?query=generative%20AI&site=US"],
@@ -682,6 +682,8 @@ const PTD=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekda
 function pday(ts){const p=PT.formatToParts(new Date(ts));const g=t=>p.find(x=>x.type===t).value;return g("year")+"-"+g("month")+"-"+g("day")}
 const jesc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const jst=id=>(JS[id]&&JS[id].s)||"new";
+const JPRI=["NVIDIA","Apple","ServiceNow","Salesforce","Adobe","Intuit","LinkedIn","Waymo","Verily","Databricks","OpenAI","Workday","Snowflake","Stripe","Amazon","Applied Materials","KLA","Meta","Google"];
+const jrank=c=>{const i=JPRI.indexOf(c);return i<0?99:i};
 function renderJobs2(){
  const L=document.getElementById("jlist");
  if(!JDATA){return}
@@ -701,9 +703,9 @@ function renderJobs2(){
   h+=`<div class="jday"><h3>${label}</h3><span>${D.jobs.length} new match${D.jobs.length===1?"":"es"} · ${D.runs.length} run${D.runs.length===1?"":"s"} · ${chk} jobs checked</span></div>`;
   const byRun={};shown.forEach(j=>{(byRun[j.at]=byRun[j.at]||[]).push(j)});
   const times=[...new Set([...D.runs.map(r=>r.at),...Object.keys(byRun)])].sort().reverse();
-  times.forEach(t=>{const r=D.runs.find(x=>x.at===t);const js=byRun[t]||[];if(jfilter!=="all"&&!js.length)return;
+  times.forEach(t=>{const r=D.runs.find(x=>x.at===t);const js=(byRun[t]||[]).slice().sort((a,b)=>jrank(a.company)-jrank(b.company));if(jfilter!=="all"&&!js.length)return;
    const sk=r?Object.entries(r.skipped).filter(([,v])=>v).map(([k,v])=>v+" "+({not_ca:"outside Bay Area",old:"too old",years:"wrong years",no_years:"no years line",low_match:"weak match"}[k]||k)).join(", "):"";
-   h+=`<div class="jrun">${ic("clock")}<b>${PTT.format(new Date(t))}</b>${r?`<span>checked ${r.checked} · ${r.matched} matched${sk?" · skipped: "+sk:""}${r.errors.length?" · errors: "+r.errors.join(", "):""}</span>`:""}</div>`;
+   h+=`<div class="jrun">${ic("clock")}<b>${PTT.format(new Date(t))}${r&&r.source==="mac"?" · Mac":""}</b>${r?`<span>checked ${r.checked} · ${r.matched} matched${sk?" · skipped: "+sk:""}${r.errors.length?" · errors: "+r.errors.join(", "):""}</span>`:""}</div>`;
    js.forEach(j=>{const s=jst(j.id),n=(JS[j.id]&&JS[j.id].n)||"";
     h+=`<div class="jcard" data-s="${s}"><div><div class="co">${jesc(j.company)}</div><a class="jt" href="${jesc(j.url)}" target="_blank" rel="noopener">${jesc(j.title)}</a>
      <div class="jm"><span>${jesc(j.location)}</span>${j.salary?`<span>${jesc(j.salary)}</span>`:""}<span>${j.years??"?"} yrs</span><span>${j.match_count} skills match</span>${j.posted?`<span>posted ${jesc(j.posted)}</span>`:""}</div>
