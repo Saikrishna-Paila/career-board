@@ -282,13 +282,13 @@ details.gg-more[open]>summary::after{content:"－"}
   <p class="sub">What to learn for ServiceNow, Salesforce, Adobe, Apple, NVIDIA and other AI teams. Click any box to see its topics and tick them off.</p>
   <nav class="tabs" id="tabs">
     <a href="#daily"><i class="ic" data-ic="calendar"></i>Daily calendar</a>
-    <a href="#google"><i class="ic" data-ic="building"></i>Google prep</a>
     <a href="#jobboard"><i class="ic" data-ic="briefcase"></i>Jobs by date</a>
     <a href="#roadmap"><i class="ic" data-ic="map"></i>Roadmap</a>
     <a href="#companies"><i class="ic" data-ic="building"></i>Company focus</a>
     <a href="#questions"><i class="ic" data-ic="chat"></i>Real questions</a>
     <a href="#plan"><i class="ic" data-ic="calendar"></i>Weekly plan</a>
     <a href="#jobs"><i class="ic" data-ic="briefcase"></i>Jobs to apply</a>
+    <a href="#google"><i class="ic" data-ic="building"></i>Google prep</a>
   </nav>
 
   <section id="v-daily" hidden>
@@ -977,7 +977,7 @@ function renderGoogle(){
   drawPicker();drawRound();meter();
   (async()=>{try{if(window.claude&&window.claude.use)ggSpeaker=await window.claude.use("tts")}catch(err){ggSpeaker=null}})();
 }
-const VIEWS=["daily","google","jobboard","roadmap","companies","questions","plan","jobs"];
+const VIEWS=["daily","jobboard","roadmap","companies","questions","plan","jobs","google"];
 function route(){
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"daily";
   VIEWS.forEach(x=>document.getElementById("v-"+x).hidden=x!==v);
