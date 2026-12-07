@@ -352,7 +352,7 @@ details.gg-more[open]>summary::after{content:"－"}
       <thead><tr><th>Company</th><th>Role</th><th>Fit</th><th>Link</th></tr></thead>
       <tbody id="jobrows"></tbody>
     </table></div>
-    <p class="note">Full list of 186 roles: GenAI_job_list.md in your TTD_2026 folder. Roles open and close fast, so apply to new ones first.</p>
+    <p class="note">Top picks refreshed Dec 7, 2026 for the sprint (NVIDIA, Apple, Adobe, Salesforce first). Roles open and close fast, so apply to new ones first.</p>
   </section>
 
 
@@ -512,16 +512,24 @@ const PLAN=[
 function renderPlan(){document.getElementById("tl").innerHTML=PLAN.map(p=>`<div class="ph"><div class="wk">${p.wk}</div><h3>${p.t}</h3><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("")}
 
 const J=[
- ["NVIDIA","Senior AI Agent Test Developer (SDET)","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Agent-Test-Developer--SDET_JR2029313"],
- ["NVIDIA","Senior AI Engineer","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Engineer_JR2025309"],
- ["NVIDIA","Senior Software Engineer, Agentic AI","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agentic-AI_JR2017340"],
- ["Apple","Search: generative AI (Cupertino)","Search","https://jobs.apple.com/en-us/search?search=generative%20AI&location=santa-clara-valley-cupertino-SCV"],
+ ["NVIDIA", "Senior AI Workflow Engineer", "Great", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Workflow-Engineer_JR1999298"],
+ ["NVIDIA", "Solutions Architect, Agent Security (3+ yrs)", "Great", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Solutions-Architect--Agent-Security_JR2029403"],
+ ["NVIDIA", "Inference Performance Engineer, Agent Driven Inference Optimization (3+ yrs)", "Great", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Inference-Performance-Engineer--AI-Inference-Configuration-Optimization_JR2021689"],
+ ["NVIDIA", "Senior Applied AI Engineer (5+ yrs)", "Good", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Applied-AI-Engineer_JR2021231-1"],
+ ["NVIDIA", "Senior Software Engineer, Agent Policy Fabric (5+ yrs)", "Good", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agent-Policy-Fabric_JR2028432-1"],
+ ["NVIDIA", "Senior ML Engineer, AI Safety Evaluations (6+ yrs)", "Stretch", "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Machine-Learning-Engineer--AI-Safety-Evaluations_JR2029416"],
+ ["Apple", "AI Engineer – Algorithm Evaluation & Agentic Systems (Sunnyvale)", "Great", "https://jobs.apple.com/en-us/details/200697269/ai-engineer-algorithm-evaluation-agentic-systems"],
+ ["Apple", "Data Scientist – Software Engineering (Cupertino)", "Good", "https://jobs.apple.com/en-us/details/200697459/data-scientist-software-engineering"],
+ ["Apple", "Senior Agent Platform Engineer – Apple Ads", "Stretch", "https://jobs.apple.com/en-us/details/200697480/senior-agent-platform-engineer-apple-ads"],
+ ["ServiceNow", "Search: AI / agents (careers site)", "Search", "https://careers.servicenow.com/jobs"],
+ ["Salesforce", "Expert Agent Builder, Forward Deployed Engineering (SF)", "Stretch", "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Expert-Agent-Builder--Forward-Deployed-Engineering_JR360234"],
+ ["Salesforce", "Search: Agentforce AI engineer", "Search", "https://careers.salesforce.com/en/jobs/?search=agentforce%20AI%20engineer&country=United+States+of+America"],
+ ["Adobe", "Machine Learning Engineer – Incubation (San Jose / SF)", "Great", "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Machine-Learning-Engineer---Incubation_R173801"],
+ ["Adobe", "AI Engineer 4 (3+ yrs)", "Great", "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/AI-Engineer-4_R170716-1"],
+ ["Adobe", "Senior Engineer, Backend & AI Systems", "Good", "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Senior-Engineer--Backend---AI-Systems_R173802-1"],
  ["Applied Materials","Data Scientist – Agentic AI / ML","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/Data-Scientist---Agentic-AI---ML_R2633850"],
  ["Applied Materials","AI/ML Engineer","Great","https://amat.wd1.myworkdayjobs.com/External/job/Santa-ClaraCA/AI-ML-Engineer_R2631042"],
  ["KLA","Agentic AI Software Engineer – Equipment Data Analytics","Great","https://kla.wd1.myworkdayjobs.com/Search/job/Milpitas-CA/Agentic-AI-Software-Engineer---Equipment-Data-Analytics_2641710"],
- ["ServiceNow","Software Engineer, Agent Eval Platform","Great","https://jobs.smartrecruiters.com/ServiceNow/744000159509479"],
- ["ServiceNow","Software Engineer, Agentic Systems – Moveworks","Great","https://jobs.smartrecruiters.com/ServiceNow/744000162190099"],
- ["ServiceNow","ML Engineer, GAI Search Platform – Moveworks","Good","https://jobs.smartrecruiters.com/ServiceNow/744000138174539"],
  ["Workday","AI Engineer","Great","https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/AI-Engineer_JR-0110881"],
  ["Workday","Machine Learning Engineer","Good","https://workday.wd5.myworkdayjobs.com/Workday/job/USA-CA-Pleasanton/Machine-Learning-Engineer_JR-0111548"],
  ["Databricks","Associate Forward Deployed Engineer","Great","https://databricks.com/company/careers/open-positions/job?gh_jid=8910846002"],
@@ -536,9 +544,7 @@ const J=[
  ["Google","ML Engineer, Agents & TrustGraph, Google Ads","On hold","https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-aiml-expert-for-agents-and-trustgraph-google-ads"],
  ["Google","SWE III, AI/ML GenAI, Google Workspace","On hold","https://www.google.com/about/careers/applications/jobs/results/121215133593543366-software-engineer-iii-aiml-genai-google-workspace"],
  ["AMD","Search: LLM (California)","Search","https://careers.amd.com/careers-home/jobs?keywords=LLM&location=California"],
- ["Salesforce","Search: Agentforce AI engineer","Search","https://careers.salesforce.com/en/jobs/?search=agentforce%20AI%20engineer&country=United+States+of+America"],
  ["Tesla","Search: generative AI","Search","https://www.tesla.com/careers/search/?query=generative%20AI&site=US"],
- ["Adobe","Search: generative AI (San Jose)","Search","https://careers.adobe.com/us/en/search-results?keywords=generative%20AI"],
  ["Intuit","Search: generative AI","Search","https://jobs.intuit.com/search-jobs/generative%20AI/27595/1"],
  ["LinkedIn","Search: AI engineer (LinkedIn jobs)","Search","https://www.linkedin.com/jobs/search/?keywords=AI%20engineer&f_C=1337&location=United%20States"],
  ["Waymo","Search: machine learning","Search","https://careers.withwaymo.com/jobs/search?query=machine%20learning"],
