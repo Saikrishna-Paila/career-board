@@ -77,7 +77,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 /* companies */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:1.15rem}
+.card h3{font-size:1.15rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gg-hold{background:var(--hot-soft);color:var(--ink);border-left:3px solid var(--hot);border-radius:8px;padding:8px 12px;margin:0 0 8px}
 .card .bars{display:flex;flex-direction:column;gap:6px}
 .card .row{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
 .dots{display:flex;gap:3px}
@@ -278,7 +279,7 @@ details.gg-more[open]>summary::after{content:"－"}
 
 <div class="wrap">
   <h1>AI Interview Roadmap</h1>
-  <p class="sub">What to learn for NVIDIA, Google, Apple, OpenAI and other AI teams. Click any box to see its topics and tick them off.</p>
+  <p class="sub">What to learn for ServiceNow, Salesforce, Adobe, Apple, NVIDIA and other AI teams. Click any box to see its topics and tick them off.</p>
   <nav class="tabs" id="tabs">
     <a href="#daily"><i class="ic" data-ic="calendar"></i>Daily calendar</a>
     <a href="#google"><i class="ic" data-ic="building"></i>Google prep</a>
@@ -302,7 +303,7 @@ details.gg-more[open]>summary::after{content:"－"}
     <div class="jsum" id="jsum"></div>
     <p class="legend" id="jupd"></p>
     <div id="jlist"><div class="jempty">Loading jobs…</div></div>
-    <p class="note">New jobs from the job watcher (every 4 hours): Bay Area, 1–3 years, matches your resume. Grouped by the day they were found (Pacific time), then by run. Your status and notes are saved in this browser.</p>
+    <p class="note">New jobs from the job watcher (cloud every 4 hours; NVIDIA, Adobe, Workday, Applied Materials and KLA from the Mac at 9 AM and 6 PM; Google paused until Jun 4, 2027): Bay Area, 1–3 years, matches your resume. Grouped by the day they were found (Pacific time), then by run. Your status and notes are saved in this browser.</p>
   </section>
 
   <section id="v-roadmap">
@@ -353,6 +354,7 @@ details.gg-more[open]>summary::after{content:"－"}
     <div class="gg-head">
       <div>
         <h2>Google Research SWE III, AI/ML</h2>
+        <p class="gg-hold"><b>On hold:</b> Google applications reopen on <b>June 4, 2027</b>. Keep using the coding, ML and design rounds here; they work for other companies too.</p>
         <p>Pick a round. Each round has its key facts, a question list (open one to see how to answer and what to say), English tips, and the full research with sources at the bottom.</p>
       </div>
       <div class="gg-meter" aria-live="polite">
@@ -423,13 +425,18 @@ const ALL=ORDER.map(([id,w])=>{const a=[DSA,...AREAS].find(x=>x.id===id);a.when=
 
 // importance 1-5 per company
 const CO={
- NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:4,proj:5,eng:4,apply:4,must:"GPU and inference math, NIM, TensorRT-LLM, Nsight, NeMo Guardrails, agent security (OpenShell). Deep dive on your last 2 years. In-person onsite required; AI tools in interviews disqualify you."},
- Google:{dsa:5,py:4,ml:4,dl:4,gen:4,mlsd:4,sd:4,gpu:2,beh:4,proj:4,eng:4,apply:4,must:"Hardest coding bar. Googleyness stories. GCP AI stack (Gemini, Vertex AI, ADK). X-Y-Z resume bullets with Google's words (model deployment, model evaluation, debugging). 3 applications per 30 days."},
- Meta:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:5,sd:4,gpu:2,beh:4,proj:3,eng:4,apply:4,must:"Fast coding (often 2 problems in 45 min), ML system design for feeds and ranking, Llama, move-fast impact stories"},
- Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,proj:3,eng:4,apply:3,must:"On-device ML, privacy, model compression, Core ML"},
- OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,proj:5,eng:4,apply:5,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast"},
- Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,proj:4,eng:3,apply:4,must:"Spark, data pipelines, SQL, Mosaic AI"},
- ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,proj:4,eng:3,apply:3,must:"Enterprise agents, agent evaluation, workflows"}
+ ServiceNow:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:3,proj:4,eng:3,apply:3,must:"Enterprise agents, agent evaluation, workflows",tier:"Top pick",life:"Good, calmer than startups",wait:"No strict rule; same role often ~6 months"},
+ Salesforce:{dsa:3,py:4,ml:3,dl:3,gen:5,mlsd:4,sd:3,gpu:1,beh:4,proj:4,eng:4,apply:3,must:"Agentforce: enterprise AI agents, tool calling, trust layer and agent evaluation; RAG over company data. HQ San Francisco.",tier:"Top pick",life:"Good benefits and balance",wait:"No strict rule; same role often ~6 months"},
+ Adobe:{dsa:4,py:4,ml:4,dl:4,gen:4,mlsd:4,sd:3,gpu:2,beh:3,proj:4,eng:3,apply:3,must:"Firefly and AI Assistant (Acrobat): GenAI over documents, RAG on PDFs, evaluation. HQ San Jose.",tier:"Top pick",life:"Very good",wait:"No strict rule; same role often ~6 months"},
+ Apple:{dsa:4,py:3,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:4,proj:3,eng:4,apply:3,must:"On-device ML, privacy, model compression, Core ML",tier:"Top pick (referral)",life:"Mostly good, team-dependent; ~3 office days",wait:"No official rule; other teams right away"},
+ Intuit:{dsa:3,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:3,gpu:1,beh:4,proj:4,eng:4,apply:3,must:"GenAI platform and Intuit Assist agents. Interviews often include a craft demo (build or present something). HQ Mountain View.",tier:"Top pick",life:"Good",wait:"No strict rule; same role often ~6 months"},
+ LinkedIn:{dsa:4,py:3,ml:4,dl:3,gen:4,mlsd:5,sd:4,gpu:1,beh:4,proj:3,eng:4,apply:3,must:"Ranking and recommendation ML design, LLM features and agents (Hiring Assistant). Microsoft benefits. HQ Sunnyvale.",tier:"Top pick",life:"Very good culture and balance",wait:"Same team often 6–12 months; other teams OK"},
+ "Waymo / Verily":{dsa:4,py:4,ml:4,dl:4,gen:3,mlsd:4,sd:3,gpu:3,beh:3,proj:4,eng:3,apply:3,must:"Alphabet companies with their own hiring, so the Google assessment wait does not apply. Verily: health AI. Waymo: ML infra and evaluation.",tier:"Top pick",life:"Good, Alphabet benefits",wait:"Own rules, not blocked by Google's wait"},
+ NVIDIA:{dsa:3,py:4,ml:3,dl:4,gen:4,mlsd:4,sd:3,gpu:5,beh:4,proj:5,eng:4,apply:4,must:"GPU and inference math, NIM, TensorRT-LLM, Nsight, NeMo Guardrails, agent security (OpenShell). Deep dive on your last 2 years. In-person onsite required; AI tools in interviews disqualify you.",tier:"High pay, busier",life:"Team-dependent; some teams intense",wait:"No official rule; other teams anytime"},
+ Databricks:{dsa:4,py:4,ml:3,dl:3,gen:4,mlsd:4,sd:4,gpu:2,beh:3,proj:4,eng:3,apply:4,must:"Spark, data pipelines, SQL, Mosaic AI",tier:"High pay, busier",life:"Fast pace",wait:"Often 6–12 months after the final round"},
+ OpenAI:{dsa:3,py:5,ml:3,dl:4,gen:5,mlsd:4,sd:4,gpu:3,beh:4,proj:5,eng:4,apply:5,must:"Practical coding (real problems, not puzzles), agents, evals, ship fast",tier:"Busy",life:"Long hours common",wait:"Often 6–12 months after interviews"},
+ Meta:{dsa:5,py:3,ml:4,dl:4,gen:3,mlsd:5,sd:4,gpu:2,beh:4,proj:3,eng:4,apply:4,must:"Fast coding (often 2 problems in 45 min), ML system design for feeds and ranking, Llama, move-fast impact stories",tier:"Busy",life:"Weaker balance",wait:"Often 6–12 months after interviews"},
+ Google:{dsa:5,py:4,ml:4,dl:4,gen:4,mlsd:4,sd:4,gpu:2,beh:4,proj:4,eng:4,apply:4,must:"On hold until Jun 4, 2027. Hardest coding bar. Googleyness stories. GCP AI stack (Gemini, Vertex AI, ADK). X-Y-Z resume bullets with Google's words (model deployment, model evaluation, debugging). 3 applications per 30 days.",tier:"On hold",life:"Good",wait:"Reapply on or after Jun 4, 2027"}
 };
 
 const STORE="ai-roadmap-v1";
@@ -472,7 +479,8 @@ function renderCobar(){
   c.querySelectorAll("button").forEach(b=>b.onclick=()=>{company=b.dataset.c==="All"?null:b.dataset.c;renderCobar();renderFlow();renderPanel()});
 }
 function renderCards(){
-  document.getElementById("cards").innerHTML=Object.entries(CO).map(([k,v])=>`<div class="card"><h3>${k}</h3>
+  document.getElementById("cards").innerHTML=Object.entries(CO).map(([k,v])=>`<div class="card"><h3>${k} <span class="${v.tier==="On hold"?"pill hot":"pill"}">${v.tier||""}</span></h3>
+   <div class="must"><b>Work-life:</b> ${v.life||"—"}<br><b>After a rejection:</b> ${v.wait||"—"}</div>
    <div class="bars">${ALL.map(a=>`<div class="row"><span>${ic(a.id)} ${a.name.split(" ")[0]==="Coding"?"DSA":a.name.split(/ [&/]/)[0]}</span><span class="dots">${[1,2,3,4,5].map(i=>`<i class="${i<=v[a.id]?"f":""}"></i>`).join("")}</span></div>`).join("")}</div>
    <div class="must"><b>Extra:</b> ${v.must}</div></div>`).join("");
 }
@@ -504,13 +512,19 @@ const J=[
  ["NVIDIA","Senior AI Agent Test Developer (SDET)","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Agent-Test-Developer--SDET_JR2029313"],
  ["NVIDIA","Senior AI Engineer","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-AI-Engineer_JR2025309"],
  ["NVIDIA","Senior Software Engineer, Agentic AI","Stretch","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Software-Engineer--Agentic-AI_JR2017340"],
- ["Google","SWE III, AI Agent Architecture","Good","https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture"],
- ["Google","ML Engineer, Agents & TrustGraph, Google Ads","Good","https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-aiml-expert-for-agents-and-trustgraph-google-ads"],
- ["Google","SWE III, AI/ML GenAI, Google Workspace","Good","https://www.google.com/about/careers/applications/jobs/results/121215133593543366-software-engineer-iii-aiml-genai-google-workspace"],
+ ["Google","SWE III, AI Agent Architecture","On hold","https://www.google.com/about/careers/applications/jobs/results/81598080377332422-software-engineer-iii-ai-agent-architecture"],
+ ["Google","ML Engineer, Agents & TrustGraph, Google Ads","On hold","https://www.google.com/about/careers/applications/jobs/results/132867596763439814-machine-learning-engineer-aiml-expert-for-agents-and-trustgraph-google-ads"],
+ ["Google","SWE III, AI/ML GenAI, Google Workspace","On hold","https://www.google.com/about/careers/applications/jobs/results/121215133593543366-software-engineer-iii-aiml-genai-google-workspace"],
  ["Apple","Search: generative AI (Cupertino)","Search","https://jobs.apple.com/en-us/search?search=generative%20AI&location=santa-clara-valley-cupertino-SCV"],
  ["AMD","Search: LLM (California)","Search","https://careers.amd.com/careers-home/jobs?keywords=LLM&location=California"],
  ["Salesforce","Search: Agentforce AI engineer","Search","https://careers.salesforce.com/en/jobs/?search=agentforce%20AI%20engineer&country=United+States+of+America"],
- ["Tesla","Search: generative AI","Search","https://www.tesla.com/careers/search/?query=generative%20AI&site=US"]
+ ["Tesla","Search: generative AI","Search","https://www.tesla.com/careers/search/?query=generative%20AI&site=US"],
+ ["Adobe","Search: generative AI (San Jose)","Search","https://careers.adobe.com/us/en/search-results?keywords=generative%20AI"],
+ ["Intuit","Search: generative AI","Search","https://jobs.intuit.com/search-jobs/generative%20AI/27595/1"],
+ ["LinkedIn","Search: AI engineer (LinkedIn jobs)","Search","https://www.linkedin.com/jobs/search/?keywords=AI%20engineer&f_C=1337&location=United%20States"],
+ ["Waymo","Search: machine learning","Search","https://careers.withwaymo.com/jobs/search?query=machine%20learning"],
+ ["Verily","Search: machine learning","Search","https://verily.com/about-us/careers/open-roles"],
+ ["Cisco","Search: generative AI","Search","https://jobs.cisco.com/jobs/SearchJobs/generative%20AI"]
 ];
 let jf="All";
 function renderJobs(){
@@ -518,7 +532,7 @@ function renderJobs(){
   const f=document.getElementById("jobfilter");
   f.innerHTML=cos.map(c=>`<button class="${jf===c?"on":""}" data-c="${c}">${c}</button>`).join("");
   f.querySelectorAll("button").forEach(b=>b.onclick=()=>{jf=b.dataset.c;renderJobs()});
-  const cls={Great:"pill",Good:"pill",Stretch:"pill hot",Search:"pill"};
+  const cls={Great:"pill",Good:"pill",Stretch:"pill hot",Search:"pill","On hold":"pill hot"};
   document.getElementById("jobrows").innerHTML=J.filter(j=>jf==="All"||j[0]===jf).map(j=>`<tr><td><strong>${j[0]}</strong></td><td>${j[1]}</td><td><span class="${cls[j[2]]}">${j[2]}</span></td><td><a href="${j[3]}" target="_blank" rel="noopener">Open</a></td></tr>`).join("");
 }
 
@@ -554,7 +568,7 @@ function ncTopic(n){let c=0;for(const [t,k] of NC){c+=k;if(n<c)return t}return n
 const MLT=["Transformer & self-attention","Multi-head attention + positional embeddings","KV cache: formula and sizing (Llama 3 70B ≈ 320 KB/token)","Prefill vs decode; TTFT and ITL","Static vs continuous batching; PagedAttention / vLLM","Roofline: tokens/sec for 70B on one H100","Quantization: FP16 / FP8 / INT8 / INT4, AWQ, GPTQ","LoRA and QLoRA","Speculative decoding","Mixture of experts (MoE)","FlashAttention: why attention is memory-bound","Tensor / pipeline / data parallelism, AllReduce","RAG: chunking, embeddings, hybrid search, reranking","RAG evaluation: recall@k, MRR, faithfulness","LLM-as-judge: bias and agreement with humans","Agents: ReAct, tool calling, planning","Agent evaluation: task success, trajectories","Prompt injection and guardrails (NeMo Guardrails)","NVIDIA stack: NIM, TensorRT-LLM, Triton, Dynamo","Google stack: Gemini, Vertex AI, ADK","Bias-variance, overfitting, regularization","Gradient descent, Adam, learning-rate schedules","Precision / recall / F1 / AUC, ranking metrics","Tokenization (BPE) and context length","Fine-tuning vs RAG vs prompting","Embeddings and vector databases (HNSW)","GPU basics: SMs, warps, HBM, memory hierarchy","Profiling: Nsight Systems, low GPU utilization","Cost per 1M tokens and cost-effective deployment","Decoding: greedy, beam search, top-k / top-p"];
 const SDW=["Scale from zero to millions of users","Back-of-the-envelope estimation","A framework for system design interviews","Design a rate limiter","Consistent hashing","Key-value store","Unique ID generator","URL shortener","Web crawler","Notification system","News feed","Chat system","Search autocomplete","YouTube (video)","Google Drive (files)","Caching, queues and databases review"];
 const SDE=["RAG chatbot over company documents","Agentic RAG with internal tools (MCP, permissions)","Deploy LLMs cost-effectively (cost per 1M tokens)","Speed up LLM inference (TTFT vs ITL)","LLM / agent evaluation pipeline","Rate limiter","URL shortener","News feed / ranking (Meta)","Chat system","Real-time RAG over streaming data","Multi-tenant LLM serving (Triton)","Diagnose low GPU utilization","Web crawler","Notification system","Recommendation system","Search autocomplete","Distributed training for a huge LLM","Agent that picks music by weather (tools + eval)"];
-const STORIES=["Tell me about yourself (60–90 s)","Why NVIDIA / Why Google (2 versions)","Project deep dive: work agents + eval harness","Project deep dive: Avenio RAG (+40%: know the metric)","A failure or mistake, and what you learned","A conflict settled with data","A tight deadline / changing priorities","Helping a customer or stakeholder","Mentoring / leadership (13 student teams)","Your questions for the interviewer","Why Apple / Why Meta / Why OpenAI (3 versions)","Disagreeing with a senior engineer"];
+const STORIES=["Tell me about yourself (60–90 s)","Why NVIDIA / Why Google (2 versions)","Project deep dive: work agents + eval harness","Project deep dive: startup RAG (+40%: know the metric)","A failure or mistake, and what you learned","A conflict settled with data","A tight deadline / changing priorities","Helping a customer or stakeholder","Mentoring / leadership (13 student teams)","Your questions for the interviewer","Why Apple / Why Meta / Why OpenAI (3 versions)","Disagreeing with a senior engineer"];
 const PROJ=[
  [iso(new Date(2026,11,2)),"P1 · L1: get build.nvidia.com key, run bench.py, learn TTFT/ITL"],
  [iso(new Date(2026,11,3)),"P1 · L1: write answer: why is decode memory-bound?"],
@@ -973,6 +987,5 @@ function route(){
 addEventListener("hashchange",route);
 renderCobar();renderFlow();renderPanel();renderCards();renderPlan();renderJobs();renderQ();renderDay();renderCal();loadJobs();setInterval(loadJobs,15*60*1000);route();
 </script>
-
 </body>
 </html>
