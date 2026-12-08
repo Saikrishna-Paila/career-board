@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-07T17:10Z",
+ "updated": "2026-12-08T02:27Z",
  "runs": [
+  {
+   "at": "2026-12-08T02:27Z",
+   "checked": 4,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 2,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [
+    "Workday (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-07T21:52Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-07T20:51Z",
+   "checked": 16,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 10,
+    "old": 1,
+    "years": 4,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-07T17:10Z",
    "checked": 0,
@@ -619,6 +663,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "nvidia:/job/US-CA-Santa-Clara/Machine-Learning-Engineer--AI-Safety_JR2021784-1",
+   "company": "NVIDIA",
+   "title": "Machine Learning Engineer, AI Safety",
+   "location": "US, CA, Santa Clara | US, CA, Remote",
+   "salary": "$120K–$247K",
+   "years": 2,
+   "years_text": "Minimum of 2+ years of work experience in developing and deploying machine learning models in production.",
+   "skills": "Python, LLM, LLMs, GenAI, fine-tuning, PyTorch, machine learning, deep learning",
+   "match_count": 8,
+   "posted": "2026-12-07",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Machine-Learning-Engineer--AI-Safety_JR2021784-1",
+   "at": "2026-12-08T02:27Z"
+  },
   {
    "id": "workday:/job/USA-CA-Pleasanton/Software-Engineer---Context-and-Semantics--AI-_JR-0110210",
    "company": "Workday",
