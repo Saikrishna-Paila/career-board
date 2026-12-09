@@ -1,6 +1,51 @@
 {
- "updated": "2026-12-08T02:27Z",
+ "updated": "2026-12-09T00:14Z",
  "runs": [
+  {
+   "at": "2026-12-09T00:14Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Workday (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-08T23:33Z",
+   "checked": 23,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 12,
+    "old": 2,
+    "years": 3,
+    "no_years": 4,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-08T10:55Z",
+   "checked": 14,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 10,
+    "old": 0,
+    "years": 0,
+    "no_years": 3,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-08T02:27Z",
    "checked": 4,
@@ -663,6 +708,34 @@
   }
  ],
  "jobs": [
+  {
+   "id": "apple:200689245",
+   "company": "Apple",
+   "title": "Machine Learning Algorithm Engineer",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": 3,
+   "years_text": "BS in Computer Science, Electrical Engineering, or a related STEM field with a minimum of 3 years of relevant industry or research experience",
+   "skills": "Python, generative AI, PyTorch, machine learning, deep learning",
+   "match_count": 5,
+   "posted": "2026-12-08",
+   "url": "https://jobs.apple.com/en-us/details/200689245/machine-learning-algorithm-engineer",
+   "at": "2026-12-08T23:33Z"
+  },
+  {
+   "id": "ashby:snowflake:2cdae7d2-7886-4739-b9fe-3b3565ba65d1",
+   "company": "Snowflake",
+   "title": "Senior Forward Deployed Engineer - AI/ML",
+   "location": "US-CA-Menlo Park | US-NY-New York",
+   "salary": "",
+   "years": 1,
+   "years_text": "- 1+ years of practical Snowflake experience (Snowpark, Cortex AI, Snowflake ML).",
+   "skills": "Python, SQL, LLM, GenAI, agent, agents, agentic, multi-agent, RAG, retrieval, LangGraph, AutoGen, evaluation, evals, fine-tuning, NLP, deep learning, Azure, Docker, observability, hallucination",
+   "match_count": 21,
+   "posted": "2026-12-08",
+   "url": "https://jobs.ashbyhq.com/snowflake/2cdae7d2-7886-4739-b9fe-3b3565ba65d1",
+   "at": "2026-12-08T10:55Z"
+  },
   {
    "id": "nvidia:/job/US-CA-Santa-Clara/Machine-Learning-Engineer--AI-Safety_JR2021784-1",
    "company": "NVIDIA",
