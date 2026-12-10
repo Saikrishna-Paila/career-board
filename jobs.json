@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-10T02:10Z",
+ "updated": "2026-12-10T22:16Z",
  "runs": [
+  {
+   "at": "2026-12-10T22:16Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-10T19:39Z",
+   "checked": 12,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 3,
+    "old": 0,
+    "years": 0,
+    "no_years": 9,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-10T02:59Z",
+   "checked": 15,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 10,
+    "old": 0,
+    "years": 3,
+    "no_years": 2,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-10T02:10Z",
    "checked": 2,
