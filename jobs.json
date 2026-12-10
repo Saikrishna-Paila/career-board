@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-09T17:10Z",
+ "updated": "2026-12-10T02:10Z",
  "runs": [
+  {
+   "at": "2026-12-10T02:10Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
   {
    "at": "2026-12-09T17:10Z",
    "checked": 0,
