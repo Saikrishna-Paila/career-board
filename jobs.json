@@ -1,6 +1,39 @@
 {
- "updated": "2026-12-10T22:16Z",
+ "updated": "2026-12-11T10:56Z",
  "runs": [
+  {
+   "at": "2026-12-11T10:56Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Workday (search error: The read operation timed out)",
+    "Applied Materials (search error: The read operation timed out)",
+    "KLA (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-11T10:14Z",
+   "checked": 17,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 8,
+    "old": 3,
+    "years": 2,
+    "no_years": 2,
+    "low_match": 1
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-10T22:16Z",
    "checked": 1,
@@ -820,6 +853,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "apple:200699194",
+   "company": "Apple",
+   "title": "AIML - Machine Learning Researcher, Mid-Training for Foundation Models",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, LLMs, agentic, PyTorch, machine learning, deep learning",
+   "match_count": 6,
+   "posted": "2026-12-10",
+   "url": "https://jobs.apple.com/en-us/details/200699194/aiml-machine-learning-researcher-mid-training-for-foundation-models",
+   "at": "2026-12-11T10:14Z"
+  },
   {
    "id": "apple:200689245",
    "company": "Apple",
