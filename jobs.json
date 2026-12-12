@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-11T18:16Z",
+ "updated": "2026-12-12T06:44Z",
  "runs": [
+  {
+   "at": "2026-12-12T06:44Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Workday (search error: The read operation timed out)",
+    "Adobe (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-12T05:52Z",
+   "checked": 29,
+   "matched": 4,
+   "skipped": {
+    "not_ca": 13,
+    "old": 1,
+    "years": 1,
+    "no_years": 8,
+    "low_match": 2
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-11T18:16Z",
    "checked": 1,
@@ -867,6 +899,62 @@
   }
  ],
  "jobs": [
+  {
+   "id": "salesforce:/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1",
+   "company": "Salesforce",
+   "title": "Research Scientist - Salesforce AI Research",
+   "location": "California - Palo Alto | California - San Francisco",
+   "salary": "$117K–$260K",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, LLM, agent, agents, agentic, evaluation, prompt engineering, PyTorch, machine learning, deep learning",
+   "match_count": 10,
+   "posted": "2026-12-12",
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1",
+   "at": "2026-12-12T05:52Z"
+  },
+  {
+   "id": "apple:200699339",
+   "company": "Apple",
+   "title": "Software Developer, AI Development Workflows",
+   "location": "Sunnyvale ",
+   "salary": "",
+   "years": 3,
+   "years_text": "BS and a minimum of 3 years relevant industry experience.",
+   "skills": "Python, LLMs, agents, agentic, Docker, PostgreSQL",
+   "match_count": 6,
+   "posted": "2026-12-11",
+   "url": "https://jobs.apple.com/en-us/details/200699339/software-developer-ai-development-workflows",
+   "at": "2026-12-12T05:52Z"
+  },
+  {
+   "id": "apple:200699328",
+   "company": "Apple",
+   "title": "Software Developer, AI Development Workflows",
+   "location": "Sunnyvale ",
+   "salary": "",
+   "years": 1,
+   "years_text": "1+ years of experience designing, building, and maintaining production software systems and applications.",
+   "skills": "Python, LLMs, agents, agentic, Docker, PostgreSQL",
+   "match_count": 6,
+   "posted": "2026-12-11",
+   "url": "https://jobs.apple.com/en-us/details/200699328/software-developer-ai-development-workflows",
+   "at": "2026-12-12T05:52Z"
+  },
+  {
+   "id": "apple:200698338",
+   "company": "Apple",
+   "title": "AI/ML Engineering, Retail & Marcom Engineering",
+   "location": "Sunnyvale ",
+   "salary": "",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, LLM, generative AI, GenAI, fine-tuning, PyTorch, machine learning, deep learning",
+   "match_count": 8,
+   "posted": "2026-12-11",
+   "url": "https://jobs.apple.com/en-us/details/200698338/ai-ml-engineering-retail-marcom-engineering",
+   "at": "2026-12-12T05:52Z"
+  },
   {
    "id": "apple:200699194",
    "company": "Apple",
