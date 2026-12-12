@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-12T06:44Z",
+ "updated": "2026-12-12T09:52Z",
  "runs": [
+  {
+   "at": "2026-12-12T09:52Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "Applied Materials (search error: Expecting value: line 1 column 1 (char 0))",
+    "KLA (search error: Expecting value: line 1 column 1 (char 0))"
+   ],
+   "source": "mac"
+  },
   {
    "at": "2026-12-12T06:44Z",
    "checked": 1,
