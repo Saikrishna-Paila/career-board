@@ -1,6 +1,38 @@
 {
- "updated": "2026-12-13T03:28Z",
+ "updated": "2026-12-13T23:05Z",
  "runs": [
+  {
+   "at": "2026-12-13T23:05Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Workday (search error: The read operation timed out)",
+    "Adobe (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-13T13:22Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-13T03:28Z",
    "checked": 0,
