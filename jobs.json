@@ -1,6 +1,36 @@
 {
- "updated": "2026-12-12T21:03Z",
+ "updated": "2026-12-13T03:28Z",
  "runs": [
+  {
+   "at": "2026-12-13T03:28Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-13T00:02Z",
+   "checked": 2,
+   "matched": 2,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-12T21:03Z",
    "checked": 0,
@@ -933,6 +963,34 @@
   }
  ],
  "jobs": [
+  {
+   "id": "salesforce:/job/Washington---Bellevue/Member-of-Technical-Staff--Data-Science-Engineering_JR368953",
+   "company": "Salesforce",
+   "title": "Data Scientist - MTS",
+   "location": "Washington - Bellevue | California - San Francisco",
+   "salary": "$117K–$177K",
+   "years": 1,
+   "years_text": "2+ years of industry experience in applied data science, machine learning, or AI engineering (or 1+ years with a relevant Master's or Ph.D.).",
+   "skills": "SQL, LLMs, generative AI, agents, agentic, NLP, machine learning, deep learning, Docker, data pipelines",
+   "match_count": 10,
+   "posted": "2026-12-13",
+   "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Washington---Bellevue/Member-of-Technical-Staff--Data-Science-Engineering_JR368953",
+   "at": "2026-12-13T00:02Z"
+  },
+  {
+   "id": "amzn:0359806b-34bf-4b57-b30c-b19244b0bf20",
+   "company": "Amazon",
+   "title": "Software Development Engineer, AI/ML, AWS Neuron, Model Inference",
+   "location": "Cupertino, California, USA",
+   "salary": "",
+   "years": 3,
+   "years_text": "- 3+ years of non-internship professional software development experience",
+   "skills": "Python, LLM, generative AI, GenAI, PyTorch, machine learning, deep learning, AWS",
+   "match_count": 8,
+   "posted": "2026-12-12",
+   "url": "https://www.amazon.jobs/en/jobs/10627458/software-development-engineer-ai-ml-aws-neuron-model-inference",
+   "at": "2026-12-13T00:02Z"
+  },
   {
    "id": "salesforce:/job/California---Palo-Alto/Research-Scientist---Salesforce-AI-Research_JR365307-1",
    "company": "Salesforce",
