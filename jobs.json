@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-14T07:54Z",
+ "updated": "2026-12-14T18:42Z",
  "runs": [
+  {
+   "at": "2026-12-14T18:42Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 2,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "Workday (search error: The read operation timed out)",
+    "Applied Materials (blocked: site said 'too many requests')"
+   ],
+   "source": "mac"
+  },
   {
    "at": "2026-12-14T07:53Z",
    "checked": 1,
