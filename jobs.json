@@ -1,6 +1,34 @@
 {
- "updated": "2026-12-14T18:42Z",
+ "updated": "2026-12-14T20:21Z",
  "runs": [
+  {
+   "at": "2026-12-14T20:20Z",
+   "checked": 16,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 11,
+    "old": 1,
+    "years": 3,
+    "no_years": 1,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-14T20:20Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
   {
    "at": "2026-12-14T18:42Z",
    "checked": 3,
