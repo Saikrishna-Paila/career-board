@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-16T02:18Z",
+ "updated": "2026-12-16T22:14Z",
  "runs": [
+  {
+   "at": "2026-12-16T22:14Z",
+   "checked": 5,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 2,
+    "no_years": 0,
+    "low_match": 1
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-16T15:23Z",
+   "checked": 10,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 9,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-16T03:44Z",
+   "checked": 9,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 7,
+    "old": 0,
+    "years": 2,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-16T02:18Z",
    "checked": 4,
@@ -1185,6 +1229,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "nvidia:/job/US-CA-Santa-Clara/Senior-Research-Scientist--Embodied-and-Agentic-AI_JR2031692",
+   "company": "NVIDIA",
+   "title": "Senior Research Scientist, Embodied and Agentic AI",
+   "location": "US, CA, Santa Clara",
+   "salary": "$195K–$370K",
+   "years": 2,
+   "years_text": "2+ years of relevant post-doc or industry research experience",
+   "skills": "Python, LLMs, agents, agentic, PyTorch, machine learning, deep learning",
+   "match_count": 7,
+   "posted": "2026-12-15",
+   "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/US-CA-Santa-Clara/Senior-Research-Scientist--Embodied-and-Agentic-AI_JR2031692",
+   "at": "2026-12-16T22:14Z"
+  },
   {
    "id": "salesforce:/job/Washington---Bellevue/Member-of-Technical-Staff--Data-Science-Engineering_JR368953",
    "company": "Salesforce",
