@@ -1,6 +1,48 @@
 {
- "updated": "2026-12-19T04:37Z",
+ "updated": "2026-12-19T17:57Z",
  "runs": [
+  {
+   "at": "2026-12-19T17:57Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-19T14:08Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-19T05:05Z",
+   "checked": 20,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 9,
+    "old": 0,
+    "years": 6,
+    "no_years": 2,
+    "low_match": 2
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-19T04:37Z",
    "checked": 1,
@@ -1416,6 +1458,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "apple:200701048",
+   "company": "Apple",
+   "title": "Machine Learning Research Engineer, Siri Agent Modeling",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, LLMs, agent, agents, agentic, evaluation, fine-tuning, PyTorch, machine learning, deep learning",
+   "match_count": 10,
+   "posted": "2026-12-18",
+   "url": "https://jobs.apple.com/en-us/details/200701048/machine-learning-research-engineer-siri-agent-modeling",
+   "at": "2026-12-19T05:05Z"
+  },
   {
    "id": "nvidia:/job/US-CA-Santa-Clara/Senior-Research-Scientist--Embodied-and-Agentic-AI_JR2031692",
    "company": "NVIDIA",
