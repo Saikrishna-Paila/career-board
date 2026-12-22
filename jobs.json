@@ -1,6 +1,50 @@
 {
- "updated": "2026-12-22T03:27Z",
+ "updated": "2026-12-22T22:24Z",
  "runs": [
+  {
+   "at": "2026-12-22T22:24Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 3,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (blocked: site said 'too many requests')"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-22T19:17Z",
+   "checked": 6,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 4,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-22T11:31Z",
+   "checked": 3,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 2,
+    "old": 0,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-22T03:27Z",
    "checked": 0,
@@ -1650,6 +1694,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "apple:200618377",
+   "company": "Apple",
+   "title": "AIML - Machine Learning Engineer, Foundation Models",
+   "location": "Cupertino ",
+   "salary": "",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, agentic, PyTorch, machine learning, Azure, AWS, GCP, Docker",
+   "match_count": 8,
+   "posted": "2026-12-22",
+   "url": "https://jobs.apple.com/en-us/details/200618377/aiml-machine-learning-engineer-foundation-models",
+   "at": "2026-12-22T19:17Z"
+  },
   {
    "id": "apple:200701048",
    "company": "Apple",
