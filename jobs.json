@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-27T01:47Z",
+ "updated": "2026-12-27T12:29Z",
  "runs": [
+  {
+   "at": "2026-12-27T12:29Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Workday (search error: The read operation timed out)",
+    "Adobe (search error: The read operation timed out)",
+    "Applied Materials (search error: The read operation timed out)",
+    "KLA (search error: Remote end closed connection without response)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-27T05:39Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-27T01:47Z",
    "checked": 0,
