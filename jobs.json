@@ -1,6 +1,40 @@
 {
- "updated": "2026-12-28T03:59Z",
+ "updated": "2026-12-28T19:15Z",
  "runs": [
+  {
+   "at": "2026-12-28T18:24Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: <urlopen error [Errno 65] No route to host>)",
+    "Workday (search error: <urlopen error [Errno 65] No route to host>)",
+    "Adobe (search error: <urlopen error [Errno 65] No route to host>)",
+    "Applied Materials (search error: <urlopen error [Errno 65] No route to host>)",
+    "KLA (search error: <urlopen error [Errno 65] No route to host>)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-28T06:17Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-27T20:40Z",
    "checked": 0,
