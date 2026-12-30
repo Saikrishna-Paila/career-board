@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-30T05:24Z",
+ "updated": "2026-12-30T23:36Z",
  "runs": [
+  {
+   "at": "2026-12-30T23:36Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 1,
+    "years": 1,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "Workday (search error: The read operation timed out)",
+    "Adobe (search error: Remote end closed connection without response)",
+    "KLA (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2026-12-30T22:04Z",
+   "checked": 4,
+   "matched": 1,
+   "skipped": {
+    "not_ca": 3,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-30T16:04Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-30T06:13Z",
+   "checked": 1,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 1,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-30T05:24Z",
    "checked": 0,
@@ -2214,6 +2274,20 @@
   }
  ],
  "jobs": [
+  {
+   "id": "gh:databricks:8975456002",
+   "company": "Databricks",
+   "title": "AI FDE (Forward Deployed Engineer) - New Grad (2027)",
+   "location": "New York City, New York; San Francisco, California",
+   "salary": "$150K–$160K",
+   "years": null,
+   "years_text": "Years not stated in the post. Check the requirements.",
+   "skills": "Python, generative AI, agent, agents, retrieval, evaluation, machine learning, observability",
+   "match_count": 8,
+   "posted": "2026-12-23",
+   "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8975456002",
+   "at": "2026-12-30T22:04Z"
+  },
   {
    "id": "gh:stripe:8506653",
    "company": "Stripe",
