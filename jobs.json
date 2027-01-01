@@ -1,6 +1,52 @@
 {
- "updated": "2026-12-31T07:47Z",
+ "updated": "2027-01-01T02:00Z",
  "runs": [
+  {
+   "at": "2027-01-01T02:00Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [
+    "NVIDIA (search error: The read operation timed out)",
+    "Applied Materials (search error: The read operation timed out)",
+    "KLA (search error: The read operation timed out)"
+   ],
+   "source": "mac"
+  },
+  {
+   "at": "2027-01-01T01:24Z",
+   "checked": 0,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 0,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
+  {
+   "at": "2026-12-31T16:23Z",
+   "checked": 2,
+   "matched": 0,
+   "skipped": {
+    "not_ca": 0,
+    "old": 2,
+    "years": 0,
+    "no_years": 0,
+    "low_match": 0
+   },
+   "errors": [],
+   "source": "cloud"
+  },
   {
    "at": "2026-12-31T07:47Z",
    "checked": 0,
